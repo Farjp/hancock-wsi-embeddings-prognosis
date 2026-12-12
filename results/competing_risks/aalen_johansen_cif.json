@@ -1,0 +1,11 @@
+{
+  "n_total": 608,
+  "n_cancer_deaths": 101,
+  "n_competing_events": 69,
+  "cif_cancer_at_12m": 0.05383509630700182,
+  "cif_cancer_at_24m": 0.11213988507575944,
+  "cif_cancer_at_60m": 0.19293000078563033,
+  "cif_competing_at_12m": 0.02581210462485444,
+  "cif_competing_at_24m": 0.04506369812229223,
+  "cif_competing_at_60m": 0.09914229935746102
+}

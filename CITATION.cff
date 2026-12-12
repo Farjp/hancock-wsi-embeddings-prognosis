@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper and the HANCOCK dataset."
+title: "Code for: Do whole-slide foundation-model embeddings improve clinicopathologic prognostic models in head and neck cancer?"
+type: software
+authors:
+  - family-names: Jafarpour
+    given-names: Farshad
+version: 1.0.0
+license: Apache-2.0
+repository-code: "https://github.com/Farjp/hancock-wsi-embeddings-prognosis"
+references:
+  - type: article
+    title: "A multimodal dataset for precision oncology in head and neck cancer"
+    authors:
+      - family-names: Dörrich
+        given-names: Marion
+      - family-names: Balk
+        given-names: Matthias
+      - family-names: Heusinger
+        given-names: Tatjana
+      - name: "et al."
+    journal: "Nature Communications"
+    volume: 16
+    start: 7163
+    year: 2025
+    doi: 10.1038/s41467-025-62386-6

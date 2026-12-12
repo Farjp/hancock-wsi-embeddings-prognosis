@@ -1,0 +1,100 @@
+{
+  "protocol": "lifelines L2 Cox penalizer=1.0; seeds 42/7/123; n_test=152 full cohort; event-stratified paired bootstrap B=500; feature subsets carved from the identical encoded strict-baseline clinicopathological store.",
+  "staging_definition": "pT_stage* + pN_stage* one-hots (bare AJCC T/N stage).",
+  "staging_demo_definition": "staging + age_at_initial_diagnosis + sex.",
+  "per_seed": [
+    {
+      "seed": 42,
+      "n_test": 152,
+      "n_events": 25,
+      "n_encoded_full": 101,
+      "c": {
+        "full": 0.7636655948553055,
+        "staging": 0.6195739549839229,
+        "staging_demo": 0.6161575562700965
+      },
+      "n_dims_fit": {
+        "full": 85,
+        "staging": 18,
+        "staging_demo": 21
+      },
+      "delta_full_minus_staging": {
+        "point": 0.14409163987138263,
+        "ci_lo": 0.03431793178228062,
+        "ci_hi": 0.2555424528301886,
+        "excludes_zero": true
+      },
+      "delta_full_minus_staging_demo": {
+        "point": 0.147508038585209,
+        "ci_lo": 0.03444623682906549,
+        "ci_hi": 0.2694975625994944,
+        "excludes_zero": true
+      }
+    },
+    {
+      "seed": 7,
+      "n_test": 152,
+      "n_events": 25,
+      "n_encoded_full": 101,
+      "c": {
+        "full": 0.7741157556270096,
+        "staging": 0.657355305466238,
+        "staging_demo": 0.6503215434083601
+      },
+      "n_dims_fit": {
+        "full": 85,
+        "staging": 18,
+        "staging_demo": 21
+      },
+      "delta_full_minus_staging": {
+        "point": 0.11676045016077163,
+        "ci_lo": 0.02631834745833541,
+        "ci_hi": 0.21698088661812742,
+        "excludes_zero": true
+      },
+      "delta_full_minus_staging_demo": {
+        "point": 0.1237942122186495,
+        "ci_lo": 0.03419987153245386,
+        "ci_hi": 0.23058884027573825,
+        "excludes_zero": true
+      }
+    },
+    {
+      "seed": 123,
+      "n_test": 152,
+      "n_events": 25,
+      "n_encoded_full": 100,
+      "c": {
+        "full": 0.7737138263665595,
+        "staging": 0.6778536977491961,
+        "staging_demo": 0.6736334405144695
+      },
+      "n_dims_fit": {
+        "full": 84,
+        "staging": 17,
+        "staging_demo": 20
+      },
+      "delta_full_minus_staging": {
+        "point": 0.09586012861736337,
+        "ci_lo": -0.004035517319463018,
+        "ci_hi": 0.1959236026344076,
+        "excludes_zero": false
+      },
+      "delta_full_minus_staging_demo": {
+        "point": 0.10008038585209,
+        "ci_lo": 0.0015129848647754567,
+        "ci_hi": 0.21106660263583038,
+        "excludes_zero": true
+      }
+    }
+  ],
+  "mean_c": {
+    "full": 0.7704983922829582,
+    "staging": 0.6515943193997856,
+    "staging_demo": 0.6467041800643087
+  },
+  "mean_delta_full_minus_thin": {
+    "staging": 0.11890407288317255,
+    "staging_demo": 0.1237942122186495
+  }
+}

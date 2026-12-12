@@ -1,0 +1,63 @@
+{
+  "endpoint": "rfs_disease",
+  "cohort_n": 598,
+  "events": 139,
+  "n_by_N": {
+    "N2": 239,
+    "N0": 197,
+    "N1": 111,
+    "N3": 51
+  },
+  "events_by_N": {
+    "N0": 31,
+    "N1": 21,
+    "N2": 65,
+    "N3": 22
+  },
+  "per_covariate": {
+    "N1": {
+      "test_statistic": 3.162956649334368,
+      "p": 0.07532664372525508,
+      "HR": 1.2478888949842226,
+      "ph_violated": false
+    },
+    "N2": {
+      "test_statistic": 0.025435112780988544,
+      "p": 0.8732876458059984,
+      "HR": 1.739384168224723,
+      "ph_violated": false
+    },
+    "N3": {
+      "test_statistic": 0.00339746468323886,
+      "p": 0.9535194053097183,
+      "HR": 3.902392378744573,
+      "ph_violated": false
+    },
+    "age_z": {
+      "test_statistic": 1.7462737875201897,
+      "p": 0.18634585572205772,
+      "HR": 0.9731882940926037,
+      "ph_violated": false
+    },
+    "sex_male": {
+      "test_statistic": 1.7505244482478723,
+      "p": 0.18581081550213535,
+      "HR": 1.5735798301813129,
+      "ph_violated": false
+    },
+    "site_opc": {
+      "test_statistic": 0.021422788265917935,
+      "p": 0.8836330533135497,
+      "HR": 0.8973357095240544,
+      "ph_violated": false
+    },
+    "t_high": {
+      "test_statistic": 2.3356096886746545,
+      "p": 0.12644547493749206,
+      "HR": 1.4712256874048593,
+      "ph_violated": false
+    }
+  },
+  "N2_violated": false,
+  "N3_violated": false
+}

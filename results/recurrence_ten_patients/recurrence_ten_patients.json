@@ -1,0 +1,4280 @@
+{
+  "run_at": "2026-12-12T15:10:08",
+  "rule": "event: the earliest of days_to_recurrence, days_to_metastasis_1 and days_to_progress_1 on or after days_to_first_treatment; none: censored at days_to_last_information; duration from days_to_first_treatment in months of 30.4375 days",
+  "seeds": [
+    42,
+    7,
+    123
+  ],
+  "tol": 1e-06,
+  "b_boot": 500,
+  "cox_penalizer": 1.0,
+  "designs": {
+    "main": {
+      "combined_clinical": "pca",
+      "baseline_penalizer": "fixed"
+    },
+    "nested": {
+      "combined_clinical": "full",
+      "baseline_penalizer": "cv"
+    }
+  },
+  "targets": {
+    "rule_off": {
+      "n": 753,
+      "n_events": 175
+    },
+    "rule_on": {
+      "n": 763,
+      "n_events": 179
+    },
+    "added": {
+      "n": 10,
+      "n_events": 4,
+      "n_test": 4,
+      "n_test_events": 2
+    }
+  },
+  "runs": {
+    "rule_off": {
+      "clinpath": {
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_test": 148,
+            "n_events": 35,
+            "c_index": 0.7145223633351739,
+            "ci_lower": 0.6092612122402042,
+            "ci_upper": 0.793586653255981,
+            "ci_width": 0.18432544101577675,
+            "ci_half_width": 0.09216272050788837,
+            "bootstrap_mean": 0.7146880001037808,
+            "bootstrap_std": 0.046695767163157244
+          },
+          {
+            "seed": 7,
+            "n_test": 148,
+            "n_events": 35,
+            "c_index": 0.7219768083931529,
+            "ci_lower": 0.6284985192885346,
+            "ci_upper": 0.8110854558592507,
+            "ci_width": 0.18258693657071612,
+            "ci_half_width": 0.09129346828535806,
+            "bootstrap_mean": 0.7222842566281156,
+            "bootstrap_std": 0.04708025458356981
+          },
+          {
+            "seed": 123,
+            "n_test": 148,
+            "n_events": 35,
+            "c_index": 0.7241855328547764,
+            "ci_lower": 0.6328177257525084,
+            "ci_upper": 0.8180019226318694,
+            "ci_width": 0.18518419687936105,
+            "ci_half_width": 0.09259209843968053,
+            "bootstrap_mean": 0.7287033603550724,
+            "bootstrap_std": 0.048593514753098185
+          }
+        ],
+        "mean_c_index": 0.7202282348610344,
+        "c_index_range": [
+          0.7145223633351739,
+          0.7241855328547764
+        ],
+        "mean_ci_half_width": 0.09201609574430898
+      },
+      "cells": {
+        "rec_pt": {
+          "modality": "primary_tumor",
+          "test_b": {
+            "modality": "rec_pt",
+            "cohort": "rec_pt: all patients with the slide, full split",
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_train": 462,
+                "n_test": 142,
+                "n_events": 33,
+                "best_penalizer": 0.1,
+                "c_index": 0.5385321100917431,
+                "ci_lower": 0.42650366185039884,
+                "ci_upper": 0.6327136756155557,
+                "ci_width": 0.20621001376515685
+              },
+              {
+                "seed": 7,
+                "n_train": 471,
+                "n_test": 142,
+                "n_events": 33,
+                "best_penalizer": 0.1,
+                "c_index": 0.5645259938837921,
+                "ci_lower": 0.46762066686114795,
+                "ci_upper": 0.6542122508668187,
+                "ci_width": 0.18659158400567072
+              },
+              {
+                "seed": 123,
+                "n_train": 464,
+                "n_test": 142,
+                "n_events": 33,
+                "best_penalizer": 0.1,
+                "c_index": 0.5403669724770642,
+                "ci_lower": 0.44320274660202547,
+                "ci_upper": 0.6300669368103384,
+                "ci_width": 0.18686419020831296
+              }
+            ],
+            "mean_c": 0.5478083588175331,
+            "mean_ci_width": 0.1932219293263802,
+            "passes_gate": false
+          },
+          "test_c": {
+            "main": {
+              "modality": "rec_pt",
+              "cohort": "rec_pt: all patients with the slide, full split",
+              "design": {
+                "combined_clinical": "pca",
+                "baseline_penalizer": "fixed"
+              },
+              "per_seed": [
+                {
+                  "seed": 42,
+                  "n_test": 142,
+                  "n_events": 33,
+                  "c_clinical": 0.7428134556574923,
+                  "c_combined": 0.7152905198776759,
+                  "delta_c": -0.02752293577981646,
+                  "delta_ci_lo": -0.07385172884913578,
+                  "delta_ci_hi": 0.023112325683435415,
+                  "martingale_r2": -0.032255161527989795,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 82,
+                  "n_dims_combined": 32,
+                  "verdict": "REDUNDANT"
+                },
+                {
+                  "seed": 7,
+                  "n_test": 142,
+                  "n_events": 33,
+                  "c_clinical": 0.7525993883792049,
+                  "c_combined": 0.7207951070336391,
+                  "delta_c": -0.03180428134556579,
+                  "delta_ci_lo": -0.08270676691729323,
+                  "delta_ci_hi": 0.029489547833838295,
+                  "martingale_r2": -0.030027478536537755,
+                  "best_penalizer_combined": 0.1,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 83,
+                  "n_dims_combined": 32,
+                  "verdict": "REDUNDANT"
+                },
+                {
+                  "seed": 123,
+                  "n_test": 142,
+                  "n_events": 33,
+                  "c_clinical": 0.746177370030581,
+                  "c_combined": 0.7,
+                  "delta_c": -0.04617737003058109,
+                  "delta_ci_lo": -0.09992529966444708,
+                  "delta_ci_hi": 0.0032553674413292326,
+                  "martingale_r2": -0.03845012725304464,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 81,
+                  "n_dims_combined": 32,
+                  "verdict": "REDUNDANT"
+                }
+              ],
+              "mean_delta_c": -0.03516819571865445,
+              "ci_envelope_lo": -0.09992529966444708,
+              "ci_envelope_hi": 0.029489547833838295,
+              "mean_martingale_r2": -0.0335775891058574,
+              "n_seeds_ci_excludes_zero": 0,
+              "n_seeds_gate_pass": 0,
+              "aggregate_verdict": "REDUNDANT"
+            },
+            "nested": {
+              "modality": "rec_pt",
+              "cohort": "rec_pt: all patients with the slide, full split",
+              "design": {
+                "combined_clinical": "full",
+                "baseline_penalizer": "cv"
+              },
+              "per_seed": [
+                {
+                  "seed": 42,
+                  "n_test": 142,
+                  "n_events": 33,
+                  "c_clinical": 0.7290519877675841,
+                  "c_combined": 0.7348623853211009,
+                  "delta_c": 0.005810397553516866,
+                  "delta_ci_lo": -0.017179365484023174,
+                  "delta_ci_hi": 0.03815100829344357,
+                  "martingale_r2": -0.05120208137321214,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 5.0,
+                  "n_dims_baseline": 82,
+                  "n_dims_combined": 98,
+                  "verdict": "REDUNDANT"
+                },
+                {
+                  "seed": 7,
+                  "n_test": 142,
+                  "n_events": 33,
+                  "c_clinical": 0.7525993883792049,
+                  "c_combined": 0.7636085626911315,
+                  "delta_c": 0.011009174311926606,
+                  "delta_ci_lo": -0.017785139019082883,
+                  "delta_ci_hi": 0.045361827720942646,
+                  "martingale_r2": -0.030027478536537755,
+                  "best_penalizer_combined": 0.5,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 83,
+                  "n_dims_combined": 99,
+                  "verdict": "REDUNDANT"
+                },
+                {
+                  "seed": 123,
+                  "n_test": 142,
+                  "n_events": 33,
+                  "c_clinical": 0.7477064220183486,
+                  "c_combined": 0.736085626911315,
+                  "delta_c": -0.011620795107033621,
+                  "delta_ci_lo": -0.06003585863722256,
+                  "delta_ci_hi": 0.04999840725797931,
+                  "martingale_r2": -0.010966288582486605,
+                  "best_penalizer_combined": 2.0,
+                  "penalizer_baseline": 0.1,
+                  "n_dims_baseline": 81,
+                  "n_dims_combined": 97,
+                  "verdict": "REDUNDANT"
+                }
+              ],
+              "mean_delta_c": 0.001732925586136617,
+              "ci_envelope_lo": -0.06003585863722256,
+              "ci_envelope_hi": 0.04999840725797931,
+              "mean_martingale_r2": -0.030731949497412165,
+              "n_seeds_ci_excludes_zero": 0,
+              "n_seeds_gate_pass": 0,
+              "aggregate_verdict": "REDUNDANT"
+            }
+          }
+        },
+        "rec_ln": {
+          "modality": "lymphnode",
+          "test_b": {
+            "modality": "rec_ln",
+            "cohort": "rec_ln: all patients with the slide, full split",
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_train": 247,
+                "n_test": 71,
+                "n_events": 17,
+                "best_penalizer": 1.0,
+                "c_index": 0.6953405017921147,
+                "ci_lower": 0.5501135812239334,
+                "ci_upper": 0.8053985245798775,
+                "ci_width": 0.2552849433559441
+              },
+              {
+                "seed": 7,
+                "n_train": 251,
+                "n_test": 71,
+                "n_events": 17,
+                "best_penalizer": 2.0,
+                "c_index": 0.6929510155316607,
+                "ci_lower": 0.5649474344959519,
+                "ci_upper": 0.816300691010456,
+                "ci_width": 0.25135325651450413
+              },
+              {
+                "seed": 123,
+                "n_train": 243,
+                "n_test": 71,
+                "n_events": 17,
+                "best_penalizer": 0.5,
+                "c_index": 0.6750298685782556,
+                "ci_lower": 0.5229127968003733,
+                "ci_upper": 0.7941613389469308,
+                "ci_width": 0.27124854214655747
+              }
+            ],
+            "mean_c": 0.6877737953006771,
+            "mean_ci_width": 0.2592955806723352,
+            "passes_gate": true
+          },
+          "test_c": {
+            "main": {
+              "modality": "rec_ln",
+              "cohort": "rec_ln: all patients with the slide, full split",
+              "design": {
+                "combined_clinical": "pca",
+                "baseline_penalizer": "fixed"
+              },
+              "per_seed": [
+                {
+                  "seed": 42,
+                  "n_test": 71,
+                  "n_events": 17,
+                  "c_clinical": 0.7562724014336918,
+                  "c_combined": 0.8016726403823178,
+                  "delta_c": 0.04540023894862599,
+                  "delta_ci_lo": -0.045214271511947464,
+                  "delta_ci_hi": 0.17800110741971203,
+                  "martingale_r2": 0.022678864450686675,
+                  "best_penalizer_combined": 2.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 78,
+                  "n_dims_combined": 32,
+                  "verdict": "AMBIGUOUS"
+                },
+                {
+                  "seed": 7,
+                  "n_test": 71,
+                  "n_events": 17,
+                  "c_clinical": 0.7550776583034647,
+                  "c_combined": 0.7646356033452808,
+                  "delta_c": 0.009557945041816063,
+                  "delta_ci_lo": -0.06993459562255197,
+                  "delta_ci_hi": 0.11700084434325604,
+                  "martingale_r2": 0.015206736059790837,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 76,
+                  "n_dims_combined": 32,
+                  "verdict": "AMBIGUOUS"
+                },
+                {
+                  "seed": 123,
+                  "n_test": 71,
+                  "n_events": 17,
+                  "c_clinical": 0.7216248506571087,
+                  "c_combined": 0.7741935483870968,
+                  "delta_c": 0.05256869772998807,
+                  "delta_ci_lo": -0.013926210177079573,
+                  "delta_ci_hi": 0.13266524552333314,
+                  "martingale_r2": 0.015135841344427359,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 76,
+                  "n_dims_combined": 32,
+                  "verdict": "AMBIGUOUS"
+                }
+              ],
+              "mean_delta_c": 0.03584229390681004,
+              "ci_envelope_lo": -0.06993459562255197,
+              "ci_envelope_hi": 0.17800110741971203,
+              "mean_martingale_r2": 0.01767381395163496,
+              "n_seeds_ci_excludes_zero": 0,
+              "n_seeds_gate_pass": 0,
+              "aggregate_verdict": "AMBIGUOUS"
+            },
+            "nested": {
+              "modality": "rec_ln",
+              "cohort": "rec_ln: all patients with the slide, full split",
+              "design": {
+                "combined_clinical": "full",
+                "baseline_penalizer": "cv"
+              },
+              "per_seed": [
+                {
+                  "seed": 42,
+                  "n_test": 71,
+                  "n_events": 17,
+                  "c_clinical": 0.7479091995221028,
+                  "c_combined": 0.7622461170848268,
+                  "delta_c": 0.014336917562724039,
+                  "delta_ci_lo": -0.015995931102818692,
+                  "delta_ci_hi": 0.042913151633138656,
+                  "martingale_r2": 0.09501858839744137,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 5.0,
+                  "n_dims_baseline": 78,
+                  "n_dims_combined": 94,
+                  "verdict": "UNDERPOWERED"
+                },
+                {
+                  "seed": 7,
+                  "n_test": 71,
+                  "n_events": 17,
+                  "c_clinical": 0.7359617682198327,
+                  "c_combined": 0.7431302270011948,
+                  "delta_c": 0.007168458781362075,
+                  "delta_ci_lo": -0.014667076838938989,
+                  "delta_ci_hi": 0.029297037663114058,
+                  "martingale_r2": 0.07826512910635519,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 5.0,
+                  "n_dims_baseline": 76,
+                  "n_dims_combined": 92,
+                  "verdict": "UNDERPOWERED"
+                },
+                {
+                  "seed": 123,
+                  "n_test": 71,
+                  "n_events": 17,
+                  "c_clinical": 0.7240143369175627,
+                  "c_combined": 0.7311827956989247,
+                  "delta_c": 0.007168458781362075,
+                  "delta_ci_lo": -0.013184115728623729,
+                  "delta_ci_hi": 0.02580859323595212,
+                  "martingale_r2": 0.06715095425293638,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 5.0,
+                  "n_dims_baseline": 76,
+                  "n_dims_combined": 92,
+                  "verdict": "UNDERPOWERED"
+                }
+              ],
+              "mean_delta_c": 0.009557945041816063,
+              "ci_envelope_lo": -0.015995931102818692,
+              "ci_envelope_hi": 0.042913151633138656,
+              "mean_martingale_r2": 0.08014489058557765,
+              "n_seeds_ci_excludes_zero": 0,
+              "n_seeds_gate_pass": 0,
+              "aggregate_verdict": "UNDERPOWERED"
+            }
+          }
+        }
+      }
+    },
+    "rule_on": {
+      "clinpath": {
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_test": 152,
+            "n_events": 37,
+            "c_index": 0.727387251196775,
+            "ci_lower": 0.6279168519158886,
+            "ci_upper": 0.807052458034427,
+            "ci_width": 0.1791356061185384,
+            "ci_half_width": 0.0895678030592692,
+            "bootstrap_mean": 0.7281192584542423,
+            "bootstrap_std": 0.045087503961067074
+          },
+          {
+            "seed": 7,
+            "n_test": 152,
+            "n_events": 37,
+            "c_index": 0.7344419249181154,
+            "ci_lower": 0.6362014801363347,
+            "ci_upper": 0.8160109927454375,
+            "ci_width": 0.17980951260910283,
+            "ci_half_width": 0.08990475630455141,
+            "bootstrap_mean": 0.7323418068901932,
+            "bootstrap_std": 0.04542801679304501
+          },
+          {
+            "seed": 123,
+            "n_test": 152,
+            "n_events": 37,
+            "c_index": 0.7362055933484505,
+            "ci_lower": 0.6442041961066338,
+            "ci_upper": 0.8254934921463866,
+            "ci_width": 0.18128929603975275,
+            "ci_half_width": 0.09064464801987637,
+            "bootstrap_mean": 0.7415869353578685,
+            "bootstrap_std": 0.04622333955863446
+          }
+        ],
+        "mean_c_index": 0.7326782564877803,
+        "c_index_range": [
+          0.727387251196775,
+          0.7362055933484505
+        ],
+        "mean_ci_half_width": 0.090039069127899
+      },
+      "cells": {
+        "rec_pt": {
+          "modality": "primary_tumor",
+          "test_b": {
+            "modality": "rec_pt",
+            "cohort": "rec_pt: all patients with the slide, full split",
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_train": 466,
+                "n_test": 146,
+                "n_events": 35,
+                "best_penalizer": 2.0,
+                "c_index": 0.5298528186614829,
+                "ci_lower": 0.4303806207233627,
+                "ci_upper": 0.6248082462173089,
+                "ci_width": 0.1944276254939462
+              },
+              {
+                "seed": 7,
+                "n_train": 475,
+                "n_test": 146,
+                "n_events": 35,
+                "best_penalizer": 0.1,
+                "c_index": 0.5645653985004165,
+                "ci_lower": 0.4697469284315847,
+                "ci_upper": 0.6639103114256976,
+                "ci_width": 0.19416338299411284
+              },
+              {
+                "seed": 123,
+                "n_train": 468,
+                "n_test": 146,
+                "n_events": 35,
+                "best_penalizer": 1.0,
+                "c_index": 0.5284643154679256,
+                "ci_lower": 0.43245451727244016,
+                "ci_upper": 0.619675625986106,
+                "ci_width": 0.18722110871366587
+              }
+            ],
+            "mean_c": 0.5409608442099417,
+            "mean_ci_width": 0.19193737240057498,
+            "passes_gate": false
+          },
+          "test_c": {
+            "main": {
+              "modality": "rec_pt",
+              "cohort": "rec_pt: all patients with the slide, full split",
+              "design": {
+                "combined_clinical": "pca",
+                "baseline_penalizer": "fixed"
+              },
+              "per_seed": [
+                {
+                  "seed": 42,
+                  "n_test": 146,
+                  "n_events": 35,
+                  "c_clinical": 0.7542349347403499,
+                  "c_combined": 0.7384059983337962,
+                  "delta_c": -0.015828936406553695,
+                  "delta_ci_lo": -0.05535640274805721,
+                  "delta_ci_hi": 0.026882102912486876,
+                  "martingale_r2": -0.034618644449068814,
+                  "best_penalizer_combined": 1.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 82,
+                  "n_dims_combined": 32,
+                  "verdict": "REDUNDANT"
+                },
+                {
+                  "seed": 7,
+                  "n_test": 146,
+                  "n_events": 35,
+                  "c_clinical": 0.7658983615662316,
+                  "c_combined": 0.7339627881144126,
+                  "delta_c": -0.031935573451818966,
+                  "delta_ci_lo": -0.07900998036595328,
+                  "delta_ci_hi": 0.01394884260928171,
+                  "martingale_r2": -0.02626208233479832,
+                  "best_penalizer_combined": 0.5,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 83,
+                  "n_dims_combined": 32,
+                  "verdict": "REDUNDANT"
+                },
+                {
+                  "seed": 123,
+                  "n_test": 146,
+                  "n_events": 35,
+                  "c_clinical": 0.7572896417661761,
+                  "c_combined": 0.7156345459594557,
+                  "delta_c": -0.04165509580672033,
+                  "delta_ci_lo": -0.08669139369864616,
+                  "delta_ci_hi": 0.0045970473929177755,
+                  "martingale_r2": -0.04081456591280186,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 81,
+                  "n_dims_combined": 32,
+                  "verdict": "REDUNDANT"
+                }
+              ],
+              "mean_delta_c": -0.029806535221697666,
+              "ci_envelope_lo": -0.08669139369864616,
+              "ci_envelope_hi": 0.026882102912486876,
+              "mean_martingale_r2": -0.033898430898889664,
+              "n_seeds_ci_excludes_zero": 0,
+              "n_seeds_gate_pass": 0,
+              "aggregate_verdict": "REDUNDANT"
+            },
+            "nested": {
+              "modality": "rec_pt",
+              "cohort": "rec_pt: all patients with the slide, full split",
+              "design": {
+                "combined_clinical": "full",
+                "baseline_penalizer": "cv"
+              },
+              "per_seed": [
+                {
+                  "seed": 42,
+                  "n_test": 146,
+                  "n_events": 35,
+                  "c_clinical": 0.7542349347403499,
+                  "c_combined": 0.7509025270758123,
+                  "delta_c": -0.0033324076645375733,
+                  "delta_ci_lo": -0.023607156096227773,
+                  "delta_ci_hi": 0.01875383424242044,
+                  "martingale_r2": -0.034618644449068814,
+                  "best_penalizer_combined": 2.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 82,
+                  "n_dims_combined": 98,
+                  "verdict": "REDUNDANT"
+                },
+                {
+                  "seed": 7,
+                  "n_test": 146,
+                  "n_events": 35,
+                  "c_clinical": 0.757845043043599,
+                  "c_combined": 0.7514579283532352,
+                  "delta_c": -0.006387114690363793,
+                  "delta_ci_lo": -0.027851060859854816,
+                  "delta_ci_hi": 0.015516703074103728,
+                  "martingale_r2": -0.023318750348250594,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 5.0,
+                  "n_dims_baseline": 83,
+                  "n_dims_combined": 99,
+                  "verdict": "REDUNDANT"
+                },
+                {
+                  "seed": 123,
+                  "n_test": 146,
+                  "n_events": 35,
+                  "c_clinical": 0.748958622604832,
+                  "c_combined": 0.7439600111080256,
+                  "delta_c": -0.004998611496806471,
+                  "delta_ci_lo": -0.028094473313525502,
+                  "delta_ci_hi": 0.01991690101943348,
+                  "martingale_r2": -0.04580309622628187,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 5.0,
+                  "n_dims_baseline": 81,
+                  "n_dims_combined": 97,
+                  "verdict": "REDUNDANT"
+                }
+              ],
+              "mean_delta_c": -0.0049060446172359455,
+              "ci_envelope_lo": -0.028094473313525502,
+              "ci_envelope_hi": 0.01991690101943348,
+              "mean_martingale_r2": -0.03458016367453376,
+              "n_seeds_ci_excludes_zero": 0,
+              "n_seeds_gate_pass": 0,
+              "aggregate_verdict": "REDUNDANT"
+            }
+          }
+        },
+        "rec_ln": {
+          "modality": "lymphnode",
+          "test_b": {
+            "modality": "rec_ln",
+            "cohort": "rec_ln: all patients with the slide, full split",
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_train": 252,
+                "n_test": 73,
+                "n_events": 18,
+                "best_penalizer": 5.0,
+                "c_index": 0.6663031624863686,
+                "ci_lower": 0.5119818932808222,
+                "ci_upper": 0.7750935146011764,
+                "ci_width": 0.26311162132035415
+              },
+              {
+                "seed": 7,
+                "n_train": 255,
+                "n_test": 73,
+                "n_events": 18,
+                "best_penalizer": 5.0,
+                "c_index": 0.6575790621592148,
+                "ci_lower": 0.5199653120610448,
+                "ci_upper": 0.7925122599430557,
+                "ci_width": 0.27254694788201095
+              },
+              {
+                "seed": 123,
+                "n_train": 247,
+                "n_test": 73,
+                "n_events": 18,
+                "best_penalizer": 0.5,
+                "c_index": 0.6630316248636859,
+                "ci_lower": 0.5297727104294522,
+                "ci_upper": 0.7877121976554384,
+                "ci_width": 0.25793948722598625
+              }
+            ],
+            "mean_c": 0.6623046165030898,
+            "mean_ci_width": 0.26453268547611714,
+            "passes_gate": true
+          },
+          "test_c": {
+            "main": {
+              "modality": "rec_ln",
+              "cohort": "rec_ln: all patients with the slide, full split",
+              "design": {
+                "combined_clinical": "pca",
+                "baseline_penalizer": "fixed"
+              },
+              "per_seed": [
+                {
+                  "seed": 42,
+                  "n_test": 73,
+                  "n_events": 18,
+                  "c_clinical": 0.7699018538713195,
+                  "c_combined": 0.806979280261723,
+                  "delta_c": 0.03707742639040357,
+                  "delta_ci_lo": -0.049279034957831674,
+                  "delta_ci_hi": 0.14740028730966295,
+                  "martingale_r2": 0.01981359691218887,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 78,
+                  "n_dims_combined": 32,
+                  "verdict": "AMBIGUOUS"
+                },
+                {
+                  "seed": 7,
+                  "n_test": 73,
+                  "n_events": 18,
+                  "c_clinical": 0.7655398037077427,
+                  "c_combined": 0.7557251908396947,
+                  "delta_c": -0.009814612868047967,
+                  "delta_ci_lo": -0.10264429999588597,
+                  "delta_ci_hi": 0.08326168416189704,
+                  "martingale_r2": -0.0023547403164658753,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 76,
+                  "n_dims_combined": 32,
+                  "verdict": "REDUNDANT"
+                },
+                {
+                  "seed": 123,
+                  "n_test": 73,
+                  "n_events": 18,
+                  "c_clinical": 0.732824427480916,
+                  "c_combined": 0.7862595419847328,
+                  "delta_c": 0.05343511450381677,
+                  "delta_ci_lo": -0.0023731046733850235,
+                  "delta_ci_hi": 0.13747810511903494,
+                  "martingale_r2": 0.02634813500905242,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 1.0,
+                  "n_dims_baseline": 76,
+                  "n_dims_combined": 32,
+                  "verdict": "AMBIGUOUS"
+                }
+              ],
+              "mean_delta_c": 0.02689930934205746,
+              "ci_envelope_lo": -0.10264429999588597,
+              "ci_envelope_hi": 0.14740028730966295,
+              "mean_martingale_r2": 0.014602330534925137,
+              "n_seeds_ci_excludes_zero": 0,
+              "n_seeds_gate_pass": 0,
+              "aggregate_verdict": "AMBIGUOUS"
+            },
+            "nested": {
+              "modality": "rec_ln",
+              "cohort": "rec_ln: all patients with the slide, full split",
+              "design": {
+                "combined_clinical": "full",
+                "baseline_penalizer": "cv"
+              },
+              "per_seed": [
+                {
+                  "seed": 42,
+                  "n_test": 73,
+                  "n_events": 18,
+                  "c_clinical": 0.7589967284623773,
+                  "c_combined": 0.7753544165757906,
+                  "delta_c": 0.016357688113413316,
+                  "delta_ci_lo": -0.010564227578343091,
+                  "delta_ci_hi": 0.04543405805526489,
+                  "martingale_r2": 0.07696699321285383,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 5.0,
+                  "n_dims_baseline": 78,
+                  "n_dims_combined": 94,
+                  "verdict": "UNDERPOWERED"
+                },
+                {
+                  "seed": 7,
+                  "n_test": 73,
+                  "n_events": 18,
+                  "c_clinical": 0.7459105779716467,
+                  "c_combined": 0.7513631406761178,
+                  "delta_c": 0.005452562704471031,
+                  "delta_ci_lo": -0.017385814889336052,
+                  "delta_ci_hi": 0.02774964463397296,
+                  "martingale_r2": 0.05271846257630597,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 5.0,
+                  "n_dims_baseline": 76,
+                  "n_dims_combined": 92,
+                  "verdict": "UNDERPOWERED"
+                },
+                {
+                  "seed": 123,
+                  "n_test": 73,
+                  "n_events": 18,
+                  "c_clinical": 0.7350054525627044,
+                  "c_combined": 0.7393675027262814,
+                  "delta_c": 0.004362050163576936,
+                  "delta_ci_lo": -0.014951847108596485,
+                  "delta_ci_hi": 0.022980291860989925,
+                  "martingale_r2": 0.06978714708542522,
+                  "best_penalizer_combined": 5.0,
+                  "penalizer_baseline": 5.0,
+                  "n_dims_baseline": 76,
+                  "n_dims_combined": 92,
+                  "verdict": "UNDERPOWERED"
+                }
+              ],
+              "mean_delta_c": 0.008724100327153761,
+              "ci_envelope_lo": -0.017385814889336052,
+              "ci_envelope_hi": 0.04543405805526489,
+              "mean_martingale_r2": 0.06649086762486167,
+              "n_seeds_ci_excludes_zero": 0,
+              "n_seeds_gate_pass": 0,
+              "aggregate_verdict": "UNDERPOWERED"
+            }
+          }
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "targets",
+      "what": "all patients, rule off",
+      "seed": null,
+      "field": "patients / events",
+      "expected": "753 / 175",
+      "got": "753 / 175",
+      "ok": true
+    },
+    {
+      "check": "targets",
+      "what": "all patients, rule on",
+      "seed": null,
+      "field": "patients / events",
+      "expected": "763 / 179",
+      "got": "763 / 179",
+      "ok": true
+    },
+    {
+      "check": "targets",
+      "what": "kept patients",
+      "seed": null,
+      "field": "lost",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "targets",
+      "what": "kept patients",
+      "seed": null,
+      "field": "durations that differ",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "targets",
+      "what": "kept patients",
+      "seed": null,
+      "field": "events that differ",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "targets",
+      "what": "added patients",
+      "seed": null,
+      "field": "same as those with an event before first treatment",
+      "expected": true,
+      "got": true,
+      "ok": true
+    },
+    {
+      "check": "targets",
+      "what": "added patients",
+      "seed": null,
+      "field": "patients / events",
+      "expected": "10 / 4",
+      "got": "10 / 4",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 42,
+      "field": "n_test",
+      "expected": 148,
+      "got": 148,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 42,
+      "field": "n_events",
+      "expected": 35,
+      "got": 35,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 42,
+      "field": "c_index",
+      "expected": 0.7145223633351739,
+      "got": 0.7145223633351739,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 42,
+      "field": "ci_lower",
+      "expected": 0.6092612122402042,
+      "got": 0.6092612122402042,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 42,
+      "field": "ci_upper",
+      "expected": 0.793586653255981,
+      "got": 0.793586653255981,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 42,
+      "field": "ci_width",
+      "expected": 0.18432544101577675,
+      "got": 0.18432544101577675,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 42,
+      "field": "ci_half_width",
+      "expected": 0.09216272050788837,
+      "got": 0.09216272050788837,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 42,
+      "field": "bootstrap_mean",
+      "expected": 0.7146880001037808,
+      "got": 0.7146880001037808,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 42,
+      "field": "bootstrap_std",
+      "expected": 0.046695767163157244,
+      "got": 0.046695767163157244,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 7,
+      "field": "n_test",
+      "expected": 148,
+      "got": 148,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 7,
+      "field": "n_events",
+      "expected": 35,
+      "got": 35,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 7,
+      "field": "c_index",
+      "expected": 0.7219768083931529,
+      "got": 0.7219768083931529,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 7,
+      "field": "ci_lower",
+      "expected": 0.6284985192885346,
+      "got": 0.6284985192885346,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 7,
+      "field": "ci_upper",
+      "expected": 0.8110854558592507,
+      "got": 0.8110854558592507,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 7,
+      "field": "ci_width",
+      "expected": 0.18258693657071612,
+      "got": 0.18258693657071612,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 7,
+      "field": "ci_half_width",
+      "expected": 0.09129346828535806,
+      "got": 0.09129346828535806,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 7,
+      "field": "bootstrap_mean",
+      "expected": 0.7222842566281156,
+      "got": 0.7222842566281156,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 7,
+      "field": "bootstrap_std",
+      "expected": 0.04708025458356981,
+      "got": 0.04708025458356981,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 123,
+      "field": "n_test",
+      "expected": 148,
+      "got": 148,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 123,
+      "field": "n_events",
+      "expected": 35,
+      "got": 35,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 123,
+      "field": "c_index",
+      "expected": 0.7241855328547764,
+      "got": 0.7241855328547764,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 123,
+      "field": "ci_lower",
+      "expected": 0.6328177257525084,
+      "got": 0.6328177257525084,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 123,
+      "field": "ci_upper",
+      "expected": 0.8180019226318694,
+      "got": 0.8180019226318694,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 123,
+      "field": "ci_width",
+      "expected": 0.18518419687936105,
+      "got": 0.18518419687936105,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 123,
+      "field": "ci_half_width",
+      "expected": 0.09259209843968053,
+      "got": 0.09259209843968053,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 123,
+      "field": "bootstrap_mean",
+      "expected": 0.7287033603550724,
+      "got": 0.7287033603550724,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": 123,
+      "field": "bootstrap_std",
+      "expected": 0.048593514753098185,
+      "got": 0.048593514753098185,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": "all",
+      "field": "mean_c_index",
+      "expected": 0.7202282348610344,
+      "got": 0.7202282348610344,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": "all",
+      "field": "c_index_range",
+      "expected": [
+        0.7145223633351739,
+        0.7241855328547764
+      ],
+      "got": [
+        0.7145223633351739,
+        0.7241855328547764
+      ],
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Clin+Path model c-index",
+      "source": "clinpath_recurrence/clinpath_recurrence.json",
+      "seed": "all",
+      "field": "mean_ci_half_width",
+      "expected": 0.09201609574430898,
+      "got": 0.09201609574430898,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 42,
+      "field": "n_train",
+      "expected": 462,
+      "got": 462,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 42,
+      "field": "n_test",
+      "expected": 142,
+      "got": 142,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 42,
+      "field": "n_events",
+      "expected": 33,
+      "got": 33,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 42,
+      "field": "best_penalizer",
+      "expected": 0.1,
+      "got": 0.1,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 42,
+      "field": "c_index",
+      "expected": 0.5385321100917431,
+      "got": 0.5385321100917431,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 42,
+      "field": "ci_lower",
+      "expected": 0.42650366185039884,
+      "got": 0.42650366185039884,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 42,
+      "field": "ci_upper",
+      "expected": 0.6327136756155557,
+      "got": 0.6327136756155557,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 42,
+      "field": "ci_width",
+      "expected": 0.20621001376515685,
+      "got": 0.20621001376515685,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 7,
+      "field": "n_train",
+      "expected": 471,
+      "got": 471,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 7,
+      "field": "n_test",
+      "expected": 142,
+      "got": 142,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 7,
+      "field": "n_events",
+      "expected": 33,
+      "got": 33,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 7,
+      "field": "best_penalizer",
+      "expected": 0.1,
+      "got": 0.1,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 7,
+      "field": "c_index",
+      "expected": 0.5645259938837921,
+      "got": 0.5645259938837921,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 7,
+      "field": "ci_lower",
+      "expected": 0.46762066686114795,
+      "got": 0.46762066686114795,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 7,
+      "field": "ci_upper",
+      "expected": 0.6542122508668187,
+      "got": 0.6542122508668187,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 7,
+      "field": "ci_width",
+      "expected": 0.18659158400567072,
+      "got": 0.18659158400567072,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 123,
+      "field": "n_train",
+      "expected": 464,
+      "got": 464,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 123,
+      "field": "n_test",
+      "expected": 142,
+      "got": 142,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 123,
+      "field": "n_events",
+      "expected": 33,
+      "got": 33,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 123,
+      "field": "best_penalizer",
+      "expected": 0.1,
+      "got": 0.1,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 123,
+      "field": "c_index",
+      "expected": 0.5403669724770642,
+      "got": 0.5403669724770642,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 123,
+      "field": "ci_lower",
+      "expected": 0.44320274660202547,
+      "got": 0.44320274660202547,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 123,
+      "field": "ci_upper",
+      "expected": 0.6300669368103384,
+      "got": 0.6300669368103384,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": 123,
+      "field": "ci_width",
+      "expected": 0.18686419020831296,
+      "got": 0.18686419020831296,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": "all",
+      "field": "mean_c",
+      "expected": 0.5478083588175331,
+      "got": 0.5478083588175331,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": "all",
+      "field": "mean_ci_width",
+      "expected": 0.1932219293263802,
+      "got": 0.1932219293263802,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_b",
+      "seed": "all",
+      "field": "passes_gate",
+      "expected": false,
+      "got": false,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "n_test",
+      "expected": 142,
+      "got": 142,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "n_events",
+      "expected": 33,
+      "got": 33,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "c_clinical",
+      "expected": 0.7428134556574923,
+      "got": 0.7428134556574923,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "c_combined",
+      "expected": 0.7152905198776759,
+      "got": 0.7152905198776759,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "delta_c",
+      "expected": -0.02752293577981646,
+      "got": -0.02752293577981646,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "delta_ci_lo",
+      "expected": -0.07385172884913578,
+      "got": -0.07385172884913578,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "delta_ci_hi",
+      "expected": 0.023112325683435415,
+      "got": 0.023112325683435415,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "martingale_r2",
+      "expected": -0.032255161527989795,
+      "got": -0.032255161527989795,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "best_penalizer_combined",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "penalizer_baseline",
+      "expected": 1.0,
+      "got": 1.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "n_dims_baseline",
+      "expected": 82,
+      "got": 82,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "n_dims_combined",
+      "expected": 32,
+      "got": 32,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 42,
+      "field": "verdict",
+      "expected": "REDUNDANT",
+      "got": "REDUNDANT",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "n_test",
+      "expected": 142,
+      "got": 142,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "n_events",
+      "expected": 33,
+      "got": 33,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "c_clinical",
+      "expected": 0.7525993883792049,
+      "got": 0.7525993883792049,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "c_combined",
+      "expected": 0.7207951070336391,
+      "got": 0.7207951070336391,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "delta_c",
+      "expected": -0.03180428134556579,
+      "got": -0.03180428134556579,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "delta_ci_lo",
+      "expected": -0.08270676691729323,
+      "got": -0.08270676691729323,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "delta_ci_hi",
+      "expected": 0.029489547833838295,
+      "got": 0.029489547833838295,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "martingale_r2",
+      "expected": -0.030027478536537755,
+      "got": -0.030027478536537755,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "best_penalizer_combined",
+      "expected": 0.1,
+      "got": 0.1,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "penalizer_baseline",
+      "expected": 1.0,
+      "got": 1.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "n_dims_baseline",
+      "expected": 83,
+      "got": 83,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "n_dims_combined",
+      "expected": 32,
+      "got": 32,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 7,
+      "field": "verdict",
+      "expected": "REDUNDANT",
+      "got": "REDUNDANT",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "n_test",
+      "expected": 142,
+      "got": 142,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "n_events",
+      "expected": 33,
+      "got": 33,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "c_clinical",
+      "expected": 0.746177370030581,
+      "got": 0.746177370030581,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "c_combined",
+      "expected": 0.7,
+      "got": 0.7,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "delta_c",
+      "expected": -0.04617737003058109,
+      "got": -0.04617737003058109,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "delta_ci_lo",
+      "expected": -0.09992529966444708,
+      "got": -0.09992529966444708,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "delta_ci_hi",
+      "expected": 0.0032553674413292326,
+      "got": 0.0032553674413292326,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "martingale_r2",
+      "expected": -0.03845012725304464,
+      "got": -0.03845012725304464,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "best_penalizer_combined",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "penalizer_baseline",
+      "expected": 1.0,
+      "got": 1.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "n_dims_baseline",
+      "expected": 81,
+      "got": 81,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "n_dims_combined",
+      "expected": 32,
+      "got": 32,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": 123,
+      "field": "verdict",
+      "expected": "REDUNDANT",
+      "got": "REDUNDANT",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": "all",
+      "field": "design",
+      "expected": {
+        "combined_clinical": "pca",
+        "baseline_penalizer": "fixed"
+      },
+      "got": {
+        "combined_clinical": "pca",
+        "baseline_penalizer": "fixed"
+      },
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": "all",
+      "field": "mean_delta_c",
+      "expected": -0.03516819571865445,
+      "got": -0.03516819571865445,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": "all",
+      "field": "ci_envelope_lo",
+      "expected": -0.09992529966444708,
+      "got": -0.09992529966444708,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": "all",
+      "field": "ci_envelope_hi",
+      "expected": 0.029489547833838295,
+      "got": 0.029489547833838295,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": "all",
+      "field": "mean_martingale_r2",
+      "expected": -0.0335775891058574,
+      "got": -0.0335775891058574,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": "all",
+      "field": "n_seeds_ci_excludes_zero",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": "all",
+      "field": "n_seeds_gate_pass",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / main",
+      "seed": "all",
+      "field": "aggregate_verdict",
+      "expected": "REDUNDANT",
+      "got": "REDUNDANT",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "n_test",
+      "expected": 142,
+      "got": 142,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "n_events",
+      "expected": 33,
+      "got": 33,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "c_clinical",
+      "expected": 0.7290519877675841,
+      "got": 0.7290519877675841,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "c_combined",
+      "expected": 0.7348623853211009,
+      "got": 0.7348623853211009,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "delta_c",
+      "expected": 0.005810397553516866,
+      "got": 0.005810397553516866,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "delta_ci_lo",
+      "expected": -0.017179365484023174,
+      "got": -0.017179365484023174,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "delta_ci_hi",
+      "expected": 0.03815100829344357,
+      "got": 0.03815100829344357,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "martingale_r2",
+      "expected": -0.05120208137321214,
+      "got": -0.05120208137321214,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "best_penalizer_combined",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "penalizer_baseline",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "n_dims_baseline",
+      "expected": 82,
+      "got": 82,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "n_dims_combined",
+      "expected": 98,
+      "got": 98,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 42,
+      "field": "verdict",
+      "expected": "REDUNDANT",
+      "got": "REDUNDANT",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "n_test",
+      "expected": 142,
+      "got": 142,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "n_events",
+      "expected": 33,
+      "got": 33,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "c_clinical",
+      "expected": 0.7525993883792049,
+      "got": 0.7525993883792049,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "c_combined",
+      "expected": 0.7636085626911315,
+      "got": 0.7636085626911315,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "delta_c",
+      "expected": 0.011009174311926606,
+      "got": 0.011009174311926606,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "delta_ci_lo",
+      "expected": -0.017785139019082883,
+      "got": -0.017785139019082883,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "delta_ci_hi",
+      "expected": 0.045361827720942646,
+      "got": 0.045361827720942646,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "martingale_r2",
+      "expected": -0.030027478536537755,
+      "got": -0.030027478536537755,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "best_penalizer_combined",
+      "expected": 0.5,
+      "got": 0.5,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "penalizer_baseline",
+      "expected": 1.0,
+      "got": 1.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "n_dims_baseline",
+      "expected": 83,
+      "got": 83,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "n_dims_combined",
+      "expected": 99,
+      "got": 99,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 7,
+      "field": "verdict",
+      "expected": "REDUNDANT",
+      "got": "REDUNDANT",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "n_test",
+      "expected": 142,
+      "got": 142,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "n_events",
+      "expected": 33,
+      "got": 33,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "c_clinical",
+      "expected": 0.7477064220183486,
+      "got": 0.7477064220183486,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "c_combined",
+      "expected": 0.736085626911315,
+      "got": 0.736085626911315,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "delta_c",
+      "expected": -0.011620795107033621,
+      "got": -0.011620795107033621,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "delta_ci_lo",
+      "expected": -0.06003585863722256,
+      "got": -0.06003585863722256,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "delta_ci_hi",
+      "expected": 0.04999840725797931,
+      "got": 0.04999840725797931,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "martingale_r2",
+      "expected": -0.010966288582486605,
+      "got": -0.010966288582486605,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "best_penalizer_combined",
+      "expected": 2.0,
+      "got": 2.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "penalizer_baseline",
+      "expected": 0.1,
+      "got": 0.1,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "n_dims_baseline",
+      "expected": 81,
+      "got": 81,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "n_dims_combined",
+      "expected": 97,
+      "got": 97,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": 123,
+      "field": "verdict",
+      "expected": "REDUNDANT",
+      "got": "REDUNDANT",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": "all",
+      "field": "design",
+      "expected": {
+        "combined_clinical": "full",
+        "baseline_penalizer": "cv"
+      },
+      "got": {
+        "combined_clinical": "full",
+        "baseline_penalizer": "cv"
+      },
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": "all",
+      "field": "mean_delta_c",
+      "expected": 0.001732925586136617,
+      "got": 0.001732925586136617,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": "all",
+      "field": "ci_envelope_lo",
+      "expected": -0.06003585863722256,
+      "got": -0.06003585863722256,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": "all",
+      "field": "ci_envelope_hi",
+      "expected": 0.04999840725797931,
+      "got": 0.04999840725797931,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": "all",
+      "field": "mean_martingale_r2",
+      "expected": -0.030731949497412165,
+      "got": -0.030731949497412165,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": "all",
+      "field": "n_seeds_ci_excludes_zero",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": "all",
+      "field": "n_seeds_gate_pass",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "primary-tumor WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_pt / test_c / nested",
+      "seed": "all",
+      "field": "aggregate_verdict",
+      "expected": "REDUNDANT",
+      "got": "REDUNDANT",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 42,
+      "field": "n_train",
+      "expected": 247,
+      "got": 247,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 42,
+      "field": "n_test",
+      "expected": 71,
+      "got": 71,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 42,
+      "field": "n_events",
+      "expected": 17,
+      "got": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 42,
+      "field": "best_penalizer",
+      "expected": 1.0,
+      "got": 1.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 42,
+      "field": "c_index",
+      "expected": 0.6953405017921147,
+      "got": 0.6953405017921147,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 42,
+      "field": "ci_lower",
+      "expected": 0.5501135812239334,
+      "got": 0.5501135812239334,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 42,
+      "field": "ci_upper",
+      "expected": 0.8053985245798775,
+      "got": 0.8053985245798775,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 42,
+      "field": "ci_width",
+      "expected": 0.2552849433559441,
+      "got": 0.2552849433559441,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 7,
+      "field": "n_train",
+      "expected": 251,
+      "got": 251,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 7,
+      "field": "n_test",
+      "expected": 71,
+      "got": 71,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 7,
+      "field": "n_events",
+      "expected": 17,
+      "got": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 7,
+      "field": "best_penalizer",
+      "expected": 2.0,
+      "got": 2.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 7,
+      "field": "c_index",
+      "expected": 0.6929510155316607,
+      "got": 0.6929510155316607,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 7,
+      "field": "ci_lower",
+      "expected": 0.5649474344959519,
+      "got": 0.5649474344959519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 7,
+      "field": "ci_upper",
+      "expected": 0.816300691010456,
+      "got": 0.816300691010456,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 7,
+      "field": "ci_width",
+      "expected": 0.25135325651450413,
+      "got": 0.25135325651450413,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 123,
+      "field": "n_train",
+      "expected": 243,
+      "got": 243,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 123,
+      "field": "n_test",
+      "expected": 71,
+      "got": 71,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 123,
+      "field": "n_events",
+      "expected": 17,
+      "got": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 123,
+      "field": "best_penalizer",
+      "expected": 0.5,
+      "got": 0.5,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 123,
+      "field": "c_index",
+      "expected": 0.6750298685782556,
+      "got": 0.6750298685782556,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 123,
+      "field": "ci_lower",
+      "expected": 0.5229127968003733,
+      "got": 0.5229127968003733,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 123,
+      "field": "ci_upper",
+      "expected": 0.7941613389469308,
+      "got": 0.7941613389469308,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": 123,
+      "field": "ci_width",
+      "expected": 0.27124854214655747,
+      "got": 0.27124854214655747,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": "all",
+      "field": "mean_c",
+      "expected": 0.6877737953006771,
+      "got": 0.6877737953006771,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": "all",
+      "field": "mean_ci_width",
+      "expected": 0.2592955806723352,
+      "got": 0.2592955806723352,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, standalone",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_b",
+      "seed": "all",
+      "field": "passes_gate",
+      "expected": true,
+      "got": true,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "n_test",
+      "expected": 71,
+      "got": 71,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "n_events",
+      "expected": 17,
+      "got": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "c_clinical",
+      "expected": 0.7562724014336918,
+      "got": 0.7562724014336918,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "c_combined",
+      "expected": 0.8016726403823178,
+      "got": 0.8016726403823178,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "delta_c",
+      "expected": 0.04540023894862599,
+      "got": 0.04540023894862599,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "delta_ci_lo",
+      "expected": -0.045214271511947464,
+      "got": -0.045214271511947464,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "delta_ci_hi",
+      "expected": 0.17800110741971203,
+      "got": 0.17800110741971203,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "martingale_r2",
+      "expected": 0.022678864450686675,
+      "got": 0.022678864450686675,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "best_penalizer_combined",
+      "expected": 2.0,
+      "got": 2.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "penalizer_baseline",
+      "expected": 1.0,
+      "got": 1.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "n_dims_baseline",
+      "expected": 78,
+      "got": 78,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "n_dims_combined",
+      "expected": 32,
+      "got": 32,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 42,
+      "field": "verdict",
+      "expected": "AMBIGUOUS",
+      "got": "AMBIGUOUS",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "n_test",
+      "expected": 71,
+      "got": 71,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "n_events",
+      "expected": 17,
+      "got": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "c_clinical",
+      "expected": 0.7550776583034647,
+      "got": 0.7550776583034647,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "c_combined",
+      "expected": 0.7646356033452808,
+      "got": 0.7646356033452808,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "delta_c",
+      "expected": 0.009557945041816063,
+      "got": 0.009557945041816063,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "delta_ci_lo",
+      "expected": -0.06993459562255197,
+      "got": -0.06993459562255197,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "delta_ci_hi",
+      "expected": 0.11700084434325604,
+      "got": 0.11700084434325604,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "martingale_r2",
+      "expected": 0.015206736059790837,
+      "got": 0.015206736059790837,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "best_penalizer_combined",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "penalizer_baseline",
+      "expected": 1.0,
+      "got": 1.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "n_dims_baseline",
+      "expected": 76,
+      "got": 76,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "n_dims_combined",
+      "expected": 32,
+      "got": 32,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 7,
+      "field": "verdict",
+      "expected": "AMBIGUOUS",
+      "got": "AMBIGUOUS",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "n_test",
+      "expected": 71,
+      "got": 71,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "n_events",
+      "expected": 17,
+      "got": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "c_clinical",
+      "expected": 0.7216248506571087,
+      "got": 0.7216248506571087,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "c_combined",
+      "expected": 0.7741935483870968,
+      "got": 0.7741935483870968,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "delta_c",
+      "expected": 0.05256869772998807,
+      "got": 0.05256869772998807,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "delta_ci_lo",
+      "expected": -0.013926210177079573,
+      "got": -0.013926210177079573,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "delta_ci_hi",
+      "expected": 0.13266524552333314,
+      "got": 0.13266524552333314,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "martingale_r2",
+      "expected": 0.015135841344427359,
+      "got": 0.015135841344427359,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "best_penalizer_combined",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "penalizer_baseline",
+      "expected": 1.0,
+      "got": 1.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "n_dims_baseline",
+      "expected": 76,
+      "got": 76,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "n_dims_combined",
+      "expected": 32,
+      "got": 32,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": 123,
+      "field": "verdict",
+      "expected": "AMBIGUOUS",
+      "got": "AMBIGUOUS",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": "all",
+      "field": "design",
+      "expected": {
+        "combined_clinical": "pca",
+        "baseline_penalizer": "fixed"
+      },
+      "got": {
+        "combined_clinical": "pca",
+        "baseline_penalizer": "fixed"
+      },
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": "all",
+      "field": "mean_delta_c",
+      "expected": 0.03584229390681004,
+      "got": 0.03584229390681004,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": "all",
+      "field": "ci_envelope_lo",
+      "expected": -0.06993459562255197,
+      "got": -0.06993459562255197,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": "all",
+      "field": "ci_envelope_hi",
+      "expected": 0.17800110741971203,
+      "got": 0.17800110741971203,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": "all",
+      "field": "mean_martingale_r2",
+      "expected": 0.01767381395163496,
+      "got": 0.01767381395163496,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": "all",
+      "field": "n_seeds_ci_excludes_zero",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": "all",
+      "field": "n_seeds_gate_pass",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, main design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / main",
+      "seed": "all",
+      "field": "aggregate_verdict",
+      "expected": "AMBIGUOUS",
+      "got": "AMBIGUOUS",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "n_test",
+      "expected": 71,
+      "got": 71,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "n_events",
+      "expected": 17,
+      "got": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "c_clinical",
+      "expected": 0.7479091995221028,
+      "got": 0.7479091995221028,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "c_combined",
+      "expected": 0.7622461170848268,
+      "got": 0.7622461170848268,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "delta_c",
+      "expected": 0.014336917562724039,
+      "got": 0.014336917562724039,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "delta_ci_lo",
+      "expected": -0.015995931102818692,
+      "got": -0.015995931102818692,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "delta_ci_hi",
+      "expected": 0.042913151633138656,
+      "got": 0.042913151633138656,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "martingale_r2",
+      "expected": 0.09501858839744137,
+      "got": 0.09501858839744137,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "best_penalizer_combined",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "penalizer_baseline",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "n_dims_baseline",
+      "expected": 78,
+      "got": 78,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "n_dims_combined",
+      "expected": 94,
+      "got": 94,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 42,
+      "field": "verdict",
+      "expected": "UNDERPOWERED",
+      "got": "UNDERPOWERED",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "n_test",
+      "expected": 71,
+      "got": 71,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "n_events",
+      "expected": 17,
+      "got": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "c_clinical",
+      "expected": 0.7359617682198327,
+      "got": 0.7359617682198327,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "c_combined",
+      "expected": 0.7431302270011948,
+      "got": 0.7431302270011948,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "delta_c",
+      "expected": 0.007168458781362075,
+      "got": 0.007168458781362075,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "delta_ci_lo",
+      "expected": -0.014667076838938989,
+      "got": -0.014667076838938989,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "delta_ci_hi",
+      "expected": 0.029297037663114058,
+      "got": 0.029297037663114058,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "martingale_r2",
+      "expected": 0.07826512910635519,
+      "got": 0.07826512910635519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "best_penalizer_combined",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "penalizer_baseline",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "n_dims_baseline",
+      "expected": 76,
+      "got": 76,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "n_dims_combined",
+      "expected": 92,
+      "got": 92,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 7,
+      "field": "verdict",
+      "expected": "UNDERPOWERED",
+      "got": "UNDERPOWERED",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "n_test",
+      "expected": 71,
+      "got": 71,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "n_events",
+      "expected": 17,
+      "got": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "c_clinical",
+      "expected": 0.7240143369175627,
+      "got": 0.7240143369175627,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "c_combined",
+      "expected": 0.7311827956989247,
+      "got": 0.7311827956989247,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "delta_c",
+      "expected": 0.007168458781362075,
+      "got": 0.007168458781362075,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "delta_ci_lo",
+      "expected": -0.013184115728623729,
+      "got": -0.013184115728623729,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "delta_ci_hi",
+      "expected": 0.02580859323595212,
+      "got": 0.02580859323595212,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "martingale_r2",
+      "expected": 0.06715095425293638,
+      "got": 0.06715095425293638,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "best_penalizer_combined",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "penalizer_baseline",
+      "expected": 5.0,
+      "got": 5.0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "n_dims_baseline",
+      "expected": 76,
+      "got": 76,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "n_dims_combined",
+      "expected": 92,
+      "got": 92,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": 123,
+      "field": "verdict",
+      "expected": "UNDERPOWERED",
+      "got": "UNDERPOWERED",
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": "all",
+      "field": "design",
+      "expected": {
+        "combined_clinical": "full",
+        "baseline_penalizer": "cv"
+      },
+      "got": {
+        "combined_clinical": "full",
+        "baseline_penalizer": "cv"
+      },
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": "all",
+      "field": "mean_delta_c",
+      "expected": 0.009557945041816063,
+      "got": 0.009557945041816063,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": "all",
+      "field": "ci_envelope_lo",
+      "expected": -0.015995931102818692,
+      "got": -0.015995931102818692,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": "all",
+      "field": "ci_envelope_hi",
+      "expected": 0.042913151633138656,
+      "got": 0.042913151633138656,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": "all",
+      "field": "mean_martingale_r2",
+      "expected": 0.08014489058557765,
+      "got": 0.08014489058557765,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": "all",
+      "field": "n_seeds_ci_excludes_zero",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": "all",
+      "field": "n_seeds_gate_pass",
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "lymph-node WSI, nested design",
+      "source": "wsi_comparisons/wsi_comparisons.json: cells / rec_ln / test_c / nested",
+      "seed": "all",
+      "field": "aggregate_verdict",
+      "expected": "UNDERPOWERED",
+      "got": "UNDERPOWERED",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: Clin+Path model c-index",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "148 / 35",
+      "got": "148 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: Clin+Path model c-index",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "148 / 35",
+      "got": "148 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: Clin+Path model c-index",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "148 / 35",
+      "got": "148 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: Clin+Path model c-index",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, standalone",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "142 / 33",
+      "got": "142 / 33",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, standalone",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "142 / 33",
+      "got": "142 / 33",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, standalone",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "142 / 33",
+      "got": "142 / 33",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, standalone",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, main design",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "142 / 33",
+      "got": "142 / 33",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, main design",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "142 / 33",
+      "got": "142 / 33",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, main design",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "142 / 33",
+      "got": "142 / 33",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, main design",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, nested design",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "142 / 33",
+      "got": "142 / 33",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, nested design",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "142 / 33",
+      "got": "142 / 33",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, nested design",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "142 / 33",
+      "got": "142 / 33",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: primary-tumor WSI, nested design",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, standalone",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "71 / 17",
+      "got": "71 / 17",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, standalone",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "71 / 17",
+      "got": "71 / 17",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, standalone",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "71 / 17",
+      "got": "71 / 17",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, standalone",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, main design",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "71 / 17",
+      "got": "71 / 17",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, main design",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "71 / 17",
+      "got": "71 / 17",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, main design",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "71 / 17",
+      "got": "71 / 17",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, main design",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, nested design",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "71 / 17",
+      "got": "71 / 17",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, nested design",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "71 / 17",
+      "got": "71 / 17",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, nested design",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "71 / 17",
+      "got": "71 / 17",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule off: lymph-node WSI, nested design",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: Clin+Path model c-index",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "152 / 37",
+      "got": "152 / 37",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: Clin+Path model c-index",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "152 / 37",
+      "got": "152 / 37",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: Clin+Path model c-index",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "152 / 37",
+      "got": "152 / 37",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: Clin+Path model c-index",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, standalone",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "146 / 35",
+      "got": "146 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, standalone",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "146 / 35",
+      "got": "146 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, standalone",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "146 / 35",
+      "got": "146 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, standalone",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, main design",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "146 / 35",
+      "got": "146 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, main design",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "146 / 35",
+      "got": "146 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, main design",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "146 / 35",
+      "got": "146 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, main design",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, nested design",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "146 / 35",
+      "got": "146 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, nested design",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "146 / 35",
+      "got": "146 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, nested design",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "146 / 35",
+      "got": "146 / 35",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: primary-tumor WSI, nested design",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, standalone",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "73 / 18",
+      "got": "73 / 18",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, standalone",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "73 / 18",
+      "got": "73 / 18",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, standalone",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "73 / 18",
+      "got": "73 / 18",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, standalone",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, main design",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "73 / 18",
+      "got": "73 / 18",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, main design",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "73 / 18",
+      "got": "73 / 18",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, main design",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "73 / 18",
+      "got": "73 / 18",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, main design",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, nested design",
+      "seed": 42,
+      "field": "test patients / events",
+      "expected": "73 / 18",
+      "got": "73 / 18",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, nested design",
+      "seed": 7,
+      "field": "test patients / events",
+      "expected": "73 / 18",
+      "got": "73 / 18",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, nested design",
+      "seed": 123,
+      "field": "test patients / events",
+      "expected": "73 / 18",
+      "got": "73 / 18",
+      "ok": true
+    },
+    {
+      "check": "counts",
+      "what": "rule on: lymph-node WSI, nested design",
+      "seed": null,
+      "field": "seeds",
+      "expected": [
+        42,
+        7,
+        123
+      ],
+      "got": [
+        42,
+        7,
+        123
+      ],
+      "ok": true
+    }
+  ],
+  "checks_ok": true
+}

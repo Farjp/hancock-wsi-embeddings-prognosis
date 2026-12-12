@@ -1,0 +1,42 @@
+(a) HANCOCK's 763 patients: tumor site by HPV/p16 status
+    CUP          negative       2
+    Hypopharynx  not_tested    89
+    Larynx       not_tested   207
+    Oral_Cavity  not_tested   134
+    Oropharynx   negative     189
+    Oropharynx   not_tested     1
+    Oropharynx   positive     141
+    tested: 332 of 763; tested and oropharynx: 330 of 331 oropharyngeal patients
+
+(b) the two endpoints: all patients with the endpoint, training+validation and test (split of seed 42; the test patients are the same in every seed)
+    target columns: ['duration', 'event', 'time_bin']
+  cancer-specific survival, training and validation patients (611 with the endpoint of 611)
+    oropharynx, p16 negative           patients  145   events  33
+    oropharynx, p16 not_tested         patients    1   events   0
+    oropharynx, p16 positive           patients  111   events  11
+    other site (p16 negative)          patients    1   events   0
+    other site (p16 not tested)        patients  353   events  55
+    oropharynx, all                    patients  257   events  44
+    all                                patients  611   events  99
+  cancer-specific survival, test patients (152 with the endpoint of 152)
+    oropharynx, p16 negative           patients   44   events   7
+    oropharynx, p16 positive           patients   30   events   2
+    other site (p16 negative)          patients    1   events   0
+    other site (p16 not tested)        patients   77   events  16
+    oropharynx, all                    patients   74   events   9
+    all                                patients  152   events  25
+  recurrence, training and validation patients (605 with the endpoint of 611)
+    oropharynx, p16 negative           patients  142   events  39
+    oropharynx, p16 not_tested         patients    1   events   0
+    oropharynx, p16 positive           patients  111   events  15
+    other site (p16 negative)          patients    1   events   1
+    other site (p16 not tested)        patients  350   events  85
+    oropharynx, all                    patients  254   events  54
+    all                                patients  605   events 140
+  recurrence, test patients (148 with the endpoint of 152)
+    oropharynx, p16 negative           patients   44   events  11
+    oropharynx, p16 positive           patients   30   events   5
+    other site (p16 negative)          patients    1   events   1
+    other site (p16 not tested)        patients   73   events  18
+    oropharynx, all                    patients   74   events  16
+    all                                patients  148   events  35

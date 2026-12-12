@@ -1,0 +1,25 @@
+2026-04-29 22:45:07 | INFO    | src.data.splits | Loaded split file data/DataSplits_DataDictionaries/dataset_split_in.json  — keys: ['train', 'test']
+2026-04-29 22:45:07 | INFO    | src.data.splits | No explicit val key — carved 91 val patients from 611 train (fraction=0.15, seed=42).
+2026-04-29 22:45:07 | INFO    | src.data.splits | Split sizes  —  train=520  val=91  test=152
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | Clinicopathological merge: 763 patients (clinical=763, pathological=763) × 48 cols
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | TMA cell-density: 736 patients × 4 cols
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | Appended TMA cell-density: clinicopath 48 → 52 cols, 736/763 patients matched.
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | Clinicopathological feature selection: 29 cols kept (strict_baseline=True, excluded 23)
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | Clinicopathological features: 763 patients x 105 dims
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | Converted duration from days to months (/ 30.4375).
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | Competing-risk handling=censor: flipped event 1→0 for 89 non-tumor-specific deaths (kept their durations).
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | Survival targets: 763 patients, 124 events (16.3%), median duration=39.8, 20 time bins.
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | Indexed WSI h5 paths from data/WSI_UNI/WSI_UNI_encodings/WSI_LymphNode/h5_files — 369 patients
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | WSI LymphNode (attention_mil): 369 patient h5 paths indexed
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | Indexed PrimaryTumor h5 paths — 709 unique patients
+2026-04-29 22:45:07 | INFO    | src.data.preprocessing | WSI PrimaryTumor (attention_mil): 709 patient h5 paths indexed
+2026-04-29 22:45:07 | INFO    | __main__ | Test set (complete_case=False): 152 patients with valid targets.
+2026-04-29 22:45:07 | INFO    | src.data.dataset | Dataset: 152 patients | clinicopath=105 (152/152), wsi_ln=1024 (73/152), wsi_pt=1024 (146/152) | avg modalities/patient=2.44, n_modalities histogram: {1: 2, 2: 81, 3: 69}
+2026-04-29 22:45:11 | INFO    | src.training.evaluate | ==================================================
+2026-04-29 22:45:11 | INFO    | src.training.evaluate |   TEST SET RESULTS
+2026-04-29 22:45:11 | INFO    | src.training.evaluate | ==================================================
+2026-04-29 22:45:11 | INFO    | src.training.evaluate |                c_index: 0.6403
+2026-04-29 22:45:11 | INFO    | src.training.evaluate |            mean_td_auc: 0.6359
+2026-04-29 22:45:11 | INFO    | src.training.evaluate |                    ibs: 0.1429
+2026-04-29 22:45:11 | INFO    | src.training.evaluate | ==================================================
+2026-04-29 22:45:11 | INFO    | src.utils.io | Saved JSON: results/deep_models/attention_pooling/attention_pooling/test_metrics.json

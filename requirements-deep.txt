@@ -1,0 +1,6 @@
+# Only for the deep survival models of Supplementary Notes S4 to S6, on top of requirements.txt.
+# With these versions, reruns of single training runs reproduced the stored outputs in
+# results/deep_models/ exactly. pip chooses the torch build for your platform.
+-r requirements.txt
+optuna==4.8.0
+torch==2.11.0

@@ -1,0 +1,418 @@
+{
+  "histology": {
+    "n_patients": 763,
+    "squamous_cell_carcinoma": 741,
+    "no_type_recorded": 20,
+    "another_type": 2,
+    "not_squamous": 22,
+    "not_squamous_in_test_set": 4,
+    "their_cancer_specific_events": 0,
+    "their_recurrences": 0
+  },
+  "missing_values": {
+    "positive_nodes_missing": 152,
+    "of_them_resected_nodes_0": 152,
+    "of_them_NX": 152,
+    "infiltration_depth_missing": 137,
+    "infiltration_depth_missing_by_site": {
+      "Larynx": 50,
+      "Oropharynx": 48,
+      "Hypopharynx": 22,
+      "Oral_Cavity": 16,
+      "CUP": 1
+    },
+    "infiltration_depth_recorded_0": 1
+  },
+  "days_to_first_treatment": {
+    "n_patients": 763,
+    "n_zero": 56,
+    "all_patients": {
+      "median": 25.0,
+      "q1": 14.0,
+      "q3": 36.0
+    },
+    "without_zero": {
+      "median": 26.0,
+      "q1": 17.0,
+      "q3": 38.0
+    }
+  },
+  "cancer_specific_events": {
+    "n_patients": 763,
+    "events": 124,
+    "events_percent": 16.3,
+    "deaths": 213,
+    "unknown_cause_deaths": 9,
+    "unknown_cause_deaths_counted_as_events": 9,
+    "test_patients": 152,
+    "test_events": 25,
+    "unknown_cause_deaths_in_test_set": 3,
+    "events_if_unknown_censored": 115,
+    "test_events_if_unknown_censored": 22
+  },
+  "recurrence": {
+    "n_patients": 753,
+    "recurrences": 175,
+    "median_months_to_recurrence_among_recurrences": 11.203285420944558,
+    "recurrence_free_survival_events": 293,
+    "deaths_without_recorded_recurrence": 118,
+    "test_patients": 148,
+    "test_recurrences": 35,
+    "test_recurrence_free_survival_events": 56
+  },
+  "detectable_effects": {
+    "cancer_specific": [
+      {
+        "comparison": "all_test_patients",
+        "test_patients": 152,
+        "test_events": 25,
+        "detectable_delta_c": 0.08017527579071328
+      },
+      {
+        "comparison": "css_pt_all",
+        "test_patients": 146,
+        "test_events": 24,
+        "detectable_delta_c": 0.0818285481975686
+      },
+      {
+        "comparison": "css_pt_N0",
+        "test_patients": 45,
+        "test_events": 5,
+        "detectable_delta_c": 0.1792773667828281
+      },
+      {
+        "comparison": "css_pt_N+",
+        "test_patients": 73,
+        "test_events": 16,
+        "detectable_delta_c": 0.10021909473839159
+      },
+      {
+        "comparison": "css_ln_all",
+        "test_patients": 73,
+        "test_events": 14,
+        "detectable_delta_c": 0.10713871889248582
+      },
+      {
+        "comparison": "css_ln_N+",
+        "test_patients": 71,
+        "test_events": 14,
+        "detectable_delta_c": 0.10713871889248582
+      },
+      {
+        "comparison": "both_slide_types_323",
+        "test_patients": 69,
+        "test_events": 13,
+        "detectable_delta_c": 0.11118310303380129
+      }
+    ],
+    "se_anchor_25_events": 0.036945453346370206,
+    "recurrence": {
+      "test_patients": 148,
+      "test_events": 35,
+      "bootstrap_se": 0.04745651216660842,
+      "detectable_delta_c": 0.10298530959553066,
+      "detectable_delta_c_with_se_0_047": 0.10199463319168456
+    }
+  },
+  "risk_score_correlations": {
+    "main_analysis": {
+      "fits": [
+        {
+          "comparison": "css_pt",
+          "seed": 42,
+          "r": 0.992858975519631
+        },
+        {
+          "comparison": "css_pt",
+          "seed": 7,
+          "r": 0.9921587991858852
+        },
+        {
+          "comparison": "css_pt",
+          "seed": 123,
+          "r": 0.9931123139681494
+        },
+        {
+          "comparison": "css_ln",
+          "seed": 42,
+          "r": 0.9736680728308444
+        },
+        {
+          "comparison": "css_ln",
+          "seed": 7,
+          "r": 0.9772497943901535
+        },
+        {
+          "comparison": "css_ln",
+          "seed": 123,
+          "r": 0.9766485684493176
+        },
+        {
+          "comparison": "rec_pt",
+          "seed": 42,
+          "r": 0.9854891506183437
+        },
+        {
+          "comparison": "rec_pt",
+          "seed": 7,
+          "r": 0.9663768895555914
+        },
+        {
+          "comparison": "rec_pt",
+          "seed": 123,
+          "r": 0.8584610583255827
+        },
+        {
+          "comparison": "rec_ln",
+          "seed": 42,
+          "r": 0.9830205770192582
+        },
+        {
+          "comparison": "rec_ln",
+          "seed": 7,
+          "r": 0.9836088982435514
+        },
+        {
+          "comparison": "rec_ln",
+          "seed": 123,
+          "r": 0.9836708086257451
+        }
+      ],
+      "min": 0.8584610583255827,
+      "max": 0.9931123139681494
+    },
+    "first_analysis": {
+      "fits": [
+        {
+          "comparison": "css_pt",
+          "seed": 42,
+          "r": 0.8290095401076655
+        },
+        {
+          "comparison": "css_pt",
+          "seed": 7,
+          "r": 0.8771499459623384
+        },
+        {
+          "comparison": "css_pt",
+          "seed": 123,
+          "r": 0.8672512672269403
+        },
+        {
+          "comparison": "css_ln",
+          "seed": 42,
+          "r": 0.7412805518953103
+        },
+        {
+          "comparison": "css_ln",
+          "seed": 7,
+          "r": 0.7635459754164418
+        },
+        {
+          "comparison": "css_ln",
+          "seed": 123,
+          "r": 0.8025987880270453
+        },
+        {
+          "comparison": "rec_pt",
+          "seed": 42,
+          "r": 0.7632742982112746
+        },
+        {
+          "comparison": "rec_pt",
+          "seed": 7,
+          "r": 0.7844630131069519
+        },
+        {
+          "comparison": "rec_pt",
+          "seed": 123,
+          "r": 0.7843889826442072
+        },
+        {
+          "comparison": "rec_ln",
+          "seed": 42,
+          "r": 0.7102270777248679
+        },
+        {
+          "comparison": "rec_ln",
+          "seed": 7,
+          "r": 0.7411234178147162
+        },
+        {
+          "comparison": "rec_ln",
+          "seed": 123,
+          "r": 0.7128919753652527
+        }
+      ],
+      "min": 0.7102270777248679,
+      "max": 0.8771499459623384
+    }
+  },
+  "events_per_feature": {
+    "fits": [
+      {
+        "fit": "css_all",
+        "seed": 42,
+        "train_patients": 520,
+        "train_events": 82,
+        "features": 85,
+        "events_per_feature": 0.9647058823529412
+      },
+      {
+        "fit": "css_all",
+        "seed": 7,
+        "train_patients": 520,
+        "train_events": 84,
+        "features": 85,
+        "events_per_feature": 0.9882352941176471
+      },
+      {
+        "fit": "css_all",
+        "seed": 123,
+        "train_patients": 520,
+        "train_events": 89,
+        "features": 84,
+        "events_per_feature": 1.0595238095238095
+      },
+      {
+        "fit": "rec_all",
+        "seed": 42,
+        "train_patients": 515,
+        "train_events": 110,
+        "features": 85,
+        "events_per_feature": 1.2941176470588236
+      },
+      {
+        "fit": "rec_all",
+        "seed": 7,
+        "train_patients": 515,
+        "train_events": 121,
+        "features": 85,
+        "events_per_feature": 1.423529411764706
+      },
+      {
+        "fit": "rec_all",
+        "seed": 123,
+        "train_patients": 515,
+        "train_events": 119,
+        "features": 84,
+        "events_per_feature": 1.4166666666666667
+      },
+      {
+        "fit": "css_pt",
+        "seed": 42,
+        "train_patients": 466,
+        "train_events": 69,
+        "features": 82,
+        "events_per_feature": 0.8414634146341463
+      },
+      {
+        "fit": "css_pt",
+        "seed": 7,
+        "train_patients": 475,
+        "train_events": 73,
+        "features": 83,
+        "events_per_feature": 0.8795180722891566
+      },
+      {
+        "fit": "css_pt",
+        "seed": 123,
+        "train_patients": 468,
+        "train_events": 77,
+        "features": 81,
+        "events_per_feature": 0.9506172839506173
+      },
+      {
+        "fit": "css_ln",
+        "seed": 42,
+        "train_patients": 252,
+        "train_events": 53,
+        "features": 78,
+        "events_per_feature": 0.6794871794871795
+      },
+      {
+        "fit": "css_ln",
+        "seed": 7,
+        "train_patients": 255,
+        "train_events": 56,
+        "features": 76,
+        "events_per_feature": 0.7368421052631579
+      },
+      {
+        "fit": "css_ln",
+        "seed": 123,
+        "train_patients": 247,
+        "train_events": 56,
+        "features": 76,
+        "events_per_feature": 0.7368421052631579
+      },
+      {
+        "fit": "rec_pt",
+        "seed": 42,
+        "train_patients": 462,
+        "train_events": 94,
+        "features": 82,
+        "events_per_feature": 1.146341463414634
+      },
+      {
+        "fit": "rec_pt",
+        "seed": 7,
+        "train_patients": 471,
+        "train_events": 106,
+        "features": 83,
+        "events_per_feature": 1.2771084337349397
+      },
+      {
+        "fit": "rec_pt",
+        "seed": 123,
+        "train_patients": 464,
+        "train_events": 104,
+        "features": 81,
+        "events_per_feature": 1.2839506172839505
+      },
+      {
+        "fit": "rec_ln",
+        "seed": 42,
+        "train_patients": 247,
+        "train_events": 64,
+        "features": 78,
+        "events_per_feature": 0.8205128205128205
+      },
+      {
+        "fit": "rec_ln",
+        "seed": 7,
+        "train_patients": 251,
+        "train_events": 71,
+        "features": 76,
+        "events_per_feature": 0.9342105263157895
+      },
+      {
+        "fit": "rec_ln",
+        "seed": 123,
+        "train_patients": 243,
+        "train_events": 70,
+        "features": 76,
+        "events_per_feature": 0.9210526315789473
+      }
+    ],
+    "events_per_feature_min": 0.6794871794871795,
+    "events_per_feature_max": 1.423529411764706,
+    "css_all_features": [
+      84,
+      85
+    ],
+    "wsi_fit_train_events_min": 53,
+    "wsi_fit_train_events_max": 106,
+    "events_per_component_min": 3.3125,
+    "events_per_component_max": 6.625
+  },
+  "penalty_shrinkage": {
+    "patients": 520,
+    "events": 85,
+    "log_hazard_ratio": 0.2,
+    "replicates": 200,
+    "seed": 20260502,
+    "mean_share_kept": 0.14006611220184462,
+    "first_order_share": 0.14049586776859505
+  }
+}

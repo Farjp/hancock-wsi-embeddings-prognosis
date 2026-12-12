@@ -1,0 +1,724 @@
+{
+  "experiment": "proportional_hazards_tests",
+  "method": "Grambsch-Therneau scaled Schoenfeld residuals (lifelines 0.30.3)",
+  "time_transform": "rank",
+  "significance_threshold": 0.05,
+  "models": [
+    {
+      "model_id": "M1_parsimonious",
+      "time_transform": "rank",
+      "n_total": 608,
+      "n_events": 101,
+      "global_chi2": 1.4841783862422928,
+      "global_df": 5,
+      "global_p": 0.9148883711330585,
+      "ph_assumption_violated_global": false,
+      "covariates": [
+        {
+          "covariate": "age_z",
+          "label": "Age (z-scored)",
+          "test_statistic": 0.09753549059428808,
+          "p": 0.754807429531041,
+          "-log2(p)": 0.4058194715053929
+        },
+        {
+          "covariate": "t_stage_binary",
+          "label": "T-stage (T3/T4 vs T1/T2)",
+          "test_statistic": 0.15839560507040426,
+          "p": 0.6906379599118092,
+          "-log2(p)": 0.5339984628804467
+        },
+        {
+          "covariate": "n_stage_binary",
+          "label": "N-stage (N+ vs N0)",
+          "test_statistic": 0.033804659774608385,
+          "p": 0.8541229434431923,
+          "-log2(p)": 0.22748434690368455
+        },
+        {
+          "covariate": "sex_male",
+          "label": "Sex (male vs female)",
+          "test_statistic": 0.8838059101321492,
+          "p": 0.3471613859500077,
+          "-log2(p)": 1.5263216061962077
+        },
+        {
+          "covariate": "site_opc",
+          "label": "Site (OPC vs non-OPC)",
+          "test_statistic": 0.3106367206708429,
+          "p": 0.5772897307134526,
+          "-log2(p)": 0.7926325331144155
+        }
+      ],
+      "dropped_features": [],
+      "model_label": "M1: Parsimonious Cox (5 features, full cohort)"
+    },
+    {
+      "model_id": "M2_hpv",
+      "time_transform": "rank",
+      "n_total": 303,
+      "n_events": 46,
+      "global_chi2": 0.7163980854628481,
+      "global_df": 5,
+      "global_p": 0.982056602022739,
+      "ph_assumption_violated_global": false,
+      "covariates": [
+        {
+          "covariate": "age_z",
+          "label": "Age (z-scored)",
+          "test_statistic": 0.05488152587566269,
+          "p": 0.8147768772445477,
+          "-log2(p)": 0.2955230566036536
+        },
+        {
+          "covariate": "t_stage_binary",
+          "label": "T-stage (T3/T4 vs T1/T2)",
+          "test_statistic": 0.07599265774870188,
+          "p": 0.782803338479104,
+          "-log2(p)": 0.35327818614163253
+        },
+        {
+          "covariate": "n_stage_binary",
+          "label": "N-stage (N+ vs N0)",
+          "test_statistic": 0.13196752766565265,
+          "p": 0.7164006982344284,
+          "-log2(p)": 0.4811613514511817
+        },
+        {
+          "covariate": "sex_male",
+          "label": "Sex (male vs female)",
+          "test_statistic": 0.41715015766048813,
+          "p": 0.5183624963847013,
+          "-log2(p)": 0.9479667521221142
+        },
+        {
+          "covariate": "hpv_positive",
+          "label": "HPV-positive",
+          "test_statistic": 0.03640621651234273,
+          "p": 0.8486790518609799,
+          "-log2(p)": 0.23670902736401003
+        }
+      ],
+      "dropped_features": [
+        "site_opc"
+      ],
+      "model_label": "M2: Cox + HPV (HPV-tested subset)"
+    },
+    {
+      "model_id": "M3_full_features",
+      "time_transform": "rank",
+      "n_total": 854,
+      "n_events": 141,
+      "global_chi2": 17.172378064197616,
+      "global_df": 86,
+      "global_p": 1.0,
+      "ph_assumption_violated_global": false,
+      "covariates": [
+        {
+          "covariate": "year_of_initial_diagnosis",
+          "label": "year_of_initial_diagnosis",
+          "test_statistic": 0.019638800820336706,
+          "p": 0.8885505574995443,
+          "-log2(p)": 0.17047422861792327
+        },
+        {
+          "covariate": "age_at_initial_diagnosis",
+          "label": "age_at_initial_diagnosis",
+          "test_statistic": 0.5004026071074236,
+          "p": 0.47932327352709114,
+          "-log2(p)": 1.0609291032155905
+        },
+        {
+          "covariate": "days_to_first_treatment",
+          "label": "days_to_first_treatment",
+          "test_statistic": 0.9564585832759039,
+          "p": 0.32808075094012523,
+          "-log2(p)": 1.6078771439383117
+        },
+        {
+          "covariate": "number_of_positive_lymph_nodes",
+          "label": "number_of_positive_lymph_nodes",
+          "test_statistic": 0.04507267382116484,
+          "p": 0.8318704529977132,
+          "-log2(p)": 0.2655692196095837
+        },
+        {
+          "covariate": "number_of_resected_lymph_nodes",
+          "label": "number_of_resected_lymph_nodes",
+          "test_statistic": 0.04912600361748523,
+          "p": 0.8245911310603877,
+          "-log2(p)": 0.2782491505714088
+        },
+        {
+          "covariate": "infiltration_depth_in_mm",
+          "label": "infiltration_depth_in_mm",
+          "test_statistic": 0.12997680573160744,
+          "p": 0.7184560887296428,
+          "-log2(p)": 0.4770281114934127
+        },
+        {
+          "covariate": "sex_female",
+          "label": "sex_female",
+          "test_statistic": 0.695006187862038,
+          "p": 0.40446679245154393,
+          "-log2(p)": 1.305906835574782
+        },
+        {
+          "covariate": "sex_male",
+          "label": "Sex (male vs female)",
+          "test_statistic": 0.6950061878620364,
+          "p": 0.4044667924515446,
+          "-log2(p)": 1.3059068355747798
+        },
+        {
+          "covariate": "smoking_status_former",
+          "label": "smoking_status_former",
+          "test_statistic": 0.04006959704267431,
+          "p": 0.8413445655523093,
+          "-log2(p)": 0.24923132983201882
+        },
+        {
+          "covariate": "smoking_status_non-smoker",
+          "label": "smoking_status_non-smoker",
+          "test_statistic": 0.3900675961937413,
+          "p": 0.5322638724618844,
+          "-log2(p)": 0.9097864485730563
+        },
+        {
+          "covariate": "smoking_status_smoker",
+          "label": "smoking_status_smoker",
+          "test_statistic": 0.22716405793185462,
+          "p": 0.6336346565856222,
+          "-log2(p)": 0.6582768492475475
+        },
+        {
+          "covariate": "smoking_status_nan",
+          "label": "smoking_status_nan",
+          "test_statistic": 0.09022947141067354,
+          "p": 0.7638856327245342,
+          "-log2(p)": 0.3885714375845052
+        },
+        {
+          "covariate": "primarily_metastasis_no",
+          "label": "primarily_metastasis_no",
+          "test_statistic": 0.014152056156003321,
+          "p": 0.9053051328448102,
+          "-log2(p)": 0.14352396076141935
+        },
+        {
+          "covariate": "primarily_metastasis_yes",
+          "label": "primarily_metastasis_yes",
+          "test_statistic": 0.31311657405293875,
+          "p": 0.5757739982486462,
+          "-log2(p)": 0.7964254561158303
+        },
+        {
+          "covariate": "primarily_metastasis_nan",
+          "label": "primarily_metastasis_nan",
+          "test_statistic": 0.32206043042492544,
+          "p": 0.5703720249300189,
+          "-log2(p)": 0.8100248713181687
+        },
+        {
+          "covariate": "primary_tumor_site_CUP",
+          "label": "primary_tumor_site_CUP",
+          "test_statistic": 0.019316563950551032,
+          "p": 0.8894627592357804,
+          "-log2(p)": 0.16899389208249038
+        },
+        {
+          "covariate": "primary_tumor_site_Hypopharynx",
+          "label": "primary_tumor_site_Hypopharynx",
+          "test_statistic": 0.032474609033504284,
+          "p": 0.8569899625963565,
+          "-log2(p)": 0.2226497878626124
+        },
+        {
+          "covariate": "primary_tumor_site_Larynx",
+          "label": "primary_tumor_site_Larynx",
+          "test_statistic": 0.25348032404261495,
+          "p": 0.614635065821753,
+          "-log2(p)": 0.702198017764453
+        },
+        {
+          "covariate": "primary_tumor_site_Oral_Cavity",
+          "label": "primary_tumor_site_Oral_Cavity",
+          "test_statistic": 0.06732871732537017,
+          "p": 0.7952666255339014,
+          "-log2(p)": 0.3304894673874673
+        },
+        {
+          "covariate": "primary_tumor_site_Oropharynx",
+          "label": "primary_tumor_site_Oropharynx",
+          "test_statistic": 0.2957946567464867,
+          "p": 0.5865308840174449,
+          "-log2(p)": 0.7697210189511793
+        },
+        {
+          "covariate": "pT_stage_TX",
+          "label": "pT_stage_TX",
+          "test_statistic": 0.0013469568868485539,
+          "p": 0.9707234820587173,
+          "-log2(p)": 0.042867703338136234
+        },
+        {
+          "covariate": "pT_stage_pT1",
+          "label": "pT_stage_pT1",
+          "test_statistic": 0.7247358921767982,
+          "p": 0.3945948307532898,
+          "-log2(p)": 1.3415560382061285
+        },
+        {
+          "covariate": "pT_stage_pT1a",
+          "label": "pT_stage_pT1a",
+          "test_statistic": 2.024336622192177e-05,
+          "p": 0.9964101197463421,
+          "-log2(p)": 0.0051884209263128546
+        },
+        {
+          "covariate": "pT_stage_pT1b",
+          "label": "pT_stage_pT1b",
+          "test_statistic": 0.02059740995852147,
+          "p": 0.8858811139721201,
+          "-log2(p)": 0.17481499406548504
+        },
+        {
+          "covariate": "pT_stage_pT2",
+          "label": "pT_stage_pT2",
+          "test_statistic": 0.07017250052586341,
+          "p": 0.7910857850678162,
+          "-log2(p)": 0.33809394635700596
+        },
+        {
+          "covariate": "pT_stage_pT3",
+          "label": "pT_stage_pT3",
+          "test_statistic": 0.02092452723391023,
+          "p": 0.8849847488083663,
+          "-log2(p)": 0.17627550184780283
+        },
+        {
+          "covariate": "pT_stage_pT4a",
+          "label": "pT_stage_pT4a",
+          "test_statistic": 0.36287741058503453,
+          "p": 0.5469125219651672,
+          "-log2(p)": 0.8706180008450426
+        },
+        {
+          "covariate": "pT_stage_pT4b",
+          "label": "pT_stage_pT4b",
+          "test_statistic": 0.07869625214792919,
+          "p": 0.7790720455064162,
+          "-log2(p)": 0.36017134569064824
+        },
+        {
+          "covariate": "pN_stage_NX",
+          "label": "pN_stage_NX",
+          "test_statistic": 0.055245488460907106,
+          "p": 0.8141749020456306,
+          "-log2(p)": 0.29658934559365485
+        },
+        {
+          "covariate": "pN_stage_pN0",
+          "label": "pN_stage_pN0",
+          "test_statistic": 0.019311384735777263,
+          "p": 0.8894774838588546,
+          "-log2(p)": 0.16897000916593824
+        },
+        {
+          "covariate": "pN_stage_pN1",
+          "label": "pN_stage_pN1",
+          "test_statistic": 0.015330380365138256,
+          "p": 0.9014610318463553,
+          "-log2(p)": 0.14966296637684795
+        },
+        {
+          "covariate": "pN_stage_pN1a",
+          "label": "pN_stage_pN1a",
+          "test_statistic": 0.4175027886816778,
+          "p": 0.5181857415369364,
+          "-log2(p)": 0.9484587761986907
+        },
+        {
+          "covariate": "pN_stage_pN2",
+          "label": "pN_stage_pN2",
+          "test_statistic": 0.043534764711379695,
+          "p": 0.8347215832675662,
+          "-log2(p)": 0.2606330199584025
+        },
+        {
+          "covariate": "pN_stage_pN2a",
+          "label": "pN_stage_pN2a",
+          "test_statistic": 0.3933723531134556,
+          "p": 0.5305320551229329,
+          "-log2(p)": 0.9144881724565377
+        },
+        {
+          "covariate": "pN_stage_pN2b",
+          "label": "pN_stage_pN2b",
+          "test_statistic": 0.18772199117551017,
+          "p": 0.6648193859281362,
+          "-log2(p)": 0.588965643623551
+        },
+        {
+          "covariate": "pN_stage_pN2c",
+          "label": "pN_stage_pN2c",
+          "test_statistic": 0.0029553234169737205,
+          "p": 0.9566460474758903,
+          "-log2(p)": 0.06394285879391215
+        },
+        {
+          "covariate": "pN_stage_pN3",
+          "label": "pN_stage_pN3",
+          "test_statistic": 0.49971098526229335,
+          "p": 0.4796271402793528,
+          "-log2(p)": 1.060014797189043
+        },
+        {
+          "covariate": "pN_stage_pN3b",
+          "label": "pN_stage_pN3b",
+          "test_statistic": 0.062190835134019795,
+          "p": 0.8030661552510399,
+          "-log2(p)": 0.31640925543701953
+        },
+        {
+          "covariate": "grading_G1",
+          "label": "grading_G1",
+          "test_statistic": 0.002178608427566477,
+          "p": 0.9627718049116918,
+          "-log2(p)": 0.05473420225410941
+        },
+        {
+          "covariate": "grading_G2",
+          "label": "grading_G2",
+          "test_statistic": 0.06873482220437203,
+          "p": 0.7931878621651487,
+          "-log2(p)": 0.3342654941336749
+        },
+        {
+          "covariate": "grading_G3",
+          "label": "grading_G3",
+          "test_statistic": 0.009340525577558321,
+          "p": 0.9230072114046681,
+          "-log2(p)": 0.11558617527513182
+        },
+        {
+          "covariate": "grading_hpv_association_p16",
+          "label": "grading_hpv_association_p16",
+          "test_statistic": 0.17054551372562793,
+          "p": 0.6796274467972527,
+          "-log2(p)": 0.5571839778586027
+        },
+        {
+          "covariate": "hpv_association_p16_negative",
+          "label": "hpv_association_p16_negative",
+          "test_statistic": 0.05345377969604118,
+          "p": 0.8171588593079384,
+          "-log2(p)": 0.29131152293381424
+        },
+        {
+          "covariate": "hpv_association_p16_not_tested",
+          "label": "hpv_association_p16_not_tested",
+          "test_statistic": 0.27562468014157127,
+          "p": 0.5995834027040163,
+          "-log2(p)": 0.7379676468384441
+        },
+        {
+          "covariate": "hpv_association_p16_positive",
+          "label": "hpv_association_p16_positive",
+          "test_statistic": 0.17054551372562787,
+          "p": 0.679627446797253,
+          "-log2(p)": 0.5571839778586022
+        },
+        {
+          "covariate": "perinodal_invasion_no",
+          "label": "perinodal_invasion_no",
+          "test_statistic": 0.05782992124480512,
+          "p": 0.8099593090215417,
+          "-log2(p)": 0.3040786636153068
+        },
+        {
+          "covariate": "perinodal_invasion_yes",
+          "label": "perinodal_invasion_yes",
+          "test_statistic": 0.8496140810324289,
+          "p": 0.3566615352881143,
+          "-log2(p)": 1.4873724603591583
+        },
+        {
+          "covariate": "perinodal_invasion_nan",
+          "label": "perinodal_invasion_nan",
+          "test_statistic": 0.34267667571784843,
+          "p": 0.5582882537443725,
+          "-log2(p)": 0.8409178924195345
+        },
+        {
+          "covariate": "lymphovascular_invasion_L_no",
+          "label": "lymphovascular_invasion_L_no",
+          "test_statistic": 0.43333154424993414,
+          "p": 0.5103587219066141,
+          "-log2(p)": 0.9704164470323217
+        },
+        {
+          "covariate": "lymphovascular_invasion_L_yes",
+          "label": "lymphovascular_invasion_L_yes",
+          "test_statistic": 0.4333315442499386,
+          "p": 0.5103587219066119,
+          "-log2(p)": 0.9704164470323279
+        },
+        {
+          "covariate": "vascular_invasion_V_no",
+          "label": "vascular_invasion_V_no",
+          "test_statistic": 0.00034738991361481095,
+          "p": 0.9851295702562043,
+          "-log2(p)": 0.02161460577781839
+        },
+        {
+          "covariate": "vascular_invasion_V_yes",
+          "label": "vascular_invasion_V_yes",
+          "test_statistic": 0.0003473899136146008,
+          "p": 0.9851295702562087,
+          "-log2(p)": 0.021614605777811886
+        },
+        {
+          "covariate": "perineural_invasion_Pn_no",
+          "label": "perineural_invasion_Pn_no",
+          "test_statistic": 0.020677537837590427,
+          "p": 0.8856608800152633,
+          "-log2(p)": 0.17517369901304802
+        },
+        {
+          "covariate": "perineural_invasion_Pn_yes",
+          "label": "perineural_invasion_Pn_yes",
+          "test_statistic": 0.020677537837590267,
+          "p": 0.8856608800152638,
+          "-log2(p)": 0.1751736990130473
+        },
+        {
+          "covariate": "resection_status_R0",
+          "label": "resection_status_R0",
+          "test_statistic": 0.1505806789471445,
+          "p": 0.6979810572476902,
+          "-log2(p)": 0.5187402117270125
+        },
+        {
+          "covariate": "resection_status_R1",
+          "label": "resection_status_R1",
+          "test_statistic": 0.3822538495440542,
+          "p": 0.5363994757339343,
+          "-log2(p)": 0.8986202677054205
+        },
+        {
+          "covariate": "resection_status_R2",
+          "label": "resection_status_R2",
+          "test_statistic": 0.5708130687509717,
+          "p": 0.449936005317947,
+          "-log2(p)": 1.1522082742802453
+        },
+        {
+          "covariate": "resection_status_RX",
+          "label": "resection_status_RX",
+          "test_statistic": 1.234413137642333e-05,
+          "p": 0.9971967009129419,
+          "-log2(p)": 0.00404998500661637
+        },
+        {
+          "covariate": "resection_status_carcinoma_in_situ_CIS Absent",
+          "label": "resection_status_carcinoma_in_situ_CIS Absent",
+          "test_statistic": 0.0001927775845766713,
+          "p": 0.9889221781883741,
+          "-log2(p)": 0.016071100251992047
+        },
+        {
+          "covariate": "resection_status_carcinoma_in_situ_Ris0",
+          "label": "resection_status_carcinoma_in_situ_Ris0",
+          "test_statistic": 0.0008926235463509766,
+          "p": 0.9761653035930644,
+          "-log2(p)": 0.034802620787196134
+        },
+        {
+          "covariate": "resection_status_carcinoma_in_situ_Ris1",
+          "label": "resection_status_carcinoma_in_situ_Ris1",
+          "test_statistic": 0.004008796253997849,
+          "p": 0.9495156272556718,
+          "-log2(p)": 0.07473635024852199
+        },
+        {
+          "covariate": "carcinoma_in_situ_no",
+          "label": "carcinoma_in_situ_no",
+          "test_statistic": 0.020151178269801867,
+          "p": 0.8871156721661017,
+          "-log2(p)": 0.17280586321321836
+        },
+        {
+          "covariate": "carcinoma_in_situ_yes",
+          "label": "carcinoma_in_situ_yes",
+          "test_statistic": 0.02015117826980273,
+          "p": 0.8871156721660992,
+          "-log2(p)": 0.17280586321322233
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_0",
+          "label": "closest_resection_margin_in_cm_0",
+          "test_statistic": 0.2051080170961116,
+          "p": 0.6506290134220062,
+          "-log2(p)": 0.6200929371459444
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_0.1",
+          "label": "closest_resection_margin_in_cm_0.1",
+          "test_statistic": 0.24625765230065996,
+          "p": 0.6197225944782722,
+          "-log2(p)": 0.6903055263720604
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_0.2",
+          "label": "closest_resection_margin_in_cm_0.2",
+          "test_statistic": 0.13916526190898504,
+          "p": 0.7091122689893834,
+          "-log2(p)": 0.49591403710981036
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_0.3",
+          "label": "closest_resection_margin_in_cm_0.3",
+          "test_statistic": 0.5477495203002687,
+          "p": 0.4592386996468587,
+          "-log2(p)": 1.1226838730913293
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_0.4",
+          "label": "closest_resection_margin_in_cm_0.4",
+          "test_statistic": 0.018872042435584758,
+          "p": 0.8907339540707188,
+          "-log2(p)": 0.16693350540457655
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_0.5",
+          "label": "closest_resection_margin_in_cm_0.5",
+          "test_statistic": 0.0003400890178474354,
+          "p": 0.9852866437837795,
+          "-log2(p)": 0.021384594272479546
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_0.6",
+          "label": "closest_resection_margin_in_cm_0.6",
+          "test_statistic": 0.002606006578319134,
+          "p": 0.959286426854635,
+          "-log2(p)": 0.0599664507541247
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_0.7",
+          "label": "closest_resection_margin_in_cm_0.7",
+          "test_statistic": 0.002308824209851181,
+          "p": 0.9616762143190722,
+          "-log2(p)": 0.05637685850648094
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_0.8",
+          "label": "closest_resection_margin_in_cm_0.8",
+          "test_statistic": 0.000739450585473292,
+          "p": 0.9783059258879888,
+          "-log2(p)": 0.03164241422332003
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_1",
+          "label": "closest_resection_margin_in_cm_1",
+          "test_statistic": 0.0019382193059250365,
+          "p": 0.9648843069483497,
+          "-log2(p)": 0.05157212639060219
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_1.1",
+          "label": "closest_resection_margin_in_cm_1.1",
+          "test_statistic": 0.015412461567510192,
+          "p": 0.9011989365080557,
+          "-log2(p)": 0.1500824838167504
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_1.2",
+          "label": "closest_resection_margin_in_cm_1.2",
+          "test_statistic": 1.4491079680458008,
+          "p": 0.22867114051602497,
+          "-log2(p)": 2.1286537932462455
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_1.3",
+          "label": "closest_resection_margin_in_cm_1.3",
+          "test_statistic": 0.18541856120033973,
+          "p": 0.6667573823999425,
+          "-log2(p)": 0.5847662013686415
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_<0.1",
+          "label": "closest_resection_margin_in_cm_<0.1",
+          "test_statistic": 0.25576970850071035,
+          "p": 0.6130414323292204,
+          "-log2(p)": 0.7059435133107236
+        },
+        {
+          "covariate": "closest_resection_margin_in_cm_nan",
+          "label": "closest_resection_margin_in_cm_nan",
+          "test_statistic": 0.20822928394868787,
+          "p": 0.648158827153231,
+          "-log2(p)": 0.6255807153121935
+        },
+        {
+          "covariate": "histologic_type_Mucoepidermoid_Carcinoma",
+          "label": "histologic_type_Mucoepidermoid_Carcinoma",
+          "test_statistic": 0.0029490697501923947,
+          "p": 0.9566918966128908,
+          "-log2(p)": 0.06387371646304832
+        },
+        {
+          "covariate": "histologic_type_SCC_Acantholytic",
+          "label": "histologic_type_SCC_Acantholytic",
+          "test_statistic": 0.17770442597542813,
+          "p": 0.6733534880252634,
+          "-log2(p)": 0.5705640246169639
+        },
+        {
+          "covariate": "histologic_type_SCC_Basaloid",
+          "label": "histologic_type_SCC_Basaloid",
+          "test_statistic": 0.11173597551835768,
+          "p": 0.7381763424531755,
+          "-log2(p)": 0.4379625929749292
+        },
+        {
+          "covariate": "histologic_type_SCC_Conventional-Keratinizing",
+          "label": "histologic_type_SCC_Conventional-Keratinizing",
+          "test_statistic": 0.23390779819083773,
+          "p": 0.6286412726949591,
+          "-log2(p)": 0.6696911012144966
+        },
+        {
+          "covariate": "histologic_type_SCC_Conventional-NonKeratinizing",
+          "label": "histologic_type_SCC_Conventional-NonKeratinizing",
+          "test_statistic": 0.6114833778935914,
+          "p": 0.4342298382326959,
+          "-log2(p)": 1.2034692303085668
+        },
+        {
+          "covariate": "histologic_type_SCC_Lymphoepithelial",
+          "label": "histologic_type_SCC_Lymphoepithelial",
+          "test_statistic": 0.00033008505809170157,
+          "p": 0.9855046367719617,
+          "-log2(p)": 0.021065435762509997
+        },
+        {
+          "covariate": "histologic_type_SCC_Sarcomatoid",
+          "label": "histologic_type_SCC_Sarcomatoid",
+          "test_statistic": 0.3379579255351466,
+          "p": 0.5610103242939635,
+          "-log2(p)": 0.8339007738382388
+        },
+        {
+          "covariate": "histologic_type_nan",
+          "label": "histologic_type_nan",
+          "test_statistic": 0.22678278613249234,
+          "p": 0.6339196735035667,
+          "-log2(p)": 0.6576280525983514
+        }
+      ],
+      "dropped_features": [],
+      "model_label": "M3: Full-feature clinical Cox (86 features)"
+    }
+  ]
+}

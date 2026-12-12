@@ -1,0 +1,503 @@
+{
+  "question": "How does \u0394c change when the model with the added modality holds every Clin+Path feature unchanged and both models choose their penalty by the same cross-validation (main analysis), against our first analysis?",
+  "designs": {
+    "as_published": {
+      "combined_clinical": "pca",
+      "baseline_penalizer": "fixed"
+    },
+    "nested": {
+      "combined_clinical": "full",
+      "baseline_penalizer": "cv"
+    }
+  },
+  "unchanged": [
+    "patients",
+    "splits",
+    "seeds 42/7/123",
+    "16 principal components of the modality",
+    "B=500 event-stratified paired bootstrap",
+    "R\u00b2 of the martingale residuals"
+  ],
+  "comparison": [
+    {
+      "cell": "CSS / LN WSI",
+      "as_published": {
+        "mean_delta_c": 0.12751677852348997,
+        "ci_envelope": [
+          -0.10305668988710062,
+          0.3475828653816965
+        ],
+        "mean_martingale_r2": 0.04370669644751857,
+        "seeds_ci_excludes_zero": 2,
+        "seeds_gate_pass": 1,
+        "verdict": "AMBIGUOUS"
+      },
+      "nested": {
+        "mean_delta_c": 0.04306487695749439,
+        "ci_envelope": [
+          -0.009255989893788027,
+          0.13432857425644576
+        ],
+        "mean_martingale_r2": 0.07416507368130738,
+        "seeds_ci_excludes_zero": 1,
+        "seeds_gate_pass": 1,
+        "verdict": "UNDERPOWERED"
+      },
+      "shift_delta_c": -0.08445190156599558,
+      "verdict_changed": true
+    },
+    {
+      "cell": "CSS / PT WSI",
+      "as_published": {
+        "mean_delta_c": -0.025727069351230408,
+        "ci_envelope": [
+          -0.2391299496916586,
+          0.145441972693032
+        ],
+        "mean_martingale_r2": -0.07594047899186289,
+        "seeds_ci_excludes_zero": 0,
+        "seeds_gate_pass": 0,
+        "verdict": "REDUNDANT"
+      },
+      "nested": {
+        "mean_delta_c": -0.006711409395973182,
+        "ci_envelope": [
+          -0.06285159690462848,
+          0.04120348353346809
+        ],
+        "mean_martingale_r2": -0.06600839632857491,
+        "seeds_ci_excludes_zero": 0,
+        "seeds_gate_pass": 0,
+        "verdict": "REDUNDANT"
+      },
+      "shift_delta_c": 0.019015659955257225,
+      "verdict_changed": false
+    },
+    {
+      "cell": "CSS / Blood",
+      "as_published": {
+        "mean_delta_c": -0.022775991425509123,
+        "ci_envelope": [
+          -0.1111694025709473,
+          0.060499463059938106
+        ],
+        "mean_martingale_r2": 0.028697112197593782,
+        "seeds_ci_excludes_zero": 0,
+        "seeds_gate_pass": 0,
+        "verdict": "AMBIGUOUS"
+      },
+      "nested": {
+        "mean_delta_c": 0.007234726688102877,
+        "ci_envelope": [
+          -0.023110317318568812,
+          0.05009083964772197
+        ],
+        "mean_martingale_r2": 0.02959908581348473,
+        "seeds_ci_excludes_zero": 0,
+        "seeds_gate_pass": 0,
+        "verdict": "AMBIGUOUS"
+      },
+      "shift_delta_c": 0.030010718113612,
+      "verdict_changed": false
+    }
+  ],
+  "any_verdict_changed": true,
+  "full": {
+    "CSS / LN WSI": {
+      "as_published": {
+        "modality": "CSS / LN WSI",
+        "cohort": "matched pathology (n=323)",
+        "design": {
+          "combined_clinical": "pca",
+          "baseline_penalizer": "fixed"
+        },
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.6895973154362416,
+            "c_combined": 0.7231543624161074,
+            "delta_c": 0.033557046979865834,
+            "delta_ci_lo": -0.10305668988710062,
+            "delta_ci_hi": 0.19599157383736482,
+            "martingale_r2": 0.03149440603397202,
+            "best_penalizer_combined": 0.1,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 74,
+            "n_dims_combined": 32,
+            "verdict": "AMBIGUOUS"
+          },
+          {
+            "seed": 7,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.6493288590604027,
+            "c_combined": 0.8171140939597316,
+            "delta_c": 0.16778523489932884,
+            "delta_ci_lo": 0.012044339500670296,
+            "delta_ci_hi": 0.3475828653816965,
+            "martingale_r2": 0.04721930722286194,
+            "best_penalizer_combined": 0.5,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 73,
+            "n_dims_combined": 32,
+            "verdict": "AMBIGUOUS"
+          },
+          {
+            "seed": 123,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.5939597315436241,
+            "c_combined": 0.7751677852348994,
+            "delta_c": 0.18120805369127524,
+            "delta_ci_lo": 0.03743481713167383,
+            "delta_ci_hi": 0.32746339961689314,
+            "martingale_r2": 0.05240637608572174,
+            "best_penalizer_combined": 5.0,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 75,
+            "n_dims_combined": 32,
+            "verdict": "INDEPENDENT_SIGNAL"
+          }
+        ],
+        "mean_delta_c": 0.12751677852348997,
+        "ci_envelope_lo": -0.10305668988710062,
+        "ci_envelope_hi": 0.3475828653816965,
+        "mean_martingale_r2": 0.04370669644751857,
+        "n_seeds_ci_excludes_zero": 2,
+        "n_seeds_gate_pass": 1,
+        "aggregate_verdict": "AMBIGUOUS"
+      },
+      "nested": {
+        "modality": "CSS / LN WSI",
+        "cohort": "matched pathology (n=323)",
+        "design": {
+          "combined_clinical": "full",
+          "baseline_penalizer": "cv"
+        },
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.6644295302013423,
+            "c_combined": 0.7197986577181208,
+            "delta_c": 0.05536912751677847,
+            "delta_ci_lo": -0.009255989893788027,
+            "delta_ci_hi": 0.13432857425644576,
+            "martingale_r2": 0.06087802710745127,
+            "best_penalizer_combined": 5.0,
+            "penalizer_baseline": 5.0,
+            "n_dims_baseline": 74,
+            "n_dims_combined": 90,
+            "verdict": "UNDERPOWERED"
+          },
+          {
+            "seed": 7,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.662751677852349,
+            "c_combined": 0.7063758389261745,
+            "delta_c": 0.043624161073825496,
+            "delta_ci_lo": 0.002240298436308215,
+            "delta_ci_hi": 0.10581240866214961,
+            "martingale_r2": 0.07620364868457341,
+            "best_penalizer_combined": 5.0,
+            "penalizer_baseline": 5.0,
+            "n_dims_baseline": 73,
+            "n_dims_combined": 89,
+            "verdict": "INDEPENDENT_SIGNAL"
+          },
+          {
+            "seed": 123,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.6174496644295302,
+            "c_combined": 0.6476510067114094,
+            "delta_c": 0.030201342281879207,
+            "delta_ci_lo": -0.00911179637233668,
+            "delta_ci_hi": 0.07966125336568144,
+            "martingale_r2": 0.08541354525189748,
+            "best_penalizer_combined": 5.0,
+            "penalizer_baseline": 5.0,
+            "n_dims_baseline": 75,
+            "n_dims_combined": 91,
+            "verdict": "UNDERPOWERED"
+          }
+        ],
+        "mean_delta_c": 0.04306487695749439,
+        "ci_envelope_lo": -0.009255989893788027,
+        "ci_envelope_hi": 0.13432857425644576,
+        "mean_martingale_r2": 0.07416507368130738,
+        "n_seeds_ci_excludes_zero": 1,
+        "n_seeds_gate_pass": 1,
+        "aggregate_verdict": "UNDERPOWERED"
+      }
+    },
+    "CSS / PT WSI": {
+      "as_published": {
+        "modality": "CSS / PT WSI",
+        "cohort": "matched pathology (n=323)",
+        "design": {
+          "combined_clinical": "pca",
+          "baseline_penalizer": "fixed"
+        },
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.6895973154362416,
+            "c_combined": 0.5738255033557047,
+            "delta_c": -0.11577181208053688,
+            "delta_ci_lo": -0.2391299496916586,
+            "delta_ci_hi": -0.007266789748476408,
+            "martingale_r2": -0.08293135654577166,
+            "best_penalizer_combined": 0.1,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 74,
+            "n_dims_combined": 32,
+            "verdict": "REDUNDANT"
+          },
+          {
+            "seed": 7,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.6493288590604027,
+            "c_combined": 0.6610738255033557,
+            "delta_c": 0.011744966442952975,
+            "delta_ci_lo": -0.13201106034434715,
+            "delta_ci_hi": 0.145441972693032,
+            "martingale_r2": -0.06074597465056053,
+            "best_penalizer_combined": 0.1,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 73,
+            "n_dims_combined": 32,
+            "verdict": "REDUNDANT"
+          },
+          {
+            "seed": 123,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.5939597315436241,
+            "c_combined": 0.6208053691275168,
+            "delta_c": 0.02684563758389269,
+            "delta_ci_lo": -0.07959873607437915,
+            "delta_ci_hi": 0.13674780776073875,
+            "martingale_r2": -0.08414410577925646,
+            "best_penalizer_combined": 1.0,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 75,
+            "n_dims_combined": 32,
+            "verdict": "REDUNDANT"
+          }
+        ],
+        "mean_delta_c": -0.025727069351230408,
+        "ci_envelope_lo": -0.2391299496916586,
+        "ci_envelope_hi": 0.145441972693032,
+        "mean_martingale_r2": -0.07594047899186289,
+        "n_seeds_ci_excludes_zero": 0,
+        "n_seeds_gate_pass": 0,
+        "aggregate_verdict": "REDUNDANT"
+      },
+      "nested": {
+        "modality": "CSS / PT WSI",
+        "cohort": "matched pathology (n=323)",
+        "design": {
+          "combined_clinical": "full",
+          "baseline_penalizer": "cv"
+        },
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.6644295302013423,
+            "c_combined": 0.6543624161073825,
+            "delta_c": -0.010067114093959773,
+            "delta_ci_lo": -0.06285159690462848,
+            "delta_ci_hi": 0.035006098996340544,
+            "martingale_r2": -0.07805132742954668,
+            "best_penalizer_combined": 5.0,
+            "penalizer_baseline": 5.0,
+            "n_dims_baseline": 74,
+            "n_dims_combined": 90,
+            "verdict": "REDUNDANT"
+          },
+          {
+            "seed": 7,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.662751677852349,
+            "c_combined": 0.6526845637583892,
+            "delta_c": -0.010067114093959773,
+            "delta_ci_lo": -0.05766449433223795,
+            "delta_ci_hi": 0.027631703584052474,
+            "martingale_r2": -0.055677609581408216,
+            "best_penalizer_combined": 5.0,
+            "penalizer_baseline": 5.0,
+            "n_dims_baseline": 73,
+            "n_dims_combined": 89,
+            "verdict": "REDUNDANT"
+          },
+          {
+            "seed": 123,
+            "n_test": 69,
+            "n_events": 13,
+            "c_clinical": 0.6174496644295302,
+            "c_combined": 0.6174496644295302,
+            "delta_c": 0.0,
+            "delta_ci_lo": -0.04359293769431821,
+            "delta_ci_hi": 0.04120348353346809,
+            "martingale_r2": -0.06429625197476985,
+            "best_penalizer_combined": 5.0,
+            "penalizer_baseline": 5.0,
+            "n_dims_baseline": 75,
+            "n_dims_combined": 91,
+            "verdict": "REDUNDANT"
+          }
+        ],
+        "mean_delta_c": -0.006711409395973182,
+        "ci_envelope_lo": -0.06285159690462848,
+        "ci_envelope_hi": 0.04120348353346809,
+        "mean_martingale_r2": -0.06600839632857491,
+        "n_seeds_ci_excludes_zero": 0,
+        "n_seeds_gate_pass": 0,
+        "aggregate_verdict": "REDUNDANT"
+      }
+    },
+    "CSS / Blood": {
+      "as_published": {
+        "modality": "CSS / Blood",
+        "cohort": "full in-distribution (n=763)",
+        "design": {
+          "combined_clinical": "pca",
+          "baseline_penalizer": "fixed"
+        },
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_test": 152,
+            "n_events": 25,
+            "c_clinical": 0.7636655948553055,
+            "c_combined": 0.7319131832797428,
+            "delta_c": -0.031752411575562745,
+            "delta_ci_lo": -0.1111694025709473,
+            "delta_ci_hi": 0.043461061305468576,
+            "martingale_r2": 0.021329699673112823,
+            "best_penalizer_combined": 0.1,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 85,
+            "n_dims_combined": 32,
+            "verdict": "AMBIGUOUS"
+          },
+          {
+            "seed": 7,
+            "n_test": 152,
+            "n_events": 25,
+            "c_clinical": 0.7741157556270096,
+            "c_combined": 0.7516077170418006,
+            "delta_c": -0.022508038585209,
+            "delta_ci_lo": -0.08711142069003755,
+            "delta_ci_hi": 0.030103268513422553,
+            "martingale_r2": 0.03636442594661626,
+            "best_penalizer_combined": 0.5,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 85,
+            "n_dims_combined": 32,
+            "verdict": "AMBIGUOUS"
+          },
+          {
+            "seed": 123,
+            "n_test": 152,
+            "n_events": 25,
+            "c_clinical": 0.7737138263665595,
+            "c_combined": 0.7596463022508039,
+            "delta_c": -0.014067524115755625,
+            "delta_ci_lo": -0.08778000557205887,
+            "delta_ci_hi": 0.060499463059938106,
+            "martingale_r2": 0.028397210973052256,
+            "best_penalizer_combined": 0.1,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 84,
+            "n_dims_combined": 32,
+            "verdict": "AMBIGUOUS"
+          }
+        ],
+        "mean_delta_c": -0.022775991425509123,
+        "ci_envelope_lo": -0.1111694025709473,
+        "ci_envelope_hi": 0.060499463059938106,
+        "mean_martingale_r2": 0.028697112197593782,
+        "n_seeds_ci_excludes_zero": 0,
+        "n_seeds_gate_pass": 0,
+        "aggregate_verdict": "AMBIGUOUS"
+      },
+      "nested": {
+        "modality": "CSS / Blood",
+        "cohort": "full in-distribution (n=763)",
+        "design": {
+          "combined_clinical": "full",
+          "baseline_penalizer": "cv"
+        },
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_test": 152,
+            "n_events": 25,
+            "c_clinical": 0.7556270096463023,
+            "c_combined": 0.7709003215434084,
+            "delta_c": 0.015273311897106123,
+            "delta_ci_lo": -0.018170219563666243,
+            "delta_ci_hi": 0.05009083964772197,
+            "martingale_r2": 0.021899495844905692,
+            "best_penalizer_combined": 1.0,
+            "penalizer_baseline": 2.0,
+            "n_dims_baseline": 85,
+            "n_dims_combined": 101,
+            "verdict": "AMBIGUOUS"
+          },
+          {
+            "seed": 7,
+            "n_test": 152,
+            "n_events": 25,
+            "c_clinical": 0.7636655948553055,
+            "c_combined": 0.770096463022508,
+            "delta_c": 0.006430868167202508,
+            "delta_ci_lo": -0.011626373972539086,
+            "delta_ci_hi": 0.02521117024677157,
+            "martingale_r2": 0.038500550622496243,
+            "best_penalizer_combined": 2.0,
+            "penalizer_baseline": 2.0,
+            "n_dims_baseline": 85,
+            "n_dims_combined": 101,
+            "verdict": "AMBIGUOUS"
+          },
+          {
+            "seed": 123,
+            "n_test": 152,
+            "n_events": 25,
+            "c_clinical": 0.7737138263665595,
+            "c_combined": 0.7737138263665595,
+            "delta_c": 0.0,
+            "delta_ci_lo": -0.023110317318568812,
+            "delta_ci_hi": 0.019769421388893677,
+            "martingale_r2": 0.028397210973052256,
+            "best_penalizer_combined": 2.0,
+            "penalizer_baseline": 1.0,
+            "n_dims_baseline": 84,
+            "n_dims_combined": 100,
+            "verdict": "AMBIGUOUS"
+          }
+        ],
+        "mean_delta_c": 0.007234726688102877,
+        "ci_envelope_lo": -0.023110317318568812,
+        "ci_envelope_hi": 0.05009083964772197,
+        "mean_martingale_r2": 0.02959908581348473,
+        "n_seeds_ci_excludes_zero": 0,
+        "n_seeds_gate_pass": 0,
+        "aggregate_verdict": "AMBIGUOUS"
+      }
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "endpoint": "rfs_disease (disease-only, death-censored)",
+  "cohort": "full in-distribution (dataset_split_in.json)",
+  "penalizer": 1.0,
+  "B": 500,
+  "stratified_by": "event",
+  "per_seed": [
+    {
+      "seed": 42,
+      "n_test": 148,
+      "n_events": 35,
+      "c_index": 0.7145223633351739,
+      "ci_lower": 0.6092612122402042,
+      "ci_upper": 0.793586653255981,
+      "ci_width": 0.18432544101577675,
+      "ci_half_width": 0.09216272050788837,
+      "bootstrap_mean": 0.7146880001037808,
+      "bootstrap_std": 0.046695767163157244
+    },
+    {
+      "seed": 7,
+      "n_test": 148,
+      "n_events": 35,
+      "c_index": 0.7219768083931529,
+      "ci_lower": 0.6284985192885346,
+      "ci_upper": 0.8110854558592507,
+      "ci_width": 0.18258693657071612,
+      "ci_half_width": 0.09129346828535806,
+      "bootstrap_mean": 0.7222842566281156,
+      "bootstrap_std": 0.04708025458356981
+    },
+    {
+      "seed": 123,
+      "n_test": 148,
+      "n_events": 35,
+      "c_index": 0.7241855328547764,
+      "ci_lower": 0.6328177257525084,
+      "ci_upper": 0.8180019226318694,
+      "ci_width": 0.18518419687936105,
+      "ci_half_width": 0.09259209843968053,
+      "bootstrap_mean": 0.7287033603550724,
+      "bootstrap_std": 0.048593514753098185
+    }
+  ],
+  "mean_c_index": 0.7202282348610344,
+  "c_index_range": [
+    0.7145223633351739,
+    0.7241855328547764
+  ],
+  "mean_ci_half_width": 0.09201609574430898
+}

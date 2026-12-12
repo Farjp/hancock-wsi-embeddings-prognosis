@@ -1,0 +1,11 @@
+{
+  "seed": 42,
+  "n_train": 520,
+  "n_test": 152,
+  "n_test_cancer_events": 22,
+  "n_test_competing_events": 15,
+  "cause_specific_cox_cindex": 0.7636655948553055,
+  "fine_gray_cindex": 0.7407906558849955,
+  "delta_fg_minus_cs": -0.02287493897031001,
+  "note": "C-index evaluated using all test patients; event=1 for cancer death."
+}

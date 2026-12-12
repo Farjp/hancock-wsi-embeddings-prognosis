@@ -1,0 +1,379 @@
+{
+  "test_A_full_cohort": {
+    "label": "Full in-distribution cohort (n=763)",
+    "per_seed": [
+      {
+        "seed": 42,
+        "n_train": 520,
+        "n_test": 152,
+        "n_events": 25,
+        "c_index": 0.7636655948553055,
+        "ci_lower": 0.6838702490881232,
+        "ci_upper": 0.8354934799156407,
+        "ci_width": 0.1516232308275175
+      },
+      {
+        "seed": 7,
+        "n_train": 520,
+        "n_test": 152,
+        "n_events": 25,
+        "c_index": 0.7741157556270096,
+        "ci_lower": 0.6996137813042878,
+        "ci_upper": 0.8393143788846251,
+        "ci_width": 0.13970059758033737
+      },
+      {
+        "seed": 123,
+        "n_train": 520,
+        "n_test": 152,
+        "n_events": 25,
+        "c_index": 0.7737138263665595,
+        "ci_lower": 0.69319259416551,
+        "ci_upper": 0.83927848695748,
+        "ci_width": 0.14608589279196993
+      }
+    ],
+    "mean_c": 0.7704983922829582,
+    "mean_ci_width": 0.1458032403999416
+  },
+  "test_B": {
+    "LN WSI": {
+      "modality": "LN WSI",
+      "cohort": "Matched pathology cohort (n=323)",
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "best_penalizer": 2.0,
+          "c_index": 0.6929530201342282,
+          "ci_lower": 0.5628534270613766,
+          "ci_upper": 0.8043669208515193,
+          "ci_width": 0.24151349379014264
+        },
+        {
+          "seed": 7,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "best_penalizer": 5.0,
+          "c_index": 0.7181208053691275,
+          "ci_lower": 0.603359533905609,
+          "ci_upper": 0.8295305926467897,
+          "ci_width": 0.2261710587411807
+        },
+        {
+          "seed": 123,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "best_penalizer": 0.5,
+          "c_index": 0.7197986577181208,
+          "ci_lower": 0.5742484332158245,
+          "ci_upper": 0.8465746059748931,
+          "ci_width": 0.27232617275906856
+        }
+      ],
+      "mean_c": 0.7102908277404921,
+      "mean_ci_width": 0.24667024176346397,
+      "passes_gate": true
+    },
+    "PT WSI": {
+      "modality": "PT WSI",
+      "cohort": "Matched pathology cohort (n=323)",
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "best_penalizer": 0.1,
+          "c_index": 0.5234899328859061,
+          "ci_lower": 0.3596198746511837,
+          "ci_upper": 0.6957980967604036,
+          "ci_width": 0.3361782221092199
+        },
+        {
+          "seed": 7,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "best_penalizer": 0.1,
+          "c_index": 0.5318791946308725,
+          "ci_lower": 0.36753424948944863,
+          "ci_upper": 0.7253094926417196,
+          "ci_width": 0.357775243152271
+        },
+        {
+          "seed": 123,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "best_penalizer": 5.0,
+          "c_index": 0.5805369127516778,
+          "ci_lower": 0.38186640327772897,
+          "ci_upper": 0.7717368640533778,
+          "ci_width": 0.38987046077564885
+        }
+      ],
+      "mean_c": 0.5453020134228188,
+      "mean_ci_width": 0.3612746420123799,
+      "passes_gate": false
+    },
+    "Blood": {
+      "modality": "Blood",
+      "cohort": "Full in-distribution cohort (n=763)",
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_train": 520,
+          "n_test": 152,
+          "n_events": 25,
+          "best_penalizer": 2.0,
+          "c_index": 0.6209807073954984,
+          "ci_lower": 0.5114428885399529,
+          "ci_upper": 0.7318164550092259,
+          "ci_width": 0.22037356646927297
+        },
+        {
+          "seed": 7,
+          "n_train": 520,
+          "n_test": 152,
+          "n_events": 25,
+          "best_penalizer": 5.0,
+          "c_index": 0.632636655948553,
+          "ci_lower": 0.5271263681819455,
+          "ci_upper": 0.7491058880569589,
+          "ci_width": 0.2219795198750134
+        },
+        {
+          "seed": 123,
+          "n_train": 520,
+          "n_test": 152,
+          "n_events": 25,
+          "best_penalizer": 0.5,
+          "c_index": 0.627411575562701,
+          "ci_lower": 0.5162016088486677,
+          "ci_upper": 0.7367921002112939,
+          "ci_width": 0.2205904913626262
+        }
+      ],
+      "mean_c": 0.6270096463022508,
+      "mean_ci_width": 0.22098119256897086,
+      "passes_gate": true
+    }
+  },
+  "test_C": {
+    "LN WSI": {
+      "modality": "LN WSI",
+      "cohort": "Matched pathology cohort (n=323)",
+      "design": {
+        "combined_clinical": "pca",
+        "baseline_penalizer": "fixed"
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_test": 69,
+          "n_events": 13,
+          "c_clinical": 0.6895973154362416,
+          "c_combined": 0.7231543624161074,
+          "delta_c": 0.033557046979865834,
+          "delta_ci_lo": -0.10305668988710062,
+          "delta_ci_hi": 0.19599157383736482,
+          "martingale_r2": 0.03149440603397202,
+          "best_penalizer_combined": 0.1,
+          "penalizer_baseline": 1.0,
+          "n_dims_baseline": 74,
+          "n_dims_combined": 32,
+          "verdict": "AMBIGUOUS"
+        },
+        {
+          "seed": 7,
+          "n_test": 69,
+          "n_events": 13,
+          "c_clinical": 0.6493288590604027,
+          "c_combined": 0.8171140939597316,
+          "delta_c": 0.16778523489932884,
+          "delta_ci_lo": 0.012044339500670296,
+          "delta_ci_hi": 0.3475828653816965,
+          "martingale_r2": 0.04721930722286194,
+          "best_penalizer_combined": 0.5,
+          "penalizer_baseline": 1.0,
+          "n_dims_baseline": 73,
+          "n_dims_combined": 32,
+          "verdict": "AMBIGUOUS"
+        },
+        {
+          "seed": 123,
+          "n_test": 69,
+          "n_events": 13,
+          "c_clinical": 0.5939597315436241,
+          "c_combined": 0.7751677852348994,
+          "delta_c": 0.18120805369127524,
+          "delta_ci_lo": 0.03743481713167383,
+          "delta_ci_hi": 0.32746339961689314,
+          "martingale_r2": 0.05240637608572174,
+          "best_penalizer_combined": 5.0,
+          "penalizer_baseline": 1.0,
+          "n_dims_baseline": 75,
+          "n_dims_combined": 32,
+          "verdict": "INDEPENDENT_SIGNAL"
+        }
+      ],
+      "mean_delta_c": 0.12751677852348997,
+      "ci_envelope_lo": -0.10305668988710062,
+      "ci_envelope_hi": 0.3475828653816965,
+      "mean_martingale_r2": 0.04370669644751857,
+      "n_seeds_ci_excludes_zero": 2,
+      "n_seeds_gate_pass": 1,
+      "aggregate_verdict": "AMBIGUOUS"
+    },
+    "PT WSI": {
+      "skipped": true,
+      "reason": "B gate failed (c\u22640.60 in some seed)"
+    },
+    "Blood": {
+      "modality": "Blood",
+      "cohort": "Full in-distribution cohort (n=763)",
+      "design": {
+        "combined_clinical": "pca",
+        "baseline_penalizer": "fixed"
+      },
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_test": 152,
+          "n_events": 25,
+          "c_clinical": 0.7636655948553055,
+          "c_combined": 0.7319131832797428,
+          "delta_c": -0.031752411575562745,
+          "delta_ci_lo": -0.1111694025709473,
+          "delta_ci_hi": 0.043461061305468576,
+          "martingale_r2": 0.021329699673112823,
+          "best_penalizer_combined": 0.1,
+          "penalizer_baseline": 1.0,
+          "n_dims_baseline": 85,
+          "n_dims_combined": 32,
+          "verdict": "AMBIGUOUS"
+        },
+        {
+          "seed": 7,
+          "n_test": 152,
+          "n_events": 25,
+          "c_clinical": 0.7741157556270096,
+          "c_combined": 0.7516077170418006,
+          "delta_c": -0.022508038585209,
+          "delta_ci_lo": -0.08711142069003755,
+          "delta_ci_hi": 0.030103268513422553,
+          "martingale_r2": 0.03636442594661626,
+          "best_penalizer_combined": 0.5,
+          "penalizer_baseline": 1.0,
+          "n_dims_baseline": 85,
+          "n_dims_combined": 32,
+          "verdict": "AMBIGUOUS"
+        },
+        {
+          "seed": 123,
+          "n_test": 152,
+          "n_events": 25,
+          "c_clinical": 0.7737138263665595,
+          "c_combined": 0.7596463022508039,
+          "delta_c": -0.014067524115755625,
+          "delta_ci_lo": -0.08778000557205887,
+          "delta_ci_hi": 0.060499463059938106,
+          "martingale_r2": 0.028397210973052256,
+          "best_penalizer_combined": 0.1,
+          "penalizer_baseline": 1.0,
+          "n_dims_baseline": 84,
+          "n_dims_combined": 32,
+          "verdict": "AMBIGUOUS"
+        }
+      ],
+      "mean_delta_c": -0.022775991425509123,
+      "ci_envelope_lo": -0.1111694025709473,
+      "ci_envelope_hi": 0.060499463059938106,
+      "mean_martingale_r2": 0.028697112197593782,
+      "n_seeds_ci_excludes_zero": 0,
+      "n_seeds_gate_pass": 0,
+      "aggregate_verdict": "AMBIGUOUS"
+    }
+  },
+  "oropharynx_subgroup": {
+    "oroph": {
+      "label": "Oropharyngeal subgroup (full cohort, site=Oropharynx)",
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_train": 208,
+          "n_test": 74,
+          "n_events": 9,
+          "c_index": 0.5875,
+          "ci_lower": 0.448258212204828,
+          "ci_upper": 0.7244710600084232,
+          "ci_width": 0.27621284780359523
+        },
+        {
+          "seed": 7,
+          "n_train": 226,
+          "n_test": 74,
+          "n_events": 9,
+          "c_index": 0.6520833333333333,
+          "ci_lower": 0.48306648511597333,
+          "ci_upper": 0.7883451644128948,
+          "ci_width": 0.3052786792969215
+        },
+        {
+          "seed": 123,
+          "n_train": 215,
+          "n_test": 74,
+          "n_events": 9,
+          "c_index": 0.60625,
+          "ci_lower": 0.4188086580827309,
+          "ci_upper": 0.7593375122053285,
+          "ci_width": 0.34052885412259765
+        }
+      ],
+      "mean_c": 0.6152777777777778,
+      "mean_ci_width": 0.30734012707437147
+    },
+    "non_oroph": {
+      "label": "Non-oropharyngeal subgroup (full cohort, site\u2260Oropharynx)",
+      "per_seed": [
+        {
+          "seed": 42,
+          "n_train": 312,
+          "n_test": 78,
+          "n_events": 16,
+          "c_index": 0.8245382585751979,
+          "ci_lower": 0.7404306383365941,
+          "ci_upper": 0.8993318814421456,
+          "ci_width": 0.15890124310555154
+        },
+        {
+          "seed": 7,
+          "n_train": 294,
+          "n_test": 78,
+          "n_events": 16,
+          "c_index": 0.841688654353562,
+          "ci_lower": 0.7597833909038573,
+          "ci_upper": 0.9183369529681005,
+          "ci_width": 0.1585535620642432
+        },
+        {
+          "seed": 123,
+          "n_train": 305,
+          "n_test": 78,
+          "n_events": 16,
+          "c_index": 0.8337730870712401,
+          "ci_lower": 0.7447180196415351,
+          "ci_upper": 0.9103232959850606,
+          "ci_width": 0.1656052763435255
+        }
+      ],
+      "mean_c": 0.8333333333333334,
+      "mean_ci_width": 0.16102002717110675
+    }
+  }
+}

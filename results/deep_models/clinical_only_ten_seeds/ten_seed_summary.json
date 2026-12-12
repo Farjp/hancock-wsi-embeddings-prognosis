@@ -1,0 +1,74 @@
+{
+  "experiment": "clinical_only_ten_seeds",
+  "date": "2026-05-09",
+  "results": [
+    {
+      "seed_label": 1,
+      "seed": 42,
+      "c_index": 0.7283,
+      "source": "existing"
+    },
+    {
+      "seed_label": 2,
+      "seed": 7,
+      "c_index": 0.7299,
+      "source": "existing"
+    },
+    {
+      "seed_label": 3,
+      "seed": 123,
+      "c_index": 0.7134,
+      "source": "existing"
+    },
+    {
+      "seed_label": 4,
+      "seed": 4,
+      "c_index": 0.7295016077170418,
+      "source": "new"
+    },
+    {
+      "seed_label": 5,
+      "seed": 5,
+      "c_index": 0.7154340836012861,
+      "source": "new"
+    },
+    {
+      "seed_label": 6,
+      "seed": 6,
+      "c_index": 0.7065916398713826,
+      "source": "new"
+    },
+    {
+      "seed_label": 7,
+      "seed": 7,
+      "c_index": 0.727491961414791,
+      "source": "new"
+    },
+    {
+      "seed_label": 8,
+      "seed": 8,
+      "c_index": 0.7037781350482315,
+      "source": "new"
+    },
+    {
+      "seed_label": 9,
+      "seed": 9,
+      "c_index": 0.7315112540192926,
+      "source": "new"
+    },
+    {
+      "seed_label": 10,
+      "seed": 10,
+      "c_index": 0.7170418006430869,
+      "source": "new"
+    }
+  ],
+  "aggregate": {
+    "n_seeds": 10,
+    "mean_c": 0.7203,
+    "std_c": 0.0103,
+    "min_c": 0.7038,
+    "max_c": 0.7315
+  },
+  "prior_3seed_std": 0.0091
+}

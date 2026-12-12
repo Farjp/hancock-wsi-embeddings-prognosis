@@ -1,0 +1,42 @@
+{
+  "paths": {
+    "clinical_json": "data/StructuredData/clinical_data.json",
+    "pathological_json": "data/StructuredData/pathological_data.json",
+    "split_file": "data/DataSplits_DataDictionaries/dataset_split_in.json",
+    "wsi_lymphnode_dir": "data/WSI_UNI/WSI_UNI_encodings/WSI_LymphNode/h5_files",
+    "wsi_primary_tumor_dir": "data/WSI_UNI/WSI_UNI_encodings/WSI_PrimaryTumor",
+    "tma_cell_density_csv": "data/TMA/tma_cell_density.csv",
+    "output_dir": "results/deep_models/attention_pooling/clinical_only"
+  },
+  "model": {
+    "clinicopathological_input_dim": 105,
+    "wsi_lymphnode_dim": 0,
+    "wsi_primary_tumor_dim": 0,
+    "encoder_hidden_dim": 128,
+    "encoder_output_dim": 64,
+    "encoder_n_layers": 2,
+    "encoder_dropout": 0.5,
+    "fusion_hidden_dim": 128,
+    "fusion_n_layers": 2,
+    "fusion_dropout": 0.5,
+    "n_time_bins": 20,
+    "batch_size": 32,
+    "lr": 0.0003,
+    "weight_decay": 0.0001,
+    "max_epochs": 200,
+    "patience": 20,
+    "seed": 42,
+    "device": "cuda",
+    "val_fraction": 0.15,
+    "val_split_seed": 42,
+    "strict_baseline": true,
+    "use_tma_cell_density": true,
+    "competing_risk": "censor",
+    "target_kind": "os",
+    "complete_case": true,
+    "use_wsi_lymphnode": false,
+    "use_wsi_primary_tumor": false,
+    "fusion_type": "concat"
+  },
+  "experiment_name": "hancock_earlyfusion_v1"
+}

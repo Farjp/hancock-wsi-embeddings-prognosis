@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hancock-prognosis"
+version = "1.0.0"
+description = "Code for the paper: Do whole-slide foundation-model embeddings improve clinicopathologic prognostic models in head and neck cancer?"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+    "h5py", "lifelines", "matplotlib", "numpy", "pandas",
+    "scikit-learn", "scikit-survival", "scipy",
+]
+
+[project.optional-dependencies]
+deep = ["optuna", "torch"]
+
+[project.urls]
+Repository = "https://github.com/Farjp/hancock-wsi-embeddings-prognosis"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,67 @@
+[
+  {
+    "model": "cause_specific_cox",
+    "covariate": "age_z",
+    "coef": 0.0054596239168999946,
+    "exp_coef": 1.0054745548235684,
+    "exp_coef_lower_95": 0.9337022448306557,
+    "exp_coef_upper_95": 1.0827638960866086,
+    "p": 0.885112215914387,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  },
+  {
+    "model": "cause_specific_cox",
+    "covariate": "t_stage_binary",
+    "coef": 0.04894533332959654,
+    "exp_coef": 1.0501629402594974,
+    "exp_coef_lower_95": 0.8982359573416854,
+    "exp_coef_upper_95": 1.2277867436506509,
+    "p": 0.5392887010963101,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  },
+  {
+    "model": "cause_specific_cox",
+    "covariate": "n_stage_binary",
+    "coef": 0.12190748183827955,
+    "exp_coef": 1.1296495838426042,
+    "exp_coef_lower_95": 0.965894954231001,
+    "exp_coef_upper_95": 1.3211666306837109,
+    "p": 0.12708786675929612,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  },
+  {
+    "model": "cause_specific_cox",
+    "covariate": "sex_male",
+    "coef": 0.018110559078524647,
+    "exp_coef": 1.0182755497731415,
+    "exp_coef_lower_95": 0.8499439293211579,
+    "exp_coef_upper_95": 1.2199452922664484,
+    "p": 0.8442648026502256,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  },
+  {
+    "model": "cause_specific_cox",
+    "covariate": "site_opc",
+    "coef": -0.02870279471996539,
+    "exp_coef": 0.9717052174762909,
+    "exp_coef_lower_95": 0.8386710860048375,
+    "exp_coef_upper_95": 1.1258418770206648,
+    "p": 0.7023953719707807,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  }
+]

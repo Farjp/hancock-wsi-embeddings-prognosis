@@ -1,0 +1,198 @@
+{
+  "per_seed": [
+    {
+      "topology": "wsi_tma",
+      "seed": 42,
+      "point_c_fusion": 0.7516778523489933,
+      "point_c_wsi": 0.7063758389261745,
+      "point_delta": 0.04530201342281881,
+      "boot_mean_delta": 0.046001403745479556,
+      "ci_lower": -0.017626645392899924,
+      "ci_upper": 0.1238727646487712,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma",
+      "seed": 7,
+      "point_c_fusion": 0.6493288590604027,
+      "point_c_wsi": 0.6828859060402684,
+      "point_delta": -0.03355704697986572,
+      "boot_mean_delta": -0.03395814497421266,
+      "ci_lower": -0.1358272459442801,
+      "ci_upper": 0.0628337841800756,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma",
+      "seed": 123,
+      "point_c_fusion": 0.7265100671140939,
+      "point_c_wsi": 0.6996644295302014,
+      "point_delta": 0.02684563758389258,
+      "boot_mean_delta": 0.02682021413415588,
+      "ci_lower": -0.06501678197842023,
+      "ci_upper": 0.11331111318291996,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma_joint",
+      "seed": 42,
+      "point_c_fusion": 0.7197986577181208,
+      "point_c_wsi": 0.7063758389261745,
+      "point_delta": 0.01342281879194629,
+      "boot_mean_delta": 0.012135847044271167,
+      "ci_lower": -0.0529435483870968,
+      "ci_upper": 0.07259443207063589,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma_joint",
+      "seed": 7,
+      "point_c_fusion": 0.6895973154362416,
+      "point_c_wsi": 0.6828859060402684,
+      "point_delta": 0.006711409395973145,
+      "boot_mean_delta": 0.0069231241446756865,
+      "ci_lower": -0.09126514841051461,
+      "ci_upper": 0.10087528750319448,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma_joint",
+      "seed": 123,
+      "point_c_fusion": 0.7667785234899329,
+      "point_c_wsi": 0.6996644295302014,
+      "point_delta": 0.06711409395973156,
+      "boot_mean_delta": 0.06888490688604014,
+      "ci_lower": -0.008864818103590338,
+      "ci_upper": 0.15902198661903494,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma_early",
+      "seed": 42,
+      "point_c_fusion": 0.7567114093959731,
+      "point_c_wsi": 0.7063758389261745,
+      "point_delta": 0.05033557046979864,
+      "boot_mean_delta": 0.05097693887517061,
+      "ci_lower": -0.024045053435744503,
+      "ci_upper": 0.1346823981670549,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma_early",
+      "seed": 7,
+      "point_c_fusion": 0.7567114093959731,
+      "point_c_wsi": 0.6828859060402684,
+      "point_delta": 0.0738255033557047,
+      "boot_mean_delta": 0.07474568529473277,
+      "ci_lower": -0.032984950835998,
+      "ci_upper": 0.2166005115809341,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma_early",
+      "seed": 123,
+      "point_c_fusion": 0.6291946308724832,
+      "point_c_wsi": 0.6996644295302014,
+      "point_delta": -0.07046979865771819,
+      "boot_mean_delta": -0.06717970249713388,
+      "ci_lower": -0.1857340756934697,
+      "ci_upper": 0.03914564142909697,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma_late",
+      "seed": 42,
+      "point_c_fusion": 0.697986577181208,
+      "point_c_wsi": 0.7063758389261745,
+      "point_delta": -0.008389261744966459,
+      "boot_mean_delta": -0.006397943178091186,
+      "ci_lower": -0.10178193619335632,
+      "ci_upper": 0.07705064483643569,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma_late",
+      "seed": 7,
+      "point_c_fusion": 0.662751677852349,
+      "point_c_wsi": 0.6828859060402684,
+      "point_delta": -0.020134228187919434,
+      "boot_mean_delta": -0.01639031619367634,
+      "ci_lower": -0.1331158754523759,
+      "ci_upper": 0.09277263687649663,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    },
+    {
+      "topology": "wsi_tma_late",
+      "seed": 123,
+      "point_c_fusion": 0.6778523489932886,
+      "point_c_wsi": 0.6996644295302014,
+      "point_delta": -0.021812080536912748,
+      "boot_mean_delta": -0.020627987455341657,
+      "ci_lower": -0.1415277138826855,
+      "ci_upper": 0.08575349422063161,
+      "excludes_zero": false,
+      "n_test": 69,
+      "n_events": 13
+    }
+  ],
+  "pooled": [
+    {
+      "topology": "wsi_tma",
+      "seed": "Pool",
+      "point_delta": 0.012863534675615221,
+      "boot_mean_delta": 0.012954490968474258,
+      "ci_lower": -0.07282355777186676,
+      "ci_upper": 0.10000588733725559,
+      "excludes_zero": false
+    },
+    {
+      "topology": "wsi_tma_joint",
+      "seed": "Pool",
+      "point_delta": 0.029082774049216997,
+      "boot_mean_delta": 0.029314626024995665,
+      "ci_lower": -0.05102450496706725,
+      "ci_upper": 0.11083056873095509,
+      "excludes_zero": false
+    },
+    {
+      "topology": "wsi_tma_early",
+      "seed": "Pool",
+      "point_delta": 0.017897091722595054,
+      "boot_mean_delta": 0.019514307224256497,
+      "ci_lower": -0.08092135998840407,
+      "ci_upper": 0.130142850392362,
+      "excludes_zero": false
+    },
+    {
+      "topology": "wsi_tma_late",
+      "seed": "Pool",
+      "point_delta": -0.01677852348993288,
+      "boot_mean_delta": -0.01447208227570306,
+      "ci_lower": -0.12547517517613924,
+      "ci_upper": 0.0851922586445213,
+      "excludes_zero": false
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "n_raw_fields": 25,
+  "n_encoded_cols": 101,
+  "n_clinical_raw": 8,
+  "n_pathological_raw": 17,
+  "fields": [
+    {
+      "raw_field": "age_at_initial_diagnosis",
+      "modality": "clinical",
+      "dtype": "numeric",
+      "n_encoded": 1,
+      "encoded_cols": [
+        "age_at_initial_diagnosis"
+      ]
+    },
+    {
+      "raw_field": "carcinoma_in_situ",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 3,
+      "encoded_cols": [
+        "carcinoma_in_situ_nan",
+        "carcinoma_in_situ_no",
+        "carcinoma_in_situ_yes"
+      ]
+    },
+    {
+      "raw_field": "closest_resection_margin_in_cm",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 15,
+      "encoded_cols": [
+        "closest_resection_margin_in_cm_0",
+        "closest_resection_margin_in_cm_0.1",
+        "closest_resection_margin_in_cm_0.2",
+        "closest_resection_margin_in_cm_0.3",
+        "closest_resection_margin_in_cm_0.4",
+        "closest_resection_margin_in_cm_0.5",
+        "closest_resection_margin_in_cm_0.6",
+        "closest_resection_margin_in_cm_0.7",
+        "closest_resection_margin_in_cm_0.8",
+        "closest_resection_margin_in_cm_1",
+        "closest_resection_margin_in_cm_1.1",
+        "closest_resection_margin_in_cm_1.2",
+        "closest_resection_margin_in_cm_1.3",
+        "closest_resection_margin_in_cm_<0.1",
+        "closest_resection_margin_in_cm_nan"
+      ]
+    },
+    {
+      "raw_field": "days_to_first_treatment",
+      "modality": "clinical",
+      "dtype": "numeric",
+      "n_encoded": 1,
+      "encoded_cols": [
+        "days_to_first_treatment"
+      ]
+    },
+    {
+      "raw_field": "first_treatment_intent",
+      "modality": "clinical",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 2,
+      "encoded_cols": [
+        "first_treatment_intent_curative",
+        "first_treatment_intent_nan"
+      ]
+    },
+    {
+      "raw_field": "first_treatment_modality",
+      "modality": "clinical",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 2,
+      "encoded_cols": [
+        "first_treatment_modality_local surgery",
+        "first_treatment_modality_nan"
+      ]
+    },
+    {
+      "raw_field": "grading",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 5,
+      "encoded_cols": [
+        "grading_G1",
+        "grading_G2",
+        "grading_G3",
+        "grading_hpv_association_p16",
+        "grading_nan"
+      ]
+    },
+    {
+      "raw_field": "histologic_type",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 7,
+      "encoded_cols": [
+        "histologic_type_SCC_Acantholytic",
+        "histologic_type_SCC_Basaloid",
+        "histologic_type_SCC_Conventional-Keratinizing",
+        "histologic_type_SCC_Conventional-NonKeratinizing",
+        "histologic_type_SCC_Lymphoepithelial",
+        "histologic_type_SCC_Sarcomatoid",
+        "histologic_type_nan"
+      ]
+    },
+    {
+      "raw_field": "hpv_association_p16",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 4,
+      "encoded_cols": [
+        "hpv_association_p16_nan",
+        "hpv_association_p16_negative",
+        "hpv_association_p16_not_tested",
+        "hpv_association_p16_positive"
+      ]
+    },
+    {
+      "raw_field": "infiltration_depth_in_mm",
+      "modality": "pathological",
+      "dtype": "numeric",
+      "n_encoded": 1,
+      "encoded_cols": [
+        "infiltration_depth_in_mm"
+      ]
+    },
+    {
+      "raw_field": "lymphovascular_invasion_L",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 3,
+      "encoded_cols": [
+        "lymphovascular_invasion_L_nan",
+        "lymphovascular_invasion_L_no",
+        "lymphovascular_invasion_L_yes"
+      ]
+    },
+    {
+      "raw_field": "number_of_positive_lymph_nodes",
+      "modality": "pathological",
+      "dtype": "numeric",
+      "n_encoded": 1,
+      "encoded_cols": [
+        "number_of_positive_lymph_nodes"
+      ]
+    },
+    {
+      "raw_field": "number_of_resected_lymph_nodes",
+      "modality": "pathological",
+      "dtype": "numeric",
+      "n_encoded": 1,
+      "encoded_cols": [
+        "number_of_resected_lymph_nodes"
+      ]
+    },
+    {
+      "raw_field": "pN_stage",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 11,
+      "encoded_cols": [
+        "pN_stage_NX",
+        "pN_stage_nan",
+        "pN_stage_pN0",
+        "pN_stage_pN1",
+        "pN_stage_pN1a",
+        "pN_stage_pN2",
+        "pN_stage_pN2a",
+        "pN_stage_pN2b",
+        "pN_stage_pN2c",
+        "pN_stage_pN3",
+        "pN_stage_pN3b"
+      ]
+    },
+    {
+      "raw_field": "pT_stage",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 9,
+      "encoded_cols": [
+        "pT_stage_TX",
+        "pT_stage_nan",
+        "pT_stage_pT1",
+        "pT_stage_pT1a",
+        "pT_stage_pT1b",
+        "pT_stage_pT2",
+        "pT_stage_pT3",
+        "pT_stage_pT4a",
+        "pT_stage_pT4b"
+      ]
+    },
+    {
+      "raw_field": "perineural_invasion_Pn",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 3,
+      "encoded_cols": [
+        "perineural_invasion_Pn_nan",
+        "perineural_invasion_Pn_no",
+        "perineural_invasion_Pn_yes"
+      ]
+    },
+    {
+      "raw_field": "perinodal_invasion",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 3,
+      "encoded_cols": [
+        "perinodal_invasion_nan",
+        "perinodal_invasion_no",
+        "perinodal_invasion_yes"
+      ]
+    },
+    {
+      "raw_field": "primarily_metastasis",
+      "modality": "clinical",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 3,
+      "encoded_cols": [
+        "primarily_metastasis_nan",
+        "primarily_metastasis_no",
+        "primarily_metastasis_yes"
+      ]
+    },
+    {
+      "raw_field": "primary_tumor_site",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 6,
+      "encoded_cols": [
+        "primary_tumor_site_CUP",
+        "primary_tumor_site_Hypopharynx",
+        "primary_tumor_site_Larynx",
+        "primary_tumor_site_Oral_Cavity",
+        "primary_tumor_site_Oropharynx",
+        "primary_tumor_site_nan"
+      ]
+    },
+    {
+      "raw_field": "resection_status",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 5,
+      "encoded_cols": [
+        "resection_status_R0",
+        "resection_status_R1",
+        "resection_status_R2",
+        "resection_status_RX",
+        "resection_status_nan"
+      ]
+    },
+    {
+      "raw_field": "resection_status_carcinoma_in_situ",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 4,
+      "encoded_cols": [
+        "resection_status_carcinoma_in_situ_CIS Absent",
+        "resection_status_carcinoma_in_situ_Ris0",
+        "resection_status_carcinoma_in_situ_Ris1",
+        "resection_status_carcinoma_in_situ_nan"
+      ]
+    },
+    {
+      "raw_field": "sex",
+      "modality": "clinical",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 3,
+      "encoded_cols": [
+        "sex_female",
+        "sex_male",
+        "sex_nan"
+      ]
+    },
+    {
+      "raw_field": "smoking_status",
+      "modality": "clinical",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 4,
+      "encoded_cols": [
+        "smoking_status_former",
+        "smoking_status_nan",
+        "smoking_status_non-smoker",
+        "smoking_status_smoker"
+      ]
+    },
+    {
+      "raw_field": "vascular_invasion_V",
+      "modality": "pathological",
+      "dtype": "categorical (one-hot)",
+      "n_encoded": 3,
+      "encoded_cols": [
+        "vascular_invasion_V_nan",
+        "vascular_invasion_V_no",
+        "vascular_invasion_V_yes"
+      ]
+    },
+    {
+      "raw_field": "year_of_initial_diagnosis",
+      "modality": "clinical",
+      "dtype": "numeric",
+      "n_encoded": 1,
+      "encoded_cols": [
+        "year_of_initial_diagnosis"
+      ]
+    }
+  ],
+  "all_encoded_cols": [
+    "age_at_initial_diagnosis",
+    "carcinoma_in_situ_nan",
+    "carcinoma_in_situ_no",
+    "carcinoma_in_situ_yes",
+    "closest_resection_margin_in_cm_0",
+    "closest_resection_margin_in_cm_0.1",
+    "closest_resection_margin_in_cm_0.2",
+    "closest_resection_margin_in_cm_0.3",
+    "closest_resection_margin_in_cm_0.4",
+    "closest_resection_margin_in_cm_0.5",
+    "closest_resection_margin_in_cm_0.6",
+    "closest_resection_margin_in_cm_0.7",
+    "closest_resection_margin_in_cm_0.8",
+    "closest_resection_margin_in_cm_1",
+    "closest_resection_margin_in_cm_1.1",
+    "closest_resection_margin_in_cm_1.2",
+    "closest_resection_margin_in_cm_1.3",
+    "closest_resection_margin_in_cm_<0.1",
+    "closest_resection_margin_in_cm_nan",
+    "days_to_first_treatment",
+    "first_treatment_intent_curative",
+    "first_treatment_intent_nan",
+    "first_treatment_modality_local surgery",
+    "first_treatment_modality_nan",
+    "grading_G1",
+    "grading_G2",
+    "grading_G3",
+    "grading_hpv_association_p16",
+    "grading_nan",
+    "histologic_type_SCC_Acantholytic",
+    "histologic_type_SCC_Basaloid",
+    "histologic_type_SCC_Conventional-Keratinizing",
+    "histologic_type_SCC_Conventional-NonKeratinizing",
+    "histologic_type_SCC_Lymphoepithelial",
+    "histologic_type_SCC_Sarcomatoid",
+    "histologic_type_nan",
+    "hpv_association_p16_nan",
+    "hpv_association_p16_negative",
+    "hpv_association_p16_not_tested",
+    "hpv_association_p16_positive",
+    "infiltration_depth_in_mm",
+    "lymphovascular_invasion_L_nan",
+    "lymphovascular_invasion_L_no",
+    "lymphovascular_invasion_L_yes",
+    "number_of_positive_lymph_nodes",
+    "number_of_resected_lymph_nodes",
+    "pN_stage_NX",
+    "pN_stage_nan",
+    "pN_stage_pN0",
+    "pN_stage_pN1",
+    "pN_stage_pN1a",
+    "pN_stage_pN2",
+    "pN_stage_pN2a",
+    "pN_stage_pN2b",
+    "pN_stage_pN2c",
+    "pN_stage_pN3",
+    "pN_stage_pN3b",
+    "pT_stage_TX",
+    "pT_stage_nan",
+    "pT_stage_pT1",
+    "pT_stage_pT1a",
+    "pT_stage_pT1b",
+    "pT_stage_pT2",
+    "pT_stage_pT3",
+    "pT_stage_pT4a",
+    "pT_stage_pT4b",
+    "perineural_invasion_Pn_nan",
+    "perineural_invasion_Pn_no",
+    "perineural_invasion_Pn_yes",
+    "perinodal_invasion_nan",
+    "perinodal_invasion_no",
+    "perinodal_invasion_yes",
+    "primarily_metastasis_nan",
+    "primarily_metastasis_no",
+    "primarily_metastasis_yes",
+    "primary_tumor_site_CUP",
+    "primary_tumor_site_Hypopharynx",
+    "primary_tumor_site_Larynx",
+    "primary_tumor_site_Oral_Cavity",
+    "primary_tumor_site_Oropharynx",
+    "primary_tumor_site_nan",
+    "resection_status_R0",
+    "resection_status_R1",
+    "resection_status_R2",
+    "resection_status_RX",
+    "resection_status_carcinoma_in_situ_CIS Absent",
+    "resection_status_carcinoma_in_situ_Ris0",
+    "resection_status_carcinoma_in_situ_Ris1",
+    "resection_status_carcinoma_in_situ_nan",
+    "resection_status_nan",
+    "sex_female",
+    "sex_male",
+    "sex_nan",
+    "smoking_status_former",
+    "smoking_status_nan",
+    "smoking_status_non-smoker",
+    "smoking_status_smoker",
+    "vascular_invasion_V_nan",
+    "vascular_invasion_V_no",
+    "vascular_invasion_V_yes",
+    "year_of_initial_diagnosis"
+  ]
+}

@@ -1,0 +1,13 @@
+# HANCOCK is not redistributed here: see data/README.md
+data/*
+!data/README.md
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+.venv/
+
+# per-patient test scores, and the split of the 323 patients with both slide types
+# (patient IDs); the analyses write both on first use
+results/**/scores_local.json
+results/splits/

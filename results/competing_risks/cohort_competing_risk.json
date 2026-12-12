@@ -1,0 +1,16 @@
+{
+  "n_total_full_cohort": 763,
+  "n_cancer_deaths_full_cohort": 115,
+  "n_noncancer_deaths_full_cohort": 89,
+  "n_unknown_deaths_full_cohort": 9,
+  "n_alive_full_cohort": 550,
+  "n_complete_case_parsimonious": 608,
+  "n_cancer_deaths_cc": 101,
+  "n_competing_events_cc": 69,
+  "n_censored_cc": 438,
+  "duration_median_months": 41.544147843942504,
+  "duration_q1_months": 17.642710472279262,
+  "duration_q3_months": 73.01848049281314,
+  "competing_event_fraction_pct": 11.3,
+  "note": "Parsimonious model: age, T-stage binary, N-stage binary, sex, site. Patients with TX or NX excluded (complete case)."
+}

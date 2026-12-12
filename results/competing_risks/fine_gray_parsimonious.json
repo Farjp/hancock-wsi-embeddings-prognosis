@@ -1,0 +1,67 @@
+[
+  {
+    "model": "fine_gray",
+    "covariate": "age_z",
+    "coef": -0.0012512223483015224,
+    "exp_coef": 0.9987495601040063,
+    "exp_coef_lower_95": 0.9895485407271873,
+    "exp_coef_upper_95": 1.0080361323911557,
+    "p": 0.7910333552650144,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  },
+  {
+    "model": "fine_gray",
+    "covariate": "t_stage_binary",
+    "coef": 0.00593716171252001,
+    "exp_coef": 1.0059548215896703,
+    "exp_coef_lower_95": 0.9861890393831519,
+    "exp_coef_upper_95": 1.0261167612575208,
+    "p": 0.5576108701856515,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  },
+  {
+    "model": "fine_gray",
+    "covariate": "n_stage_binary",
+    "coef": 0.027324916687536067,
+    "exp_coef": 1.0277016659427665,
+    "exp_coef_lower_95": 1.0067545427372004,
+    "exp_coef_upper_95": 1.0490846272319592,
+    "p": 0.009304141090471165,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  },
+  {
+    "model": "fine_gray",
+    "covariate": "sex_male",
+    "coef": 0.003991207230114286,
+    "exp_coef": 1.0039991827047519,
+    "exp_coef_lower_95": 0.9795499047869699,
+    "exp_coef_upper_95": 1.029058707418312,
+    "p": 0.751011974820641,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  },
+  {
+    "model": "fine_gray",
+    "covariate": "site_opc",
+    "coef": -0.005115059368179111,
+    "exp_coef": 0.9948980002715585,
+    "exp_coef_lower_95": 0.975195550520107,
+    "exp_coef_upper_95": 1.0149985102130932,
+    "p": 0.6162223722855376,
+    "n_total": 608,
+    "n_event1": 101,
+    "n_event2": 69,
+    "n_censored": 438
+  }
+]

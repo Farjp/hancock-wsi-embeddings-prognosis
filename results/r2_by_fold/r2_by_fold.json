@@ -1,0 +1,220 @@
+{
+  "experiment": "r2_by_fold",
+  "seeds": [
+    42,
+    7,
+    123
+  ],
+  "pca_k": 16,
+  "cox_penalizer": 1.0,
+  "ridge_alpha": 1.0,
+  "r2_gate_threshold": 0.05,
+  "gate_definition": "Ridge(alpha=1.0) fitted on (Xm_tr_pca, M_tr); R\u00b2 = 1 - SS_res/SS_tot evaluated per fold. Training R\u00b2 is in-sample. Validation and test R\u00b2 are out-of-sample.",
+  "modalities": {
+    "LN WSI": {
+      "cohort": "matched (n=323)",
+      "split": "MATCHED_SPLIT"
+    },
+    "Blood": {
+      "cohort": "full (n=763)",
+      "split": "FULL_SPLIT"
+    },
+    "PT WSI": {
+      "cohort": "matched (n=323)",
+      "split": "MATCHED_SPLIT"
+    }
+  },
+  "results": {
+    "LN WSI": [
+      {
+        "seed": 42,
+        "n_train": 216,
+        "n_val": 38,
+        "n_test": 69,
+        "n_events_tr": 46,
+        "n_events_va": 10,
+        "n_events_te": 13,
+        "r2_train": 0.07699870466866687,
+        "r2_val": 0.07182127182432241,
+        "r2_test": 0.03149440603397202,
+        "overfit_ratio": 0.06724051874149671,
+        "gate_pass_train": true,
+        "gate_pass_val": true,
+        "gate_pass_test": false
+      },
+      {
+        "seed": 7,
+        "n_train": 216,
+        "n_val": 38,
+        "n_test": 69,
+        "n_events_tr": 47,
+        "n_events_va": 9,
+        "n_events_te": 13,
+        "r2_train": 0.07062778982023876,
+        "r2_val": 0.07506689693612945,
+        "r2_test": 0.04721930722286194,
+        "overfit_ratio": -0.06285213125299631,
+        "gate_pass_train": true,
+        "gate_pass_val": true,
+        "gate_pass_test": false
+      },
+      {
+        "seed": 123,
+        "n_train": 216,
+        "n_val": 38,
+        "n_test": 69,
+        "n_events_tr": 47,
+        "n_events_va": 9,
+        "n_events_te": 13,
+        "r2_train": 0.10326020021575877,
+        "r2_val": -0.12030564051405723,
+        "r2_test": 0.05240637608572174,
+        "overfit_ratio": 2.165072702383712,
+        "gate_pass_train": true,
+        "gate_pass_val": false,
+        "gate_pass_test": true
+      }
+    ],
+    "Blood": [
+      {
+        "seed": 42,
+        "n_train": 520,
+        "n_val": 91,
+        "n_test": 152,
+        "n_events_tr": 82,
+        "n_events_va": 17,
+        "n_events_te": 25,
+        "r2_train": 0.05927846054819863,
+        "r2_val": 0.0276157294268079,
+        "r2_test": 0.021329699673112823,
+        "overfit_ratio": 0.534135516148334,
+        "gate_pass_train": true,
+        "gate_pass_val": false,
+        "gate_pass_test": false
+      },
+      {
+        "seed": 7,
+        "n_train": 520,
+        "n_val": 91,
+        "n_test": 152,
+        "n_events_tr": 84,
+        "n_events_va": 15,
+        "n_events_te": 25,
+        "r2_train": 0.059703913540332,
+        "r2_val": 0.026859935584818695,
+        "r2_test": 0.03636442594661626,
+        "overfit_ratio": 0.5501143226285509,
+        "gate_pass_train": true,
+        "gate_pass_val": false,
+        "gate_pass_test": false
+      },
+      {
+        "seed": 123,
+        "n_train": 520,
+        "n_val": 91,
+        "n_test": 152,
+        "n_events_tr": 89,
+        "n_events_va": 10,
+        "n_events_te": 25,
+        "r2_train": 0.05765874442794172,
+        "r2_val": -0.034624684188444776,
+        "r2_test": 0.028397210973052256,
+        "overfit_ratio": 1.6005105475669268,
+        "gate_pass_train": true,
+        "gate_pass_val": false,
+        "gate_pass_test": false
+      }
+    ],
+    "PT WSI": [
+      {
+        "seed": 42,
+        "n_train": 216,
+        "n_val": 38,
+        "n_test": 69,
+        "n_events_tr": 46,
+        "n_events_va": 10,
+        "n_events_te": 13,
+        "r2_train": 0.07210805286455702,
+        "r2_val": -0.029487793488463865,
+        "r2_test": -0.08293135654577166,
+        "overfit_ratio": 1.4089389786166018,
+        "gate_pass_train": true,
+        "gate_pass_val": false,
+        "gate_pass_test": false
+      },
+      {
+        "seed": 7,
+        "n_train": 216,
+        "n_val": 38,
+        "n_test": 69,
+        "n_events_tr": 47,
+        "n_events_va": 9,
+        "n_events_te": 13,
+        "r2_train": 0.08636585209641956,
+        "r2_val": -0.0520799286245186,
+        "r2_test": -0.06074597465056053,
+        "overfit_ratio": 1.6030152816228356,
+        "gate_pass_train": true,
+        "gate_pass_val": false,
+        "gate_pass_test": false
+      },
+      {
+        "seed": 123,
+        "n_train": 216,
+        "n_val": 38,
+        "n_test": 69,
+        "n_events_tr": 47,
+        "n_events_va": 9,
+        "n_events_te": 13,
+        "r2_train": 0.0769722020225666,
+        "r2_val": -0.12231433029620509,
+        "r2_test": -0.08414410577925646,
+        "overfit_ratio": 2.5890714710272307,
+        "gate_pass_train": true,
+        "gate_pass_val": false,
+        "gate_pass_test": false
+      }
+    ]
+  },
+  "summary": {
+    "LN WSI": {
+      "mean_r2_train": 0.08362889823488813,
+      "mean_r2_val": 0.008860842748798206,
+      "mean_r2_test": 0.04370669644751857,
+      "std_r2_train": 0.014122987221773867,
+      "std_r2_val": 0.09134410697817981,
+      "std_r2_test": 0.008891248457729395,
+      "mean_overfit_ratio": 0.7231536966240708,
+      "gate_pass_val_all_seeds": false,
+      "gate_pass_test_all_seeds": false,
+      "val_test_diff_max": 0.17271201659977897,
+      "stability_diagnosis": "VARIABLE"
+    },
+    "Blood": {
+      "mean_r2_train": 0.058880372838824115,
+      "mean_r2_val": 0.006616993607727273,
+      "mean_r2_test": 0.028697112197593782,
+      "std_r2_train": 0.0008811108681034769,
+      "std_r2_val": 0.029163902307079895,
+      "std_r2_test": 0.006141563540779866,
+      "mean_overfit_ratio": 0.8949201287812706,
+      "gate_pass_val_all_seeds": false,
+      "gate_pass_test_all_seeds": false,
+      "val_test_diff_max": 0.06302189516149703,
+      "stability_diagnosis": "VARIABLE"
+    },
+    "PT WSI": {
+      "mean_r2_train": 0.07848203566118106,
+      "mean_r2_val": -0.06796068413639585,
+      "mean_r2_test": -0.07594047899186289,
+      "std_r2_train": 0.005917820992349795,
+      "std_r2_val": 0.03952501554417362,
+      "std_r2_test": 0.010755538474330998,
+      "mean_overfit_ratio": 1.8670085770888896,
+      "gate_pass_val_all_seeds": false,
+      "gate_pass_test_all_seeds": false,
+      "val_test_diff_max": 0.0534435630573078,
+      "stability_diagnosis": "VARIABLE"
+    }
+  }
+}

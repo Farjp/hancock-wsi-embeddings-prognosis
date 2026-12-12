@@ -1,0 +1,11 @@
+{
+  "paths": {
+    "clinical_json": "data/StructuredData/clinical_data.json",
+    "pathological_json": "data/StructuredData/pathological_data.json",
+    "split_file": "data/DataSplits_DataDictionaries/dataset_split_in.json",
+    "wsi_lymphnode_dir": "data/WSI_UNI/WSI_UNI_encodings/WSI_LymphNode/h5_files",
+    "wsi_primary_tumor_dir": "data/WSI_UNI/WSI_UNI_encodings/WSI_PrimaryTumor",
+    "tma_cell_density_csv": "data/TMA/tma_cell_density.csv",
+    "output_dir": "results"
+  }
+}

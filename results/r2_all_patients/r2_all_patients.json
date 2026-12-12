@@ -1,0 +1,4909 @@
+{
+  "design": "Tables S1 and S2 rerun in all patients with each slide type, with the functions of permutation_tests and r2_by_fold. The 20 other shuffle orders (shuffle_orders) show the random error of p; the values of Table S1 use the first order.",
+  "run_at": "2026-12-12T14:41:14",
+  "outcome": "cancer-specific survival",
+  "inputs": {
+    "stored_table_s1": {
+      "path": "results/permutation_tests/permutation_tests.json",
+      "sha256": "236e75769fdb3bfb8d43c653fc579894b17fa12deaac76a8af8d52f92e57ce3a"
+    },
+    "stored_table_s2": {
+      "path": "results/r2_by_fold/r2_by_fold.json",
+      "sha256": "883d378b7542bb9e59bc59dc87dae4c833bbf9a96362df337f1485b9eeadfdf8"
+    },
+    "split_323": {
+      "path": "results/splits/dataset_split_both_slides.json",
+      "sha256": "c20a75a954de8b271b5b30fc3dbdbf64a785509f5861e9b12961a4f8a2ae6ef2"
+    },
+    "split_full": {
+      "path": "data/DataSplits_DataDictionaries/dataset_split_in.json",
+      "sha256": "9bd96c77cb997f6ab4617ac4a89575ed67997a9d358662a5ba61c4e25f1532d4"
+    },
+    "wsi_comparisons": {
+      "path": "results/wsi_comparisons/wsi_comparisons.json",
+      "sha256": "034f8596f6467116fc1e3001b3bbb7b192c0be5573c83597a10a9985a9d9f078",
+      "run_at": "2026-12-12T14:32:32"
+    }
+  },
+  "b_perm": 1000,
+  "seeds": [
+    42,
+    7,
+    123
+  ],
+  "pca_k": 16,
+  "ridge_alpha": 1.0,
+  "cox_penalizer": 1.0,
+  "r2_threshold": 0.05,
+  "val_fraction": 0.15,
+  "split": {
+    "training": 611,
+    "validation": 91,
+    "test": 152
+  },
+  "tol": 1e-06,
+  "runs": {
+    "LN WSI, 323": {
+      "modality": "lymphnode",
+      "patients": 323,
+      "s1": [
+        {
+          "seed": 42,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "observed_r2": 0.03149440603397202,
+          "null_r2_mean": -0.06731257887006649,
+          "null_r2_std": 0.07379788829865803,
+          "null_r2_p95": 0.04380299229810654,
+          "p_value": 0.08,
+          "b_perm": 1000,
+          "perm_rng_seed": 20260519
+        },
+        {
+          "seed": 7,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "observed_r2": 0.04721930722286194,
+          "null_r2_mean": -0.0634765897207535,
+          "null_r2_std": 0.07895576993086653,
+          "null_r2_p95": 0.05600282111622089,
+          "p_value": 0.067,
+          "b_perm": 1000,
+          "perm_rng_seed": 20270519
+        },
+        {
+          "seed": 123,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "observed_r2": 0.05240637608572174,
+          "null_r2_mean": -0.07035024539026755,
+          "null_r2_std": 0.07353634678350254,
+          "null_r2_p95": 0.0455893781707587,
+          "p_value": 0.034,
+          "b_perm": 1000,
+          "perm_rng_seed": 20280519
+        }
+      ],
+      "s2": [
+        {
+          "seed": 42,
+          "n_train": 216,
+          "n_val": 38,
+          "n_test": 69,
+          "n_events_tr": 46,
+          "n_events_va": 10,
+          "n_events_te": 13,
+          "r2_train": 0.07699870466866687,
+          "r2_val": 0.07182127182432241,
+          "r2_test": 0.03149440603397202,
+          "overfit_ratio": 0.06724051874149671,
+          "gate_pass_train": true,
+          "gate_pass_val": true,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 7,
+          "n_train": 216,
+          "n_val": 38,
+          "n_test": 69,
+          "n_events_tr": 47,
+          "n_events_va": 9,
+          "n_events_te": 13,
+          "r2_train": 0.07062778982023876,
+          "r2_val": 0.07506689693612945,
+          "r2_test": 0.04721930722286194,
+          "overfit_ratio": -0.06285213125299631,
+          "gate_pass_train": true,
+          "gate_pass_val": true,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 123,
+          "n_train": 216,
+          "n_val": 38,
+          "n_test": 69,
+          "n_events_tr": 47,
+          "n_events_va": 9,
+          "n_events_te": 13,
+          "r2_train": 0.10326020021575877,
+          "r2_val": -0.12030564051405723,
+          "r2_test": 0.05240637608572174,
+          "overfit_ratio": 2.165072702383712,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": true
+        }
+      ],
+      "new": false
+    },
+    "PT WSI, 323": {
+      "modality": "primary_tumor",
+      "patients": 323,
+      "s1": [
+        {
+          "seed": 42,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "observed_r2": -0.08293135654577166,
+          "null_r2_mean": -0.06228987841704461,
+          "null_r2_std": 0.054120200197899544,
+          "null_r2_p95": 0.015244941548139905,
+          "p_value": 0.681,
+          "b_perm": 1000,
+          "perm_rng_seed": 20460519
+        },
+        {
+          "seed": 7,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "observed_r2": -0.06074597465056053,
+          "null_r2_mean": -0.07057137928558845,
+          "null_r2_std": 0.055226015733516924,
+          "null_r2_p95": 0.012713505511572772,
+          "p_value": 0.457,
+          "b_perm": 1000,
+          "perm_rng_seed": 20470519
+        },
+        {
+          "seed": 123,
+          "n_train": 216,
+          "n_test": 69,
+          "n_events": 13,
+          "observed_r2": -0.08414410577925646,
+          "null_r2_mean": -0.06510887144039965,
+          "null_r2_std": 0.060997996515300516,
+          "null_r2_p95": 0.02046427812503979,
+          "p_value": 0.648,
+          "b_perm": 1000,
+          "perm_rng_seed": 20480519
+        }
+      ],
+      "s2": [
+        {
+          "seed": 42,
+          "n_train": 216,
+          "n_val": 38,
+          "n_test": 69,
+          "n_events_tr": 46,
+          "n_events_va": 10,
+          "n_events_te": 13,
+          "r2_train": 0.07210805286455702,
+          "r2_val": -0.029487793488463865,
+          "r2_test": -0.08293135654577166,
+          "overfit_ratio": 1.4089389786166018,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 7,
+          "n_train": 216,
+          "n_val": 38,
+          "n_test": 69,
+          "n_events_tr": 47,
+          "n_events_va": 9,
+          "n_events_te": 13,
+          "r2_train": 0.08636585209641956,
+          "r2_val": -0.0520799286245186,
+          "r2_test": -0.06074597465056053,
+          "overfit_ratio": 1.6030152816228356,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 123,
+          "n_train": 216,
+          "n_val": 38,
+          "n_test": 69,
+          "n_events_tr": 47,
+          "n_events_va": 9,
+          "n_events_te": 13,
+          "r2_train": 0.0769722020225666,
+          "r2_val": -0.12231433029620509,
+          "r2_test": -0.08414410577925646,
+          "overfit_ratio": 2.5890714710272307,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        }
+      ],
+      "new": false
+    },
+    "Blood, 763": {
+      "modality": "blood",
+      "patients": 763,
+      "n_without_values": 70,
+      "s1": [
+        {
+          "seed": 42,
+          "n_train": 520,
+          "n_test": 152,
+          "n_events": 25,
+          "observed_r2": 0.021329699673112823,
+          "null_r2_mean": -0.03610312404626846,
+          "null_r2_std": 0.02986858795553216,
+          "null_r2_p95": 0.008475853045884706,
+          "p_value": 0.012,
+          "b_perm": 1000,
+          "perm_rng_seed": 20360519
+        },
+        {
+          "seed": 7,
+          "n_train": 520,
+          "n_test": 152,
+          "n_events": 25,
+          "observed_r2": 0.03636442594661626,
+          "null_r2_mean": -0.028478850607139283,
+          "null_r2_std": 0.029248848920293957,
+          "null_r2_p95": 0.014896693270392327,
+          "p_value": 0.004,
+          "b_perm": 1000,
+          "perm_rng_seed": 20370519
+        },
+        {
+          "seed": 123,
+          "n_train": 520,
+          "n_test": 152,
+          "n_events": 25,
+          "observed_r2": 0.028397210973052256,
+          "null_r2_mean": -0.03366566954172749,
+          "null_r2_std": 0.030297881908176207,
+          "null_r2_p95": 0.00953484181037053,
+          "p_value": 0.004,
+          "b_perm": 1000,
+          "perm_rng_seed": 20380519
+        }
+      ],
+      "s2": [
+        {
+          "seed": 42,
+          "n_train": 520,
+          "n_val": 91,
+          "n_test": 152,
+          "n_events_tr": 82,
+          "n_events_va": 17,
+          "n_events_te": 25,
+          "r2_train": 0.05927846054819863,
+          "r2_val": 0.0276157294268079,
+          "r2_test": 0.021329699673112823,
+          "overfit_ratio": 0.534135516148334,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 7,
+          "n_train": 520,
+          "n_val": 91,
+          "n_test": 152,
+          "n_events_tr": 84,
+          "n_events_va": 15,
+          "n_events_te": 25,
+          "r2_train": 0.059703913540332,
+          "r2_val": 0.026859935584818695,
+          "r2_test": 0.03636442594661626,
+          "overfit_ratio": 0.5501143226285509,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 123,
+          "n_train": 520,
+          "n_val": 91,
+          "n_test": 152,
+          "n_events_tr": 89,
+          "n_events_va": 10,
+          "n_events_te": 25,
+          "r2_train": 0.05765874442794172,
+          "r2_val": -0.034624684188444776,
+          "r2_test": 0.028397210973052256,
+          "overfit_ratio": 1.6005105475669268,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        }
+      ],
+      "new": false
+    },
+    "LN WSI, 369": {
+      "modality": "lymphnode",
+      "patients": 369,
+      "s1": [
+        {
+          "seed": 42,
+          "n_train": 252,
+          "n_test": 73,
+          "n_events": 14,
+          "observed_r2": -0.01509609210706886,
+          "null_r2_mean": -0.05430327128168049,
+          "null_r2_std": 0.06503402065173272,
+          "null_r2_p95": 0.04330882902149185,
+          "p_value": 0.284,
+          "b_perm": 1000,
+          "perm_rng_seed": 20260519
+        },
+        {
+          "seed": 7,
+          "n_train": 255,
+          "n_test": 73,
+          "n_events": 14,
+          "observed_r2": -0.04210372599682444,
+          "null_r2_mean": -0.06049921434824425,
+          "null_r2_std": 0.06443793974507345,
+          "null_r2_p95": 0.03758252124353014,
+          "p_value": 0.39,
+          "b_perm": 1000,
+          "perm_rng_seed": 20270519
+        },
+        {
+          "seed": 123,
+          "n_train": 247,
+          "n_test": 73,
+          "n_events": 14,
+          "observed_r2": -0.010811493640172642,
+          "null_r2_mean": -0.06464670235921688,
+          "null_r2_std": 0.06756475921173681,
+          "null_r2_p95": 0.03958165231895484,
+          "p_value": 0.199,
+          "b_perm": 1000,
+          "perm_rng_seed": 20280519
+        }
+      ],
+      "s2": [
+        {
+          "seed": 42,
+          "n_train": 252,
+          "n_val": 44,
+          "n_test": 73,
+          "n_events_tr": 53,
+          "n_events_va": 12,
+          "n_events_te": 14,
+          "r2_train": 0.10208175269387254,
+          "r2_val": -0.06733172289492817,
+          "r2_test": -0.01509609210706886,
+          "overfit_ratio": 1.6595862739234664,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 7,
+          "n_train": 255,
+          "n_val": 41,
+          "n_test": 73,
+          "n_events_tr": 56,
+          "n_events_va": 9,
+          "n_events_te": 14,
+          "r2_train": 0.11400702202803403,
+          "r2_val": -0.22754687627171188,
+          "r2_test": -0.04210372599682444,
+          "overfit_ratio": 2.995902289384935,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 123,
+          "n_train": 247,
+          "n_val": 49,
+          "n_test": 73,
+          "n_events_tr": 56,
+          "n_events_va": 9,
+          "n_events_te": 14,
+          "r2_train": 0.08919541468835135,
+          "r2_val": -0.07193685858943533,
+          "r2_test": -0.010811493640172642,
+          "overfit_ratio": 1.806508482984048,
+          "gate_pass_train": true,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        }
+      ],
+      "new": true
+    },
+    "PT WSI, 701": {
+      "modality": "primary_tumor",
+      "patients": 701,
+      "s1": [
+        {
+          "seed": 42,
+          "n_train": 466,
+          "n_test": 146,
+          "n_events": 24,
+          "observed_r2": 0.0133599822716165,
+          "null_r2_mean": -0.030865156064976834,
+          "null_r2_std": 0.03297662581313897,
+          "null_r2_p95": 0.01988849050436585,
+          "p_value": 0.083,
+          "b_perm": 1000,
+          "perm_rng_seed": 20460519
+        },
+        {
+          "seed": 7,
+          "n_train": 475,
+          "n_test": 146,
+          "n_events": 24,
+          "observed_r2": 0.024432604635479915,
+          "null_r2_mean": -0.03056063587595131,
+          "null_r2_std": 0.034792223086690104,
+          "null_r2_p95": 0.021530840799554512,
+          "p_value": 0.034,
+          "b_perm": 1000,
+          "perm_rng_seed": 20470519
+        },
+        {
+          "seed": 123,
+          "n_train": 468,
+          "n_test": 146,
+          "n_events": 24,
+          "observed_r2": 0.04747000800064405,
+          "null_r2_mean": -0.033084980981729885,
+          "null_r2_std": 0.03810314422281336,
+          "null_r2_p95": 0.024402863932902377,
+          "p_value": 0.006,
+          "b_perm": 1000,
+          "perm_rng_seed": 20480519
+        }
+      ],
+      "s2": [
+        {
+          "seed": 42,
+          "n_train": 466,
+          "n_val": 89,
+          "n_test": 146,
+          "n_events_tr": 69,
+          "n_events_va": 17,
+          "n_events_te": 24,
+          "r2_train": 0.04230036372738111,
+          "r2_val": -0.01845994119194727,
+          "r2_test": 0.0133599822716165,
+          "overfit_ratio": 1.4364014766142097,
+          "gate_pass_train": false,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 7,
+          "n_train": 475,
+          "n_val": 80,
+          "n_test": 146,
+          "n_events_tr": 73,
+          "n_events_va": 13,
+          "n_events_te": 24,
+          "r2_train": 0.04282883734564191,
+          "r2_val": -0.05492624728011353,
+          "r2_test": 0.024432604635479915,
+          "overfit_ratio": 2.282459452187361,
+          "gate_pass_train": false,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        },
+        {
+          "seed": 123,
+          "n_train": 468,
+          "n_val": 87,
+          "n_test": 146,
+          "n_events_tr": 77,
+          "n_events_va": 9,
+          "n_events_te": 24,
+          "r2_train": 0.04859390038810041,
+          "r2_val": -0.1714261114257607,
+          "r2_test": 0.04747000800064405,
+          "overfit_ratio": 4.527728995957263,
+          "gate_pass_train": false,
+          "gate_pass_val": false,
+          "gate_pass_test": false
+        }
+      ],
+      "new": true
+    }
+  },
+  "shuffle_orders": {
+    "LN WSI, 323": [
+      {
+        "seed": 42,
+        "orders": 20,
+        "p_min": 0.066,
+        "p_max": 0.099,
+        "n_above": 0,
+        "p_mean_all": 0.084,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20260519,
+            "p_value": 0.08,
+            "null_r2_p95": 0.04380299229810654,
+            "above_p95": false
+          },
+          {
+            "order": 1,
+            "rng_seed": 20260520,
+            "p_value": 0.085,
+            "null_r2_p95": 0.04607509935238588,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20260521,
+            "p_value": 0.077,
+            "null_r2_p95": 0.04586910262578098,
+            "above_p95": false
+          },
+          {
+            "order": 3,
+            "rng_seed": 20260522,
+            "p_value": 0.088,
+            "null_r2_p95": 0.0479285681892248,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20260523,
+            "p_value": 0.099,
+            "null_r2_p95": 0.05064180799040089,
+            "above_p95": false
+          },
+          {
+            "order": 5,
+            "rng_seed": 20260524,
+            "p_value": 0.082,
+            "null_r2_p95": 0.04456653270343857,
+            "above_p95": false
+          },
+          {
+            "order": 6,
+            "rng_seed": 20260525,
+            "p_value": 0.066,
+            "null_r2_p95": 0.042279489466688754,
+            "above_p95": false
+          },
+          {
+            "order": 7,
+            "rng_seed": 20260526,
+            "p_value": 0.083,
+            "null_r2_p95": 0.04559462781446879,
+            "above_p95": false
+          },
+          {
+            "order": 8,
+            "rng_seed": 20260527,
+            "p_value": 0.093,
+            "null_r2_p95": 0.049143042359090346,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20260528,
+            "p_value": 0.078,
+            "null_r2_p95": 0.04813747912017466,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20260529,
+            "p_value": 0.074,
+            "null_r2_p95": 0.045670705479178904,
+            "above_p95": false
+          },
+          {
+            "order": 11,
+            "rng_seed": 20260530,
+            "p_value": 0.087,
+            "null_r2_p95": 0.049190940194234374,
+            "above_p95": false
+          },
+          {
+            "order": 12,
+            "rng_seed": 20260531,
+            "p_value": 0.078,
+            "null_r2_p95": 0.04727985012366614,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20260532,
+            "p_value": 0.091,
+            "null_r2_p95": 0.04989245492605196,
+            "above_p95": false
+          },
+          {
+            "order": 14,
+            "rng_seed": 20260533,
+            "p_value": 0.096,
+            "null_r2_p95": 0.05258838438675415,
+            "above_p95": false
+          },
+          {
+            "order": 15,
+            "rng_seed": 20260534,
+            "p_value": 0.095,
+            "null_r2_p95": 0.050789461247907716,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20260535,
+            "p_value": 0.08,
+            "null_r2_p95": 0.043665035074448265,
+            "above_p95": false
+          },
+          {
+            "order": 17,
+            "rng_seed": 20260536,
+            "p_value": 0.081,
+            "null_r2_p95": 0.04774567781933706,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20260537,
+            "p_value": 0.084,
+            "null_r2_p95": 0.04565081853461712,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20260538,
+            "p_value": 0.081,
+            "null_r2_p95": 0.04212504586942969,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20260539,
+            "p_value": 0.086,
+            "null_r2_p95": 0.04968292910065929,
+            "above_p95": false
+          }
+        ]
+      },
+      {
+        "seed": 7,
+        "orders": 20,
+        "p_min": 0.051,
+        "p_max": 0.069,
+        "n_above": 0,
+        "p_mean_all": 0.06133333333333334,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20270519,
+            "p_value": 0.067,
+            "null_r2_p95": 0.05600282111622089,
+            "above_p95": false
+          },
+          {
+            "order": 1,
+            "rng_seed": 20270520,
+            "p_value": 0.062,
+            "null_r2_p95": 0.05413881999379656,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20270521,
+            "p_value": 0.057,
+            "null_r2_p95": 0.05002898141243008,
+            "above_p95": false
+          },
+          {
+            "order": 3,
+            "rng_seed": 20270522,
+            "p_value": 0.068,
+            "null_r2_p95": 0.05667640477367356,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20270523,
+            "p_value": 0.065,
+            "null_r2_p95": 0.05404809119744509,
+            "above_p95": false
+          },
+          {
+            "order": 5,
+            "rng_seed": 20270524,
+            "p_value": 0.057,
+            "null_r2_p95": 0.0522392034040123,
+            "above_p95": false
+          },
+          {
+            "order": 6,
+            "rng_seed": 20270525,
+            "p_value": 0.062,
+            "null_r2_p95": 0.05219531283946261,
+            "above_p95": false
+          },
+          {
+            "order": 7,
+            "rng_seed": 20270526,
+            "p_value": 0.06,
+            "null_r2_p95": 0.05519805007940503,
+            "above_p95": false
+          },
+          {
+            "order": 8,
+            "rng_seed": 20270527,
+            "p_value": 0.055,
+            "null_r2_p95": 0.04989332499778795,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20270528,
+            "p_value": 0.058,
+            "null_r2_p95": 0.05137205825353775,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20270529,
+            "p_value": 0.051,
+            "null_r2_p95": 0.04741753441505275,
+            "above_p95": false
+          },
+          {
+            "order": 11,
+            "rng_seed": 20270530,
+            "p_value": 0.068,
+            "null_r2_p95": 0.05642224764376101,
+            "above_p95": false
+          },
+          {
+            "order": 12,
+            "rng_seed": 20270531,
+            "p_value": 0.063,
+            "null_r2_p95": 0.05523559993487933,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20270532,
+            "p_value": 0.062,
+            "null_r2_p95": 0.05213846688810359,
+            "above_p95": false
+          },
+          {
+            "order": 14,
+            "rng_seed": 20270533,
+            "p_value": 0.064,
+            "null_r2_p95": 0.05527581411294155,
+            "above_p95": false
+          },
+          {
+            "order": 15,
+            "rng_seed": 20270534,
+            "p_value": 0.056,
+            "null_r2_p95": 0.05284517369370793,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20270535,
+            "p_value": 0.058,
+            "null_r2_p95": 0.05377814498165738,
+            "above_p95": false
+          },
+          {
+            "order": 17,
+            "rng_seed": 20270536,
+            "p_value": 0.057,
+            "null_r2_p95": 0.05153815326163531,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20270537,
+            "p_value": 0.068,
+            "null_r2_p95": 0.05741511147459996,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20270538,
+            "p_value": 0.069,
+            "null_r2_p95": 0.05620697194401042,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20270539,
+            "p_value": 0.061,
+            "null_r2_p95": 0.053722735242079,
+            "above_p95": false
+          }
+        ]
+      },
+      {
+        "seed": 123,
+        "orders": 20,
+        "p_min": 0.03,
+        "p_max": 0.054,
+        "n_above": 18,
+        "p_mean_all": 0.04271428571428571,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20280519,
+            "p_value": 0.034,
+            "null_r2_p95": 0.0455893781707587,
+            "above_p95": true
+          },
+          {
+            "order": 1,
+            "rng_seed": 20280520,
+            "p_value": 0.05,
+            "null_r2_p95": 0.05100593893708773,
+            "above_p95": true
+          },
+          {
+            "order": 2,
+            "rng_seed": 20280521,
+            "p_value": 0.039,
+            "null_r2_p95": 0.046773803601833426,
+            "above_p95": true
+          },
+          {
+            "order": 3,
+            "rng_seed": 20280522,
+            "p_value": 0.049,
+            "null_r2_p95": 0.050911180171863156,
+            "above_p95": true
+          },
+          {
+            "order": 4,
+            "rng_seed": 20280523,
+            "p_value": 0.038,
+            "null_r2_p95": 0.04285293323965526,
+            "above_p95": true
+          },
+          {
+            "order": 5,
+            "rng_seed": 20280524,
+            "p_value": 0.046,
+            "null_r2_p95": 0.05025773988172874,
+            "above_p95": true
+          },
+          {
+            "order": 6,
+            "rng_seed": 20280525,
+            "p_value": 0.041,
+            "null_r2_p95": 0.044713261746864096,
+            "above_p95": true
+          },
+          {
+            "order": 7,
+            "rng_seed": 20280526,
+            "p_value": 0.046,
+            "null_r2_p95": 0.05055720714940349,
+            "above_p95": true
+          },
+          {
+            "order": 8,
+            "rng_seed": 20280527,
+            "p_value": 0.039,
+            "null_r2_p95": 0.04974221105224277,
+            "above_p95": true
+          },
+          {
+            "order": 9,
+            "rng_seed": 20280528,
+            "p_value": 0.03,
+            "null_r2_p95": 0.04220245800212491,
+            "above_p95": true
+          },
+          {
+            "order": 10,
+            "rng_seed": 20280529,
+            "p_value": 0.046,
+            "null_r2_p95": 0.04666422639629942,
+            "above_p95": true
+          },
+          {
+            "order": 11,
+            "rng_seed": 20280530,
+            "p_value": 0.04,
+            "null_r2_p95": 0.045802933261456576,
+            "above_p95": true
+          },
+          {
+            "order": 12,
+            "rng_seed": 20280531,
+            "p_value": 0.043,
+            "null_r2_p95": 0.04662074004760423,
+            "above_p95": true
+          },
+          {
+            "order": 13,
+            "rng_seed": 20280532,
+            "p_value": 0.041,
+            "null_r2_p95": 0.04614591068088043,
+            "above_p95": true
+          },
+          {
+            "order": 14,
+            "rng_seed": 20280533,
+            "p_value": 0.041,
+            "null_r2_p95": 0.04476414810755053,
+            "above_p95": true
+          },
+          {
+            "order": 15,
+            "rng_seed": 20280534,
+            "p_value": 0.053,
+            "null_r2_p95": 0.052687006812822464,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20280535,
+            "p_value": 0.046,
+            "null_r2_p95": 0.050080951103881145,
+            "above_p95": true
+          },
+          {
+            "order": 17,
+            "rng_seed": 20280536,
+            "p_value": 0.054,
+            "null_r2_p95": 0.05330951023925854,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20280537,
+            "p_value": 0.042,
+            "null_r2_p95": 0.04843829229756702,
+            "above_p95": true
+          },
+          {
+            "order": 19,
+            "rng_seed": 20280538,
+            "p_value": 0.039,
+            "null_r2_p95": 0.04468415165548375,
+            "above_p95": true
+          },
+          {
+            "order": 20,
+            "rng_seed": 20280539,
+            "p_value": 0.04,
+            "null_r2_p95": 0.047787487407953126,
+            "above_p95": true
+          }
+        ]
+      }
+    ],
+    "PT WSI, 323": [
+      {
+        "seed": 42,
+        "orders": 20,
+        "p_min": 0.617,
+        "p_max": 0.694,
+        "n_above": 0,
+        "p_mean_all": 0.6610952380952381,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20460519,
+            "p_value": 0.681,
+            "null_r2_p95": 0.015244941548139905,
+            "above_p95": false
+          },
+          {
+            "order": 1,
+            "rng_seed": 20460520,
+            "p_value": 0.617,
+            "null_r2_p95": 0.019055379384557775,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20460521,
+            "p_value": 0.66,
+            "null_r2_p95": 0.01893335164698914,
+            "above_p95": false
+          },
+          {
+            "order": 3,
+            "rng_seed": 20460522,
+            "p_value": 0.678,
+            "null_r2_p95": 0.016771549728702054,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20460523,
+            "p_value": 0.645,
+            "null_r2_p95": 0.02199792430697951,
+            "above_p95": false
+          },
+          {
+            "order": 5,
+            "rng_seed": 20460524,
+            "p_value": 0.644,
+            "null_r2_p95": 0.02209861129840543,
+            "above_p95": false
+          },
+          {
+            "order": 6,
+            "rng_seed": 20460525,
+            "p_value": 0.661,
+            "null_r2_p95": 0.016583101442085527,
+            "above_p95": false
+          },
+          {
+            "order": 7,
+            "rng_seed": 20460526,
+            "p_value": 0.688,
+            "null_r2_p95": 0.020830238524654404,
+            "above_p95": false
+          },
+          {
+            "order": 8,
+            "rng_seed": 20460527,
+            "p_value": 0.694,
+            "null_r2_p95": 0.02023215296988056,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20460528,
+            "p_value": 0.682,
+            "null_r2_p95": 0.01796578782903299,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20460529,
+            "p_value": 0.671,
+            "null_r2_p95": 0.017667256200907717,
+            "above_p95": false
+          },
+          {
+            "order": 11,
+            "rng_seed": 20460530,
+            "p_value": 0.663,
+            "null_r2_p95": 0.018260249502399153,
+            "above_p95": false
+          },
+          {
+            "order": 12,
+            "rng_seed": 20460531,
+            "p_value": 0.654,
+            "null_r2_p95": 0.015928590395322538,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20460532,
+            "p_value": 0.663,
+            "null_r2_p95": 0.017406715683201263,
+            "above_p95": false
+          },
+          {
+            "order": 14,
+            "rng_seed": 20460533,
+            "p_value": 0.648,
+            "null_r2_p95": 0.018035836301399273,
+            "above_p95": false
+          },
+          {
+            "order": 15,
+            "rng_seed": 20460534,
+            "p_value": 0.689,
+            "null_r2_p95": 0.016728951094782098,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20460535,
+            "p_value": 0.653,
+            "null_r2_p95": 0.02068006662566118,
+            "above_p95": false
+          },
+          {
+            "order": 17,
+            "rng_seed": 20460536,
+            "p_value": 0.654,
+            "null_r2_p95": 0.015107877569695763,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20460537,
+            "p_value": 0.645,
+            "null_r2_p95": 0.021324757041569595,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20460538,
+            "p_value": 0.641,
+            "null_r2_p95": 0.015997259049564262,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20460539,
+            "p_value": 0.652,
+            "null_r2_p95": 0.015441127894244932,
+            "above_p95": false
+          }
+        ]
+      },
+      {
+        "seed": 7,
+        "orders": 20,
+        "p_min": 0.467,
+        "p_max": 0.522,
+        "n_above": 0,
+        "p_mean_all": 0.49323809523809525,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20470519,
+            "p_value": 0.457,
+            "null_r2_p95": 0.012713505511572772,
+            "above_p95": false
+          },
+          {
+            "order": 1,
+            "rng_seed": 20470520,
+            "p_value": 0.479,
+            "null_r2_p95": 0.015606674630213474,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20470521,
+            "p_value": 0.511,
+            "null_r2_p95": 0.012325260801645145,
+            "above_p95": false
+          },
+          {
+            "order": 3,
+            "rng_seed": 20470522,
+            "p_value": 0.497,
+            "null_r2_p95": 0.01675992188624318,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20470523,
+            "p_value": 0.489,
+            "null_r2_p95": 0.01287725352148077,
+            "above_p95": false
+          },
+          {
+            "order": 5,
+            "rng_seed": 20470524,
+            "p_value": 0.507,
+            "null_r2_p95": 0.011242297992498608,
+            "above_p95": false
+          },
+          {
+            "order": 6,
+            "rng_seed": 20470525,
+            "p_value": 0.498,
+            "null_r2_p95": 0.012941984632237438,
+            "above_p95": false
+          },
+          {
+            "order": 7,
+            "rng_seed": 20470526,
+            "p_value": 0.467,
+            "null_r2_p95": 0.013516759209742156,
+            "above_p95": false
+          },
+          {
+            "order": 8,
+            "rng_seed": 20470527,
+            "p_value": 0.495,
+            "null_r2_p95": 0.010104182782926536,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20470528,
+            "p_value": 0.5,
+            "null_r2_p95": 0.015347957701671041,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20470529,
+            "p_value": 0.502,
+            "null_r2_p95": 0.012762465342900464,
+            "above_p95": false
+          },
+          {
+            "order": 11,
+            "rng_seed": 20470530,
+            "p_value": 0.479,
+            "null_r2_p95": 0.008517110263089111,
+            "above_p95": false
+          },
+          {
+            "order": 12,
+            "rng_seed": 20470531,
+            "p_value": 0.484,
+            "null_r2_p95": 0.013362283597200927,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20470532,
+            "p_value": 0.487,
+            "null_r2_p95": 0.012274141508164306,
+            "above_p95": false
+          },
+          {
+            "order": 14,
+            "rng_seed": 20470533,
+            "p_value": 0.486,
+            "null_r2_p95": 0.015024642076258598,
+            "above_p95": false
+          },
+          {
+            "order": 15,
+            "rng_seed": 20470534,
+            "p_value": 0.504,
+            "null_r2_p95": 0.014346632193981496,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20470535,
+            "p_value": 0.467,
+            "null_r2_p95": 0.013231800679662946,
+            "above_p95": false
+          },
+          {
+            "order": 17,
+            "rng_seed": 20470536,
+            "p_value": 0.514,
+            "null_r2_p95": 0.01045695623740017,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20470537,
+            "p_value": 0.491,
+            "null_r2_p95": 0.007415443107460494,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20470538,
+            "p_value": 0.522,
+            "null_r2_p95": 0.01650765277111977,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20470539,
+            "p_value": 0.522,
+            "null_r2_p95": 0.009224936605009029,
+            "above_p95": false
+          }
+        ]
+      },
+      {
+        "seed": 123,
+        "orders": 20,
+        "p_min": 0.635,
+        "p_max": 0.675,
+        "n_above": 0,
+        "p_mean_all": 0.6575714285714286,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20480519,
+            "p_value": 0.648,
+            "null_r2_p95": 0.02046427812503979,
+            "above_p95": false
+          },
+          {
+            "order": 1,
+            "rng_seed": 20480520,
+            "p_value": 0.667,
+            "null_r2_p95": 0.026465800462906783,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20480521,
+            "p_value": 0.646,
+            "null_r2_p95": 0.023757795212593646,
+            "above_p95": false
+          },
+          {
+            "order": 3,
+            "rng_seed": 20480522,
+            "p_value": 0.647,
+            "null_r2_p95": 0.022357216774076608,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20480523,
+            "p_value": 0.663,
+            "null_r2_p95": 0.02120212695729968,
+            "above_p95": false
+          },
+          {
+            "order": 5,
+            "rng_seed": 20480524,
+            "p_value": 0.65,
+            "null_r2_p95": 0.023579077233236868,
+            "above_p95": false
+          },
+          {
+            "order": 6,
+            "rng_seed": 20480525,
+            "p_value": 0.66,
+            "null_r2_p95": 0.02373114089461511,
+            "above_p95": false
+          },
+          {
+            "order": 7,
+            "rng_seed": 20480526,
+            "p_value": 0.664,
+            "null_r2_p95": 0.020935648799753313,
+            "above_p95": false
+          },
+          {
+            "order": 8,
+            "rng_seed": 20480527,
+            "p_value": 0.635,
+            "null_r2_p95": 0.02135173698008066,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20480528,
+            "p_value": 0.643,
+            "null_r2_p95": 0.02587483171788113,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20480529,
+            "p_value": 0.651,
+            "null_r2_p95": 0.019796125642917578,
+            "above_p95": false
+          },
+          {
+            "order": 11,
+            "rng_seed": 20480530,
+            "p_value": 0.675,
+            "null_r2_p95": 0.01957733173174072,
+            "above_p95": false
+          },
+          {
+            "order": 12,
+            "rng_seed": 20480531,
+            "p_value": 0.675,
+            "null_r2_p95": 0.02459491634368164,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20480532,
+            "p_value": 0.659,
+            "null_r2_p95": 0.027118416714815675,
+            "above_p95": false
+          },
+          {
+            "order": 14,
+            "rng_seed": 20480533,
+            "p_value": 0.645,
+            "null_r2_p95": 0.021385270222147337,
+            "above_p95": false
+          },
+          {
+            "order": 15,
+            "rng_seed": 20480534,
+            "p_value": 0.668,
+            "null_r2_p95": 0.020163413502287557,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20480535,
+            "p_value": 0.651,
+            "null_r2_p95": 0.023745057673011185,
+            "above_p95": false
+          },
+          {
+            "order": 17,
+            "rng_seed": 20480536,
+            "p_value": 0.673,
+            "null_r2_p95": 0.027673518619280482,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20480537,
+            "p_value": 0.671,
+            "null_r2_p95": 0.03139809100481881,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20480538,
+            "p_value": 0.665,
+            "null_r2_p95": 0.020986882756582944,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20480539,
+            "p_value": 0.653,
+            "null_r2_p95": 0.021888544671998817,
+            "above_p95": false
+          }
+        ]
+      }
+    ],
+    "LN WSI, 369": [
+      {
+        "seed": 42,
+        "orders": 20,
+        "p_min": 0.232,
+        "p_max": 0.287,
+        "n_above": 0,
+        "p_mean_all": 0.2671428571428571,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20260519,
+            "p_value": 0.284,
+            "null_r2_p95": 0.04330882902149185,
+            "above_p95": false
+          },
+          {
+            "order": 1,
+            "rng_seed": 20260520,
+            "p_value": 0.287,
+            "null_r2_p95": 0.0423270158483759,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20260521,
+            "p_value": 0.233,
+            "null_r2_p95": 0.035917181623057876,
+            "above_p95": false
+          },
+          {
+            "order": 3,
+            "rng_seed": 20260522,
+            "p_value": 0.284,
+            "null_r2_p95": 0.04923610982651992,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20260523,
+            "p_value": 0.232,
+            "null_r2_p95": 0.04433672878120353,
+            "above_p95": false
+          },
+          {
+            "order": 5,
+            "rng_seed": 20260524,
+            "p_value": 0.27,
+            "null_r2_p95": 0.038253481127972784,
+            "above_p95": false
+          },
+          {
+            "order": 6,
+            "rng_seed": 20260525,
+            "p_value": 0.256,
+            "null_r2_p95": 0.03807389427974505,
+            "above_p95": false
+          },
+          {
+            "order": 7,
+            "rng_seed": 20260526,
+            "p_value": 0.273,
+            "null_r2_p95": 0.03848594211125309,
+            "above_p95": false
+          },
+          {
+            "order": 8,
+            "rng_seed": 20260527,
+            "p_value": 0.265,
+            "null_r2_p95": 0.03855594403348543,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20260528,
+            "p_value": 0.274,
+            "null_r2_p95": 0.040764123052253756,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20260529,
+            "p_value": 0.257,
+            "null_r2_p95": 0.04100100078891377,
+            "above_p95": false
+          },
+          {
+            "order": 11,
+            "rng_seed": 20260530,
+            "p_value": 0.276,
+            "null_r2_p95": 0.03786511807678662,
+            "above_p95": false
+          },
+          {
+            "order": 12,
+            "rng_seed": 20260531,
+            "p_value": 0.274,
+            "null_r2_p95": 0.03901075128372075,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20260532,
+            "p_value": 0.273,
+            "null_r2_p95": 0.04279900140504384,
+            "above_p95": false
+          },
+          {
+            "order": 14,
+            "rng_seed": 20260533,
+            "p_value": 0.249,
+            "null_r2_p95": 0.03740323267244945,
+            "above_p95": false
+          },
+          {
+            "order": 15,
+            "rng_seed": 20260534,
+            "p_value": 0.275,
+            "null_r2_p95": 0.04376874530221976,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20260535,
+            "p_value": 0.272,
+            "null_r2_p95": 0.04252902185222258,
+            "above_p95": false
+          },
+          {
+            "order": 17,
+            "rng_seed": 20260536,
+            "p_value": 0.281,
+            "null_r2_p95": 0.04488187005030322,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20260537,
+            "p_value": 0.245,
+            "null_r2_p95": 0.03783154344186362,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20260538,
+            "p_value": 0.274,
+            "null_r2_p95": 0.03760937885722773,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20260539,
+            "p_value": 0.276,
+            "null_r2_p95": 0.044043010120005416,
+            "above_p95": false
+          }
+        ]
+      },
+      {
+        "seed": 7,
+        "orders": 20,
+        "p_min": 0.405,
+        "p_max": 0.451,
+        "n_above": 0,
+        "p_mean_all": 0.4247142857142857,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20270519,
+            "p_value": 0.39,
+            "null_r2_p95": 0.03758252124353014,
+            "above_p95": false
+          },
+          {
+            "order": 1,
+            "rng_seed": 20270520,
+            "p_value": 0.422,
+            "null_r2_p95": 0.0391876293862078,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20270521,
+            "p_value": 0.438,
+            "null_r2_p95": 0.035778693859338094,
+            "above_p95": false
+          },
+          {
+            "order": 3,
+            "rng_seed": 20270522,
+            "p_value": 0.431,
+            "null_r2_p95": 0.03404246757294971,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20270523,
+            "p_value": 0.427,
+            "null_r2_p95": 0.03798074522819807,
+            "above_p95": false
+          },
+          {
+            "order": 5,
+            "rng_seed": 20270524,
+            "p_value": 0.422,
+            "null_r2_p95": 0.036008894348687995,
+            "above_p95": false
+          },
+          {
+            "order": 6,
+            "rng_seed": 20270525,
+            "p_value": 0.426,
+            "null_r2_p95": 0.0455623903027653,
+            "above_p95": false
+          },
+          {
+            "order": 7,
+            "rng_seed": 20270526,
+            "p_value": 0.441,
+            "null_r2_p95": 0.04278055913432111,
+            "above_p95": false
+          },
+          {
+            "order": 8,
+            "rng_seed": 20270527,
+            "p_value": 0.417,
+            "null_r2_p95": 0.04209584581294877,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20270528,
+            "p_value": 0.444,
+            "null_r2_p95": 0.04184067331508089,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20270529,
+            "p_value": 0.42,
+            "null_r2_p95": 0.038562738546314826,
+            "above_p95": false
+          },
+          {
+            "order": 11,
+            "rng_seed": 20270530,
+            "p_value": 0.419,
+            "null_r2_p95": 0.03953557761365812,
+            "above_p95": false
+          },
+          {
+            "order": 12,
+            "rng_seed": 20270531,
+            "p_value": 0.433,
+            "null_r2_p95": 0.04291696925016504,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20270532,
+            "p_value": 0.418,
+            "null_r2_p95": 0.03997829746388958,
+            "above_p95": false
+          },
+          {
+            "order": 14,
+            "rng_seed": 20270533,
+            "p_value": 0.405,
+            "null_r2_p95": 0.03598141733183157,
+            "above_p95": false
+          },
+          {
+            "order": 15,
+            "rng_seed": 20270534,
+            "p_value": 0.41,
+            "null_r2_p95": 0.04092220115251322,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20270535,
+            "p_value": 0.422,
+            "null_r2_p95": 0.04196594343226239,
+            "above_p95": false
+          },
+          {
+            "order": 17,
+            "rng_seed": 20270536,
+            "p_value": 0.424,
+            "null_r2_p95": 0.03543936933694334,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20270537,
+            "p_value": 0.444,
+            "null_r2_p95": 0.040666553359064654,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20270538,
+            "p_value": 0.451,
+            "null_r2_p95": 0.04227794650351474,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20270539,
+            "p_value": 0.415,
+            "null_r2_p95": 0.03468220599975369,
+            "above_p95": false
+          }
+        ]
+      },
+      {
+        "seed": 123,
+        "orders": 20,
+        "p_min": 0.2,
+        "p_max": 0.253,
+        "n_above": 0,
+        "p_mean_all": 0.2180952380952381,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20280519,
+            "p_value": 0.199,
+            "null_r2_p95": 0.03958165231895484,
+            "above_p95": false
+          },
+          {
+            "order": 1,
+            "rng_seed": 20280520,
+            "p_value": 0.229,
+            "null_r2_p95": 0.038609415915957894,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20280521,
+            "p_value": 0.253,
+            "null_r2_p95": 0.038141446306490835,
+            "above_p95": false
+          },
+          {
+            "order": 3,
+            "rng_seed": 20280522,
+            "p_value": 0.2,
+            "null_r2_p95": 0.04059677951964936,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20280523,
+            "p_value": 0.211,
+            "null_r2_p95": 0.04098340636095316,
+            "above_p95": false
+          },
+          {
+            "order": 5,
+            "rng_seed": 20280524,
+            "p_value": 0.203,
+            "null_r2_p95": 0.04108965013168041,
+            "above_p95": false
+          },
+          {
+            "order": 6,
+            "rng_seed": 20280525,
+            "p_value": 0.229,
+            "null_r2_p95": 0.044035981956004916,
+            "above_p95": false
+          },
+          {
+            "order": 7,
+            "rng_seed": 20280526,
+            "p_value": 0.214,
+            "null_r2_p95": 0.040959264057847174,
+            "above_p95": false
+          },
+          {
+            "order": 8,
+            "rng_seed": 20280527,
+            "p_value": 0.212,
+            "null_r2_p95": 0.03545843021678053,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20280528,
+            "p_value": 0.21,
+            "null_r2_p95": 0.0321315747316908,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20280529,
+            "p_value": 0.236,
+            "null_r2_p95": 0.03541751171029829,
+            "above_p95": false
+          },
+          {
+            "order": 11,
+            "rng_seed": 20280530,
+            "p_value": 0.206,
+            "null_r2_p95": 0.03475317471391633,
+            "above_p95": false
+          },
+          {
+            "order": 12,
+            "rng_seed": 20280531,
+            "p_value": 0.226,
+            "null_r2_p95": 0.03630141181236779,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20280532,
+            "p_value": 0.232,
+            "null_r2_p95": 0.044486304332170434,
+            "above_p95": false
+          },
+          {
+            "order": 14,
+            "rng_seed": 20280533,
+            "p_value": 0.231,
+            "null_r2_p95": 0.040514795622344175,
+            "above_p95": false
+          },
+          {
+            "order": 15,
+            "rng_seed": 20280534,
+            "p_value": 0.205,
+            "null_r2_p95": 0.03175020095799658,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20280535,
+            "p_value": 0.225,
+            "null_r2_p95": 0.04130475366758925,
+            "above_p95": false
+          },
+          {
+            "order": 17,
+            "rng_seed": 20280536,
+            "p_value": 0.215,
+            "null_r2_p95": 0.04699222186487446,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20280537,
+            "p_value": 0.227,
+            "null_r2_p95": 0.04297321037510606,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20280538,
+            "p_value": 0.212,
+            "null_r2_p95": 0.03617397106887325,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20280539,
+            "p_value": 0.205,
+            "null_r2_p95": 0.04205118119561618,
+            "above_p95": false
+          }
+        ]
+      }
+    ],
+    "PT WSI, 701": [
+      {
+        "seed": 42,
+        "orders": 20,
+        "p_min": 0.066,
+        "p_max": 0.101,
+        "n_above": 0,
+        "p_mean_all": 0.081,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20460519,
+            "p_value": 0.083,
+            "null_r2_p95": 0.01988849050436585,
+            "above_p95": false
+          },
+          {
+            "order": 1,
+            "rng_seed": 20460520,
+            "p_value": 0.066,
+            "null_r2_p95": 0.019879030039376647,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20460521,
+            "p_value": 0.08,
+            "null_r2_p95": 0.0183329117275634,
+            "above_p95": false
+          },
+          {
+            "order": 3,
+            "rng_seed": 20460522,
+            "p_value": 0.083,
+            "null_r2_p95": 0.02159034513064872,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20460523,
+            "p_value": 0.078,
+            "null_r2_p95": 0.02147216058133141,
+            "above_p95": false
+          },
+          {
+            "order": 5,
+            "rng_seed": 20460524,
+            "p_value": 0.07,
+            "null_r2_p95": 0.018390501182341833,
+            "above_p95": false
+          },
+          {
+            "order": 6,
+            "rng_seed": 20460525,
+            "p_value": 0.082,
+            "null_r2_p95": 0.02203438046061946,
+            "above_p95": false
+          },
+          {
+            "order": 7,
+            "rng_seed": 20460526,
+            "p_value": 0.09,
+            "null_r2_p95": 0.022080488279569366,
+            "above_p95": false
+          },
+          {
+            "order": 8,
+            "rng_seed": 20460527,
+            "p_value": 0.071,
+            "null_r2_p95": 0.01704107432313758,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20460528,
+            "p_value": 0.097,
+            "null_r2_p95": 0.021291169996106335,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20460529,
+            "p_value": 0.08,
+            "null_r2_p95": 0.020311266968732873,
+            "above_p95": false
+          },
+          {
+            "order": 11,
+            "rng_seed": 20460530,
+            "p_value": 0.077,
+            "null_r2_p95": 0.018707455515074262,
+            "above_p95": false
+          },
+          {
+            "order": 12,
+            "rng_seed": 20460531,
+            "p_value": 0.088,
+            "null_r2_p95": 0.02267762292152265,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20460532,
+            "p_value": 0.101,
+            "null_r2_p95": 0.023600534007973826,
+            "above_p95": false
+          },
+          {
+            "order": 14,
+            "rng_seed": 20460533,
+            "p_value": 0.068,
+            "null_r2_p95": 0.0195154230055538,
+            "above_p95": false
+          },
+          {
+            "order": 15,
+            "rng_seed": 20460534,
+            "p_value": 0.086,
+            "null_r2_p95": 0.019916987281554503,
+            "above_p95": false
+          },
+          {
+            "order": 16,
+            "rng_seed": 20460535,
+            "p_value": 0.079,
+            "null_r2_p95": 0.019330957032463236,
+            "above_p95": false
+          },
+          {
+            "order": 17,
+            "rng_seed": 20460536,
+            "p_value": 0.091,
+            "null_r2_p95": 0.02149090313899584,
+            "above_p95": false
+          },
+          {
+            "order": 18,
+            "rng_seed": 20460537,
+            "p_value": 0.085,
+            "null_r2_p95": 0.022591934330817826,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20460538,
+            "p_value": 0.07,
+            "null_r2_p95": 0.018226250776736744,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20460539,
+            "p_value": 0.076,
+            "null_r2_p95": 0.019408961295220094,
+            "above_p95": false
+          }
+        ]
+      },
+      {
+        "seed": 7,
+        "orders": 20,
+        "p_min": 0.04,
+        "p_max": 0.063,
+        "n_above": 12,
+        "p_mean_all": 0.048666666666666664,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20470519,
+            "p_value": 0.034,
+            "null_r2_p95": 0.021530840799554512,
+            "above_p95": true
+          },
+          {
+            "order": 1,
+            "rng_seed": 20470520,
+            "p_value": 0.056,
+            "null_r2_p95": 0.027539351818578934,
+            "above_p95": false
+          },
+          {
+            "order": 2,
+            "rng_seed": 20470521,
+            "p_value": 0.042,
+            "null_r2_p95": 0.022295329928014637,
+            "above_p95": true
+          },
+          {
+            "order": 3,
+            "rng_seed": 20470522,
+            "p_value": 0.059,
+            "null_r2_p95": 0.02712754003256711,
+            "above_p95": false
+          },
+          {
+            "order": 4,
+            "rng_seed": 20470523,
+            "p_value": 0.043,
+            "null_r2_p95": 0.020303807662240134,
+            "above_p95": true
+          },
+          {
+            "order": 5,
+            "rng_seed": 20470524,
+            "p_value": 0.045,
+            "null_r2_p95": 0.023217950970287823,
+            "above_p95": true
+          },
+          {
+            "order": 6,
+            "rng_seed": 20470525,
+            "p_value": 0.041,
+            "null_r2_p95": 0.021183845037123412,
+            "above_p95": true
+          },
+          {
+            "order": 7,
+            "rng_seed": 20470526,
+            "p_value": 0.049,
+            "null_r2_p95": 0.02392177538761121,
+            "above_p95": true
+          },
+          {
+            "order": 8,
+            "rng_seed": 20470527,
+            "p_value": 0.061,
+            "null_r2_p95": 0.025771050939597362,
+            "above_p95": false
+          },
+          {
+            "order": 9,
+            "rng_seed": 20470528,
+            "p_value": 0.052,
+            "null_r2_p95": 0.02471717990396371,
+            "above_p95": false
+          },
+          {
+            "order": 10,
+            "rng_seed": 20470529,
+            "p_value": 0.048,
+            "null_r2_p95": 0.023743941402095927,
+            "above_p95": true
+          },
+          {
+            "order": 11,
+            "rng_seed": 20470530,
+            "p_value": 0.044,
+            "null_r2_p95": 0.02279326321050954,
+            "above_p95": true
+          },
+          {
+            "order": 12,
+            "rng_seed": 20470531,
+            "p_value": 0.059,
+            "null_r2_p95": 0.027835892563938185,
+            "above_p95": false
+          },
+          {
+            "order": 13,
+            "rng_seed": 20470532,
+            "p_value": 0.049,
+            "null_r2_p95": 0.02399454153865646,
+            "above_p95": true
+          },
+          {
+            "order": 14,
+            "rng_seed": 20470533,
+            "p_value": 0.047,
+            "null_r2_p95": 0.021395246639954815,
+            "above_p95": true
+          },
+          {
+            "order": 15,
+            "rng_seed": 20470534,
+            "p_value": 0.041,
+            "null_r2_p95": 0.02137417834417477,
+            "above_p95": true
+          },
+          {
+            "order": 16,
+            "rng_seed": 20470535,
+            "p_value": 0.04,
+            "null_r2_p95": 0.022283326528066742,
+            "above_p95": true
+          },
+          {
+            "order": 17,
+            "rng_seed": 20470536,
+            "p_value": 0.043,
+            "null_r2_p95": 0.02203200017656183,
+            "above_p95": true
+          },
+          {
+            "order": 18,
+            "rng_seed": 20470537,
+            "p_value": 0.053,
+            "null_r2_p95": 0.02519487103485346,
+            "above_p95": false
+          },
+          {
+            "order": 19,
+            "rng_seed": 20470538,
+            "p_value": 0.053,
+            "null_r2_p95": 0.02591279878905988,
+            "above_p95": false
+          },
+          {
+            "order": 20,
+            "rng_seed": 20470539,
+            "p_value": 0.063,
+            "null_r2_p95": 0.028650640839453945,
+            "above_p95": false
+          }
+        ]
+      },
+      {
+        "seed": 123,
+        "orders": 20,
+        "p_min": 0.001,
+        "p_max": 0.019,
+        "n_above": 20,
+        "p_mean_all": 0.008666666666666666,
+        "per_order": [
+          {
+            "order": 0,
+            "rng_seed": 20480519,
+            "p_value": 0.006,
+            "null_r2_p95": 0.024402863932902377,
+            "above_p95": true
+          },
+          {
+            "order": 1,
+            "rng_seed": 20480520,
+            "p_value": 0.011,
+            "null_r2_p95": 0.02539550003395092,
+            "above_p95": true
+          },
+          {
+            "order": 2,
+            "rng_seed": 20480521,
+            "p_value": 0.019,
+            "null_r2_p95": 0.02830648626613035,
+            "above_p95": true
+          },
+          {
+            "order": 3,
+            "rng_seed": 20480522,
+            "p_value": 0.009,
+            "null_r2_p95": 0.026850708180464575,
+            "above_p95": true
+          },
+          {
+            "order": 4,
+            "rng_seed": 20480523,
+            "p_value": 0.004,
+            "null_r2_p95": 0.024696387918374873,
+            "above_p95": true
+          },
+          {
+            "order": 5,
+            "rng_seed": 20480524,
+            "p_value": 0.012,
+            "null_r2_p95": 0.023098764700023262,
+            "above_p95": true
+          },
+          {
+            "order": 6,
+            "rng_seed": 20480525,
+            "p_value": 0.007,
+            "null_r2_p95": 0.023821529903686203,
+            "above_p95": true
+          },
+          {
+            "order": 7,
+            "rng_seed": 20480526,
+            "p_value": 0.001,
+            "null_r2_p95": 0.023714547800709588,
+            "above_p95": true
+          },
+          {
+            "order": 8,
+            "rng_seed": 20480527,
+            "p_value": 0.012,
+            "null_r2_p95": 0.02683830369863531,
+            "above_p95": true
+          },
+          {
+            "order": 9,
+            "rng_seed": 20480528,
+            "p_value": 0.011,
+            "null_r2_p95": 0.025076255573391663,
+            "above_p95": true
+          },
+          {
+            "order": 10,
+            "rng_seed": 20480529,
+            "p_value": 0.006,
+            "null_r2_p95": 0.027521390838374505,
+            "above_p95": true
+          },
+          {
+            "order": 11,
+            "rng_seed": 20480530,
+            "p_value": 0.009,
+            "null_r2_p95": 0.02571557920465169,
+            "above_p95": true
+          },
+          {
+            "order": 12,
+            "rng_seed": 20480531,
+            "p_value": 0.008,
+            "null_r2_p95": 0.02687032914253877,
+            "above_p95": true
+          },
+          {
+            "order": 13,
+            "rng_seed": 20480532,
+            "p_value": 0.008,
+            "null_r2_p95": 0.02152145885575697,
+            "above_p95": true
+          },
+          {
+            "order": 14,
+            "rng_seed": 20480533,
+            "p_value": 0.008,
+            "null_r2_p95": 0.029107227871106832,
+            "above_p95": true
+          },
+          {
+            "order": 15,
+            "rng_seed": 20480534,
+            "p_value": 0.004,
+            "null_r2_p95": 0.023947302909829715,
+            "above_p95": true
+          },
+          {
+            "order": 16,
+            "rng_seed": 20480535,
+            "p_value": 0.014,
+            "null_r2_p95": 0.026788208243146063,
+            "above_p95": true
+          },
+          {
+            "order": 17,
+            "rng_seed": 20480536,
+            "p_value": 0.008,
+            "null_r2_p95": 0.028339347307735026,
+            "above_p95": true
+          },
+          {
+            "order": 18,
+            "rng_seed": 20480537,
+            "p_value": 0.008,
+            "null_r2_p95": 0.028593871576868456,
+            "above_p95": true
+          },
+          {
+            "order": 19,
+            "rng_seed": 20480538,
+            "p_value": 0.009,
+            "null_r2_p95": 0.02674627075479705,
+            "above_p95": true
+          },
+          {
+            "order": 20,
+            "rng_seed": 20480539,
+            "p_value": 0.008,
+            "null_r2_p95": 0.020846322165004972,
+            "above_p95": true
+          }
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "check": "coverage",
+      "what": "Table S1, LN WSI",
+      "seed": null,
+      "field": "series",
+      "stored": "present",
+      "new": "reproduced",
+      "ok": true
+    },
+    {
+      "check": "coverage",
+      "what": "Table S1, Blood",
+      "seed": null,
+      "field": "series",
+      "stored": "present",
+      "new": "reproduced",
+      "ok": true
+    },
+    {
+      "check": "coverage",
+      "what": "Table S1, PT WSI",
+      "seed": null,
+      "field": "series",
+      "stored": "present",
+      "new": "reproduced",
+      "ok": true
+    },
+    {
+      "check": "coverage",
+      "what": "Table S2, LN WSI",
+      "seed": null,
+      "field": "series",
+      "stored": "present",
+      "new": "reproduced",
+      "ok": true
+    },
+    {
+      "check": "coverage",
+      "what": "Table S2, Blood",
+      "seed": null,
+      "field": "series",
+      "stored": "present",
+      "new": "reproduced",
+      "ok": true
+    },
+    {
+      "check": "coverage",
+      "what": "Table S2, PT WSI",
+      "seed": null,
+      "field": "series",
+      "stored": "present",
+      "new": "reproduced",
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 323",
+      "seed": 42,
+      "field": "null_r2_p95",
+      "stored": 0.04380299229810654,
+      "new": 0.04380299229810654,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 323",
+      "seed": 42,
+      "field": "p_value",
+      "stored": 0.08,
+      "new": 0.08,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 323",
+      "seed": 42,
+      "field": "perm_rng_seed",
+      "stored": 20260519,
+      "new": 20260519,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 323",
+      "seed": 7,
+      "field": "null_r2_p95",
+      "stored": 0.05600282111622089,
+      "new": 0.05600282111622089,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 323",
+      "seed": 7,
+      "field": "p_value",
+      "stored": 0.067,
+      "new": 0.067,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 323",
+      "seed": 7,
+      "field": "perm_rng_seed",
+      "stored": 20270519,
+      "new": 20270519,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 323",
+      "seed": 123,
+      "field": "null_r2_p95",
+      "stored": 0.0455893781707587,
+      "new": 0.0455893781707587,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 323",
+      "seed": 123,
+      "field": "p_value",
+      "stored": 0.034,
+      "new": 0.034,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 323",
+      "seed": 123,
+      "field": "perm_rng_seed",
+      "stored": 20280519,
+      "new": 20280519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": 0.03149440603397202,
+      "new": 0.03149440603397202,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "null_r2_mean",
+      "stored": -0.06731257887006649,
+      "new": -0.06731257887006649,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "null_r2_std",
+      "stored": 0.07379788829865803,
+      "new": 0.07379788829865803,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "null_r2_p95",
+      "stored": 0.04380299229810654,
+      "new": 0.04380299229810654,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "p_value",
+      "stored": 0.08,
+      "new": 0.08,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "b_perm",
+      "stored": 1000,
+      "new": 1000,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 42,
+      "field": "perm_rng_seed",
+      "stored": 20260519,
+      "new": 20260519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": 0.04721930722286194,
+      "new": 0.04721930722286194,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "null_r2_mean",
+      "stored": -0.0634765897207535,
+      "new": -0.0634765897207535,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "null_r2_std",
+      "stored": 0.07895576993086653,
+      "new": 0.07895576993086653,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "null_r2_p95",
+      "stored": 0.05600282111622089,
+      "new": 0.05600282111622089,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "p_value",
+      "stored": 0.067,
+      "new": 0.067,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "b_perm",
+      "stored": 1000,
+      "new": 1000,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 7,
+      "field": "perm_rng_seed",
+      "stored": 20270519,
+      "new": 20270519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": 0.05240637608572174,
+      "new": 0.05240637608572174,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "null_r2_mean",
+      "stored": -0.07035024539026755,
+      "new": -0.07035024539026755,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "null_r2_std",
+      "stored": 0.07353634678350254,
+      "new": 0.07353634678350254,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "null_r2_p95",
+      "stored": 0.0455893781707587,
+      "new": 0.0455893781707587,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "p_value",
+      "stored": 0.034,
+      "new": 0.034,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "b_perm",
+      "stored": 1000,
+      "new": 1000,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S1",
+      "seed": 123,
+      "field": "perm_rng_seed",
+      "stored": 20280519,
+      "new": 20280519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 42,
+      "field": "r2_train",
+      "stored": 0.07699870466866687,
+      "new": 0.07699870466866687,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 42,
+      "field": "r2_val",
+      "stored": 0.07182127182432241,
+      "new": 0.07182127182432241,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 42,
+      "field": "r2_test",
+      "stored": 0.03149440603397202,
+      "new": 0.03149440603397202,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_val",
+      "stored": 38,
+      "new": 38,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_events_tr",
+      "stored": 46,
+      "new": 46,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_events_va",
+      "stored": 10,
+      "new": 10,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_events_te",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 7,
+      "field": "r2_train",
+      "stored": 0.07062778982023876,
+      "new": 0.07062778982023876,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 7,
+      "field": "r2_val",
+      "stored": 0.07506689693612945,
+      "new": 0.07506689693612945,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 7,
+      "field": "r2_test",
+      "stored": 0.04721930722286194,
+      "new": 0.04721930722286194,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_val",
+      "stored": 38,
+      "new": 38,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_events_tr",
+      "stored": 47,
+      "new": 47,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_events_va",
+      "stored": 9,
+      "new": 9,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_events_te",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 123,
+      "field": "r2_train",
+      "stored": 0.10326020021575877,
+      "new": 0.10326020021575877,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 123,
+      "field": "r2_val",
+      "stored": -0.12030564051405723,
+      "new": -0.12030564051405723,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 123,
+      "field": "r2_test",
+      "stored": 0.05240637608572174,
+      "new": 0.05240637608572174,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_val",
+      "stored": 38,
+      "new": 38,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_events_tr",
+      "stored": 47,
+      "new": 47,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_events_va",
+      "stored": 9,
+      "new": 9,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "LN WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_events_te",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 323",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": 0.03149440603397202,
+      "new": 0.03149440603397202,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 323",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 323",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 323",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": 0.04721930722286194,
+      "new": 0.04721930722286194,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 323",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 323",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 323",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": 0.05240637608572174,
+      "new": 0.05240637608572174,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 323",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 323",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 323",
+      "seed": 42,
+      "field": "null_r2_p95",
+      "stored": 0.015244941548139905,
+      "new": 0.015244941548139905,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 323",
+      "seed": 42,
+      "field": "p_value",
+      "stored": 0.681,
+      "new": 0.681,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 323",
+      "seed": 42,
+      "field": "perm_rng_seed",
+      "stored": 20460519,
+      "new": 20460519,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 323",
+      "seed": 7,
+      "field": "null_r2_p95",
+      "stored": 0.012713505511572772,
+      "new": 0.012713505511572772,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 323",
+      "seed": 7,
+      "field": "p_value",
+      "stored": 0.457,
+      "new": 0.457,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 323",
+      "seed": 7,
+      "field": "perm_rng_seed",
+      "stored": 20470519,
+      "new": 20470519,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 323",
+      "seed": 123,
+      "field": "null_r2_p95",
+      "stored": 0.02046427812503979,
+      "new": 0.02046427812503979,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 323",
+      "seed": 123,
+      "field": "p_value",
+      "stored": 0.648,
+      "new": 0.648,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 323",
+      "seed": 123,
+      "field": "perm_rng_seed",
+      "stored": 20480519,
+      "new": 20480519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": -0.08293135654577166,
+      "new": -0.08293135654577166,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "null_r2_mean",
+      "stored": -0.06228987841704461,
+      "new": -0.06228987841704461,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "null_r2_std",
+      "stored": 0.054120200197899544,
+      "new": 0.054120200197899544,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "null_r2_p95",
+      "stored": 0.015244941548139905,
+      "new": 0.015244941548139905,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "p_value",
+      "stored": 0.681,
+      "new": 0.681,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "b_perm",
+      "stored": 1000,
+      "new": 1000,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 42,
+      "field": "perm_rng_seed",
+      "stored": 20460519,
+      "new": 20460519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": -0.06074597465056053,
+      "new": -0.06074597465056053,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "null_r2_mean",
+      "stored": -0.07057137928558845,
+      "new": -0.07057137928558845,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "null_r2_std",
+      "stored": 0.055226015733516924,
+      "new": 0.055226015733516924,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "null_r2_p95",
+      "stored": 0.012713505511572772,
+      "new": 0.012713505511572772,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "p_value",
+      "stored": 0.457,
+      "new": 0.457,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "b_perm",
+      "stored": 1000,
+      "new": 1000,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 7,
+      "field": "perm_rng_seed",
+      "stored": 20470519,
+      "new": 20470519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": -0.08414410577925646,
+      "new": -0.08414410577925646,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "null_r2_mean",
+      "stored": -0.06510887144039965,
+      "new": -0.06510887144039965,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "null_r2_std",
+      "stored": 0.060997996515300516,
+      "new": 0.060997996515300516,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "null_r2_p95",
+      "stored": 0.02046427812503979,
+      "new": 0.02046427812503979,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "p_value",
+      "stored": 0.648,
+      "new": 0.648,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "b_perm",
+      "stored": 1000,
+      "new": 1000,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S1",
+      "seed": 123,
+      "field": "perm_rng_seed",
+      "stored": 20480519,
+      "new": 20480519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 42,
+      "field": "r2_train",
+      "stored": 0.07210805286455702,
+      "new": 0.07210805286455702,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 42,
+      "field": "r2_val",
+      "stored": -0.029487793488463865,
+      "new": -0.029487793488463865,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 42,
+      "field": "r2_test",
+      "stored": -0.08293135654577166,
+      "new": -0.08293135654577166,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_val",
+      "stored": 38,
+      "new": 38,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_events_tr",
+      "stored": 46,
+      "new": 46,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_events_va",
+      "stored": 10,
+      "new": 10,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 42,
+      "field": "n_events_te",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 7,
+      "field": "r2_train",
+      "stored": 0.08636585209641956,
+      "new": 0.08636585209641956,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 7,
+      "field": "r2_val",
+      "stored": -0.0520799286245186,
+      "new": -0.0520799286245186,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 7,
+      "field": "r2_test",
+      "stored": -0.06074597465056053,
+      "new": -0.06074597465056053,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_val",
+      "stored": 38,
+      "new": 38,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_events_tr",
+      "stored": 47,
+      "new": 47,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_events_va",
+      "stored": 9,
+      "new": 9,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 7,
+      "field": "n_events_te",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 123,
+      "field": "r2_train",
+      "stored": 0.0769722020225666,
+      "new": 0.0769722020225666,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 123,
+      "field": "r2_val",
+      "stored": -0.12231433029620509,
+      "new": -0.12231433029620509,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 123,
+      "field": "r2_test",
+      "stored": -0.08414410577925646,
+      "new": -0.08414410577925646,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_train",
+      "stored": 216,
+      "new": 216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_val",
+      "stored": 38,
+      "new": 38,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_events_tr",
+      "stored": 47,
+      "new": 47,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_events_va",
+      "stored": 9,
+      "new": 9,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "PT WSI, 323, Table S2",
+      "seed": 123,
+      "field": "n_events_te",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 323",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": -0.08293135654577166,
+      "new": -0.08293135654577166,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 323",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 323",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 323",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": -0.06074597465056053,
+      "new": -0.06074597465056053,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 323",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 323",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 323",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": -0.08414410577925646,
+      "new": -0.08414410577925646,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 323",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 69,
+      "new": 69,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 323",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 13,
+      "new": 13,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": 0.021329699673112823,
+      "new": 0.021329699673112823,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "null_r2_mean",
+      "stored": -0.03610312404626846,
+      "new": -0.03610312404626846,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "null_r2_std",
+      "stored": 0.02986858795553216,
+      "new": 0.02986858795553216,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "null_r2_p95",
+      "stored": 0.008475853045884706,
+      "new": 0.008475853045884706,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "p_value",
+      "stored": 0.012,
+      "new": 0.012,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "n_train",
+      "stored": 520,
+      "new": 520,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 152,
+      "new": 152,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 25,
+      "new": 25,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "b_perm",
+      "stored": 1000,
+      "new": 1000,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 42,
+      "field": "perm_rng_seed",
+      "stored": 20360519,
+      "new": 20360519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": 0.03636442594661626,
+      "new": 0.03636442594661626,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "null_r2_mean",
+      "stored": -0.028478850607139283,
+      "new": -0.028478850607139283,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "null_r2_std",
+      "stored": 0.029248848920293957,
+      "new": 0.029248848920293957,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "null_r2_p95",
+      "stored": 0.014896693270392327,
+      "new": 0.014896693270392327,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "p_value",
+      "stored": 0.004,
+      "new": 0.004,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "n_train",
+      "stored": 520,
+      "new": 520,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 152,
+      "new": 152,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 25,
+      "new": 25,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "b_perm",
+      "stored": 1000,
+      "new": 1000,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 7,
+      "field": "perm_rng_seed",
+      "stored": 20370519,
+      "new": 20370519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": 0.028397210973052256,
+      "new": 0.028397210973052256,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "null_r2_mean",
+      "stored": -0.03366566954172749,
+      "new": -0.03366566954172749,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "null_r2_std",
+      "stored": 0.030297881908176207,
+      "new": 0.030297881908176207,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "null_r2_p95",
+      "stored": 0.00953484181037053,
+      "new": 0.00953484181037053,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "p_value",
+      "stored": 0.004,
+      "new": 0.004,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "n_train",
+      "stored": 520,
+      "new": 520,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 152,
+      "new": 152,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 25,
+      "new": 25,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "b_perm",
+      "stored": 1000,
+      "new": 1000,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S1",
+      "seed": 123,
+      "field": "perm_rng_seed",
+      "stored": 20380519,
+      "new": 20380519,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 42,
+      "field": "r2_train",
+      "stored": 0.05927846054819863,
+      "new": 0.05927846054819863,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 42,
+      "field": "r2_val",
+      "stored": 0.0276157294268079,
+      "new": 0.0276157294268079,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 42,
+      "field": "r2_test",
+      "stored": 0.021329699673112823,
+      "new": 0.021329699673112823,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 42,
+      "field": "n_train",
+      "stored": 520,
+      "new": 520,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 42,
+      "field": "n_val",
+      "stored": 91,
+      "new": 91,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 152,
+      "new": 152,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 42,
+      "field": "n_events_tr",
+      "stored": 82,
+      "new": 82,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 42,
+      "field": "n_events_va",
+      "stored": 17,
+      "new": 17,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 42,
+      "field": "n_events_te",
+      "stored": 25,
+      "new": 25,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 7,
+      "field": "r2_train",
+      "stored": 0.059703913540332,
+      "new": 0.059703913540332,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 7,
+      "field": "r2_val",
+      "stored": 0.026859935584818695,
+      "new": 0.026859935584818695,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 7,
+      "field": "r2_test",
+      "stored": 0.03636442594661626,
+      "new": 0.03636442594661626,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 7,
+      "field": "n_train",
+      "stored": 520,
+      "new": 520,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 7,
+      "field": "n_val",
+      "stored": 91,
+      "new": 91,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 152,
+      "new": 152,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 7,
+      "field": "n_events_tr",
+      "stored": 84,
+      "new": 84,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 7,
+      "field": "n_events_va",
+      "stored": 15,
+      "new": 15,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 7,
+      "field": "n_events_te",
+      "stored": 25,
+      "new": 25,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 123,
+      "field": "r2_train",
+      "stored": 0.05765874442794172,
+      "new": 0.05765874442794172,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 123,
+      "field": "r2_val",
+      "stored": -0.034624684188444776,
+      "new": -0.034624684188444776,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 123,
+      "field": "r2_test",
+      "stored": 0.028397210973052256,
+      "new": 0.028397210973052256,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 123,
+      "field": "n_train",
+      "stored": 520,
+      "new": 520,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 123,
+      "field": "n_val",
+      "stored": 91,
+      "new": 91,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 152,
+      "new": 152,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 123,
+      "field": "n_events_tr",
+      "stored": 89,
+      "new": 89,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 123,
+      "field": "n_events_va",
+      "stored": 10,
+      "new": 10,
+      "ok": true
+    },
+    {
+      "check": "reproduction",
+      "what": "Blood, 763, Table S2",
+      "seed": 123,
+      "field": "n_events_te",
+      "stored": 25,
+      "new": 25,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "Blood, 763",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": 0.021329699673112823,
+      "new": 0.021329699673112823,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "Blood, 763",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 152,
+      "new": 152,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "Blood, 763",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 25,
+      "new": 25,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "Blood, 763",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": 0.03636442594661626,
+      "new": 0.03636442594661626,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "Blood, 763",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 152,
+      "new": 152,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "Blood, 763",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 25,
+      "new": 25,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "Blood, 763",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": 0.028397210973052256,
+      "new": 0.028397210973052256,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "Blood, 763",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 152,
+      "new": 152,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "Blood, 763",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 25,
+      "new": 25,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 369",
+      "seed": 42,
+      "field": "null_r2_p95",
+      "stored": 0.04330882902149185,
+      "new": 0.04330882902149185,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 369",
+      "seed": 42,
+      "field": "p_value",
+      "stored": 0.284,
+      "new": 0.284,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 369",
+      "seed": 42,
+      "field": "perm_rng_seed",
+      "stored": 20260519,
+      "new": 20260519,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 369",
+      "seed": 7,
+      "field": "null_r2_p95",
+      "stored": 0.03758252124353014,
+      "new": 0.03758252124353014,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 369",
+      "seed": 7,
+      "field": "p_value",
+      "stored": 0.39,
+      "new": 0.39,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 369",
+      "seed": 7,
+      "field": "perm_rng_seed",
+      "stored": 20270519,
+      "new": 20270519,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 369",
+      "seed": 123,
+      "field": "null_r2_p95",
+      "stored": 0.03958165231895484,
+      "new": 0.03958165231895484,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 369",
+      "seed": 123,
+      "field": "p_value",
+      "stored": 0.199,
+      "new": 0.199,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "LN WSI, 369",
+      "seed": 123,
+      "field": "perm_rng_seed",
+      "stored": 20280519,
+      "new": 20280519,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "LN WSI, 369",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": -0.01509609210706886,
+      "new": -0.01509609210706886,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "LN WSI, 369",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 73,
+      "new": 73,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "LN WSI, 369",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 14,
+      "new": 14,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "LN WSI, 369",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": -0.04210372599682444,
+      "new": -0.04210372599682444,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "LN WSI, 369",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 73,
+      "new": 73,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "LN WSI, 369",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 14,
+      "new": 14,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "LN WSI, 369",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": -0.010811493640172642,
+      "new": -0.010811493640172642,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "LN WSI, 369",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 73,
+      "new": 73,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "LN WSI, 369",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 14,
+      "new": 14,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 369",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": -0.01509609210706886,
+      "new": -0.01509609210706886,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 369",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 73,
+      "new": 73,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 369",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 14,
+      "new": 14,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 369",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": -0.04210372599682444,
+      "new": -0.04210372599682444,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 369",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 73,
+      "new": 73,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 369",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 14,
+      "new": 14,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 369",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": -0.010811493640172642,
+      "new": -0.010811493640172642,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 369",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 73,
+      "new": 73,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "LN WSI, 369",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 14,
+      "new": 14,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 701",
+      "seed": 42,
+      "field": "null_r2_p95",
+      "stored": 0.01988849050436585,
+      "new": 0.01988849050436585,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 701",
+      "seed": 42,
+      "field": "p_value",
+      "stored": 0.083,
+      "new": 0.083,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 701",
+      "seed": 42,
+      "field": "perm_rng_seed",
+      "stored": 20460519,
+      "new": 20460519,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 701",
+      "seed": 7,
+      "field": "null_r2_p95",
+      "stored": 0.021530840799554512,
+      "new": 0.021530840799554512,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 701",
+      "seed": 7,
+      "field": "p_value",
+      "stored": 0.034,
+      "new": 0.034,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 701",
+      "seed": 7,
+      "field": "perm_rng_seed",
+      "stored": 20470519,
+      "new": 20470519,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 701",
+      "seed": 123,
+      "field": "null_r2_p95",
+      "stored": 0.024402863932902377,
+      "new": 0.024402863932902377,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 701",
+      "seed": 123,
+      "field": "p_value",
+      "stored": 0.006,
+      "new": 0.006,
+      "ok": true
+    },
+    {
+      "check": "shuffle_order",
+      "what": "PT WSI, 701",
+      "seed": 123,
+      "field": "perm_rng_seed",
+      "stored": 20480519,
+      "new": 20480519,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "PT WSI, 701",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": 0.0133599822716165,
+      "new": 0.0133599822716165,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "PT WSI, 701",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 146,
+      "new": 146,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "PT WSI, 701",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 24,
+      "new": 24,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "PT WSI, 701",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": 0.024432604635479915,
+      "new": 0.024432604635479915,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "PT WSI, 701",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 146,
+      "new": 146,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "PT WSI, 701",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 24,
+      "new": 24,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "PT WSI, 701",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": 0.04747000800064405,
+      "new": 0.04747000800064405,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "PT WSI, 701",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 146,
+      "new": 146,
+      "ok": true
+    },
+    {
+      "check": "wsi_comparisons",
+      "what": "PT WSI, 701",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 24,
+      "new": 24,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 701",
+      "seed": 42,
+      "field": "observed_r2",
+      "stored": 0.0133599822716165,
+      "new": 0.0133599822716165,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 701",
+      "seed": 42,
+      "field": "n_test",
+      "stored": 146,
+      "new": 146,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 701",
+      "seed": 42,
+      "field": "n_events",
+      "stored": 24,
+      "new": 24,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 701",
+      "seed": 7,
+      "field": "observed_r2",
+      "stored": 0.024432604635479915,
+      "new": 0.024432604635479915,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 701",
+      "seed": 7,
+      "field": "n_test",
+      "stored": 146,
+      "new": 146,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 701",
+      "seed": 7,
+      "field": "n_events",
+      "stored": 24,
+      "new": 24,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 701",
+      "seed": 123,
+      "field": "observed_r2",
+      "stored": 0.04747000800064405,
+      "new": 0.04747000800064405,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 701",
+      "seed": 123,
+      "field": "n_test",
+      "stored": 146,
+      "new": 146,
+      "ok": true
+    },
+    {
+      "check": "consistency",
+      "what": "PT WSI, 701",
+      "seed": 123,
+      "field": "n_events",
+      "stored": 24,
+      "new": 24,
+      "ok": true
+    }
+  ],
+  "checks_ok": true
+}

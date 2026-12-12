@@ -1,0 +1,1463 @@
+{
+  "run_at": "2026-12-12T14:32:32",
+  "designs": {
+    "main": {
+      "combined_clinical": "pca",
+      "baseline_penalizer": "fixed"
+    },
+    "nested": {
+      "combined_clinical": "full",
+      "baseline_penalizer": "cv"
+    }
+  },
+  "subgroup_rng": {
+    "N0": 20260806,
+    "N+": 20260807
+  },
+  "cells": {
+    "css_pt": {
+      "modality": "primary_tumor",
+      "target_kind": "os",
+      "screen_applies": true,
+      "test_b": {
+        "modality": "css_pt",
+        "cohort": "css_pt: all patients with the slide, full split",
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_train": 466,
+            "n_test": 146,
+            "n_events": 24,
+            "best_penalizer": 0.1,
+            "c_index": 0.6377127891750327,
+            "ci_lower": 0.5265389906076967,
+            "ci_upper": 0.7441773649567535,
+            "ci_width": 0.21763837434905675
+          },
+          {
+            "seed": 7,
+            "n_train": 475,
+            "n_test": 146,
+            "n_events": 24,
+            "best_penalizer": 2.0,
+            "c_index": 0.6652116979484941,
+            "ci_lower": 0.5394904831100077,
+            "ci_upper": 0.7782725960152564,
+            "ci_width": 0.23878211290524876
+          },
+          {
+            "seed": 123,
+            "n_train": 468,
+            "n_test": 146,
+            "n_events": 24,
+            "best_penalizer": 2.0,
+            "c_index": 0.7132256656481886,
+            "ci_lower": 0.6103820733022488,
+            "ci_upper": 0.8038663834111746,
+            "ci_width": 0.19348431010892575
+          }
+        ],
+        "mean_c": 0.6720500509239051,
+        "mean_ci_width": 0.21663493245441043,
+        "passes_gate": true
+      },
+      "test_c": {
+        "main": {
+          "modality": "css_pt",
+          "cohort": "css_pt: all patients with the slide, full split",
+          "design": {
+            "combined_clinical": "pca",
+            "baseline_penalizer": "fixed"
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "n_test": 146,
+              "n_events": 24,
+              "c_clinical": 0.7420340462680053,
+              "c_combined": 0.7660410301178525,
+              "delta_c": 0.02400698384984723,
+              "delta_ci_lo": -0.0426525979180653,
+              "delta_ci_hi": 0.08408604134916606,
+              "martingale_r2": 0.0133599822716165,
+              "best_penalizer_combined": 0.1,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 82,
+              "n_dims_combined": 32,
+              "verdict": "AMBIGUOUS"
+            },
+            {
+              "seed": 7,
+              "n_test": 146,
+              "n_events": 24,
+              "c_clinical": 0.7551287647315583,
+              "c_combined": 0.7874290702749891,
+              "delta_c": 0.032300305543430774,
+              "delta_ci_lo": -0.0422108662216262,
+              "delta_ci_hi": 0.1040525716920514,
+              "martingale_r2": 0.024432604635479915,
+              "best_penalizer_combined": 0.5,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 83,
+              "n_dims_combined": 32,
+              "verdict": "AMBIGUOUS"
+            },
+            {
+              "seed": 123,
+              "n_test": 146,
+              "n_events": 24,
+              "c_clinical": 0.7477084242688782,
+              "c_combined": 0.8040157136621563,
+              "delta_c": 0.056307289393278115,
+              "delta_ci_lo": -0.016573296764946677,
+              "delta_ci_hi": 0.12806154866751523,
+              "martingale_r2": 0.04747000800064405,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 81,
+              "n_dims_combined": 32,
+              "verdict": "AMBIGUOUS"
+            }
+          ],
+          "mean_delta_c": 0.03753819292885204,
+          "ci_envelope_lo": -0.0426525979180653,
+          "ci_envelope_hi": 0.12806154866751523,
+          "mean_martingale_r2": 0.028420864969246822,
+          "n_seeds_ci_excludes_zero": 0,
+          "n_seeds_gate_pass": 0,
+          "aggregate_verdict": "AMBIGUOUS"
+        },
+        "nested": {
+          "modality": "css_pt",
+          "cohort": "css_pt: all patients with the slide, full split",
+          "design": {
+            "combined_clinical": "full",
+            "baseline_penalizer": "cv"
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "n_test": 146,
+              "n_events": 24,
+              "c_clinical": 0.7271933653426451,
+              "c_combined": 0.7433435181143605,
+              "delta_c": 0.016150152771715387,
+              "delta_ci_lo": -0.0077021289085430125,
+              "delta_ci_hi": 0.03837207063795552,
+              "martingale_r2": 0.01739958485694648,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 5.0,
+              "n_dims_baseline": 82,
+              "n_dims_combined": 98,
+              "verdict": "AMBIGUOUS"
+            },
+            {
+              "seed": 7,
+              "n_test": 146,
+              "n_events": 24,
+              "c_clinical": 0.7468354430379747,
+              "c_combined": 0.7560017459624618,
+              "delta_c": 0.009166302924487169,
+              "delta_ci_lo": -0.009422280617932799,
+              "delta_ci_hi": 0.028350760553681395,
+              "martingale_r2": 0.027731768928197953,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 2.0,
+              "n_dims_baseline": 83,
+              "n_dims_combined": 99,
+              "verdict": "AMBIGUOUS"
+            },
+            {
+              "seed": 123,
+              "n_test": 146,
+              "n_events": 24,
+              "c_clinical": 0.7333042339589699,
+              "c_combined": 0.7529463116542995,
+              "delta_c": 0.01964207769532955,
+              "delta_ci_lo": 0.0033949517680536808,
+              "delta_ci_hi": 0.03986329383544316,
+              "martingale_r2": 0.057782904395764945,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 5.0,
+              "n_dims_baseline": 81,
+              "n_dims_combined": 97,
+              "verdict": "INDEPENDENT_SIGNAL"
+            }
+          ],
+          "mean_delta_c": 0.014986177797177369,
+          "ci_envelope_lo": -0.009422280617932799,
+          "ci_envelope_hi": 0.03986329383544316,
+          "mean_martingale_r2": 0.03430475272696979,
+          "n_seeds_ci_excludes_zero": 1,
+          "n_seeds_gate_pass": 1,
+          "aggregate_verdict": "AMBIGUOUS"
+        }
+      },
+      "subgroups": {
+        "main": {
+          "N0": {
+            "group": "N0",
+            "rng_seed": 20260806,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 45,
+                "n_events": 5,
+                "c_clinical": 0.8125,
+                "c_combined": 0.90625,
+                "delta_c": 0.09375,
+                "delta_ci_lo": 0.01959837641529595,
+                "delta_ci_hi": 0.22466361464968104,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 45,
+                "n_events": 5,
+                "c_clinical": 0.8,
+                "c_combined": 0.86875,
+                "delta_c": 0.06874999999999998,
+                "delta_ci_lo": -0.013034062237174113,
+                "delta_ci_hi": 0.18395542427497313,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 45,
+                "n_events": 5,
+                "c_clinical": 0.775,
+                "c_combined": 0.8625,
+                "delta_c": 0.08750000000000002,
+                "delta_ci_lo": 0.011899362154500409,
+                "delta_ci_hi": 0.23050636413945766,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": 0.08333333333333333,
+            "ci_envelope_lo": -0.013034062237174113,
+            "ci_envelope_hi": 0.23050636413945766,
+            "n_seeds_ci_excludes_zero": 2
+          },
+          "N+": {
+            "group": "N+",
+            "rng_seed": 20260807,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 73,
+                "n_events": 16,
+                "c_clinical": 0.6043956043956044,
+                "c_combined": 0.6318681318681318,
+                "delta_c": 0.027472527472527486,
+                "delta_ci_lo": -0.05626693766937669,
+                "delta_ci_hi": 0.11468274712484958,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 73,
+                "n_events": 16,
+                "c_clinical": 0.6442307692307693,
+                "c_combined": 0.6936813186813187,
+                "delta_c": 0.049450549450549386,
+                "delta_ci_lo": -0.03041481571988372,
+                "delta_ci_hi": 0.13068091662207781,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 73,
+                "n_events": 16,
+                "c_clinical": 0.6346153846153846,
+                "c_combined": 0.7087912087912088,
+                "delta_c": 0.07417582417582425,
+                "delta_ci_lo": -0.015075984734905243,
+                "delta_ci_hi": 0.18027563202247188,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": 0.050366300366300375,
+            "ci_envelope_lo": -0.05626693766937669,
+            "ci_envelope_hi": 0.18027563202247188,
+            "n_seeds_ci_excludes_zero": 0
+          }
+        },
+        "nested": {
+          "N0": {
+            "group": "N0",
+            "rng_seed": 20260806,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 45,
+                "n_events": 5,
+                "c_clinical": 0.80625,
+                "c_combined": 0.8125,
+                "delta_c": 0.006249999999999978,
+                "delta_ci_lo": -0.07102941176470585,
+                "delta_ci_hi": 0.08564171122994649,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 45,
+                "n_events": 5,
+                "c_clinical": 0.8125,
+                "c_combined": 0.8125,
+                "delta_c": 0.0,
+                "delta_ci_lo": -0.06323275862068965,
+                "delta_ci_hi": 0.04985248447204975,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 45,
+                "n_events": 5,
+                "c_clinical": 0.76875,
+                "c_combined": 0.79375,
+                "delta_c": 0.02499999999999991,
+                "delta_ci_lo": -0.003804347826086963,
+                "delta_ci_hi": 0.09471165644171767,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": 0.01041666666666663,
+            "ci_envelope_lo": -0.07102941176470585,
+            "ci_envelope_hi": 0.09471165644171767,
+            "n_seeds_ci_excludes_zero": 0
+          },
+          "N+": {
+            "group": "N+",
+            "rng_seed": 20260807,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 73,
+                "n_events": 16,
+                "c_clinical": 0.570054945054945,
+                "c_combined": 0.5934065934065934,
+                "delta_c": 0.02335164835164838,
+                "delta_ci_lo": -0.007290495629690002,
+                "delta_ci_hi": 0.0611821584529008,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 73,
+                "n_events": 16,
+                "c_clinical": 0.6195054945054945,
+                "c_combined": 0.6318681318681318,
+                "delta_c": 0.012362637362637319,
+                "delta_ci_lo": -0.016246755062103078,
+                "delta_ci_hi": 0.04481574723856877,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 73,
+                "n_events": 16,
+                "c_clinical": 0.6167582417582418,
+                "c_combined": 0.6332417582417582,
+                "delta_c": 0.016483516483516425,
+                "delta_ci_lo": -0.012482743199362272,
+                "delta_ci_hi": 0.0467474164356908,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": 0.017399267399267376,
+            "ci_envelope_lo": -0.016246755062103078,
+            "ci_envelope_hi": 0.0611821584529008,
+            "n_seeds_ci_excludes_zero": 0
+          }
+        }
+      },
+      "test_counts": {
+        "all": {
+          "n": 146,
+          "n_events": 24
+        },
+        "N0": {
+          "n": 45,
+          "n_events": 5
+        },
+        "N+": {
+          "n": 73,
+          "n_events": 16
+        },
+        "NX": {
+          "n": 28,
+          "n_events": 3
+        }
+      }
+    },
+    "css_ln": {
+      "modality": "lymphnode",
+      "target_kind": "os",
+      "screen_applies": true,
+      "test_b": {
+        "modality": "css_ln",
+        "cohort": "css_ln: all patients with the slide, full split",
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_train": 252,
+            "n_test": 73,
+            "n_events": 14,
+            "best_penalizer": 5.0,
+            "c_index": 0.6472346786248132,
+            "ci_lower": 0.5050626589397496,
+            "ci_upper": 0.7798003933136676,
+            "ci_width": 0.274737734373918
+          },
+          {
+            "seed": 7,
+            "n_train": 255,
+            "n_test": 73,
+            "n_events": 14,
+            "best_penalizer": 1.0,
+            "c_index": 0.6023916292974589,
+            "ci_lower": 0.44280007949125594,
+            "ci_upper": 0.7802939744006014,
+            "ci_width": 0.3374938949093455
+          },
+          {
+            "seed": 123,
+            "n_train": 247,
+            "n_test": 73,
+            "n_events": 14,
+            "best_penalizer": 0.1,
+            "c_index": 0.70254110612855,
+            "ci_lower": 0.5871904789004923,
+            "ci_upper": 0.8017596908898059,
+            "ci_width": 0.21456921198931367
+          }
+        ],
+        "mean_c": 0.6507224713502741,
+        "mean_ci_width": 0.2756002804241924,
+        "passes_gate": true
+      },
+      "test_c": {
+        "main": {
+          "modality": "css_ln",
+          "cohort": "css_ln: all patients with the slide, full split",
+          "design": {
+            "combined_clinical": "pca",
+            "baseline_penalizer": "fixed"
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "n_test": 73,
+              "n_events": 14,
+              "c_clinical": 0.7010463378176383,
+              "c_combined": 0.7294469357249627,
+              "delta_c": 0.02840059790732441,
+              "delta_ci_lo": -0.11135510849909584,
+              "delta_ci_hi": 0.1689566901895668,
+              "martingale_r2": -0.01509609210706886,
+              "best_penalizer_combined": 0.5,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 78,
+              "n_dims_combined": 32,
+              "verdict": "REDUNDANT"
+            },
+            {
+              "seed": 7,
+              "n_test": 73,
+              "n_events": 14,
+              "c_clinical": 0.7040358744394619,
+              "c_combined": 0.7593423019431988,
+              "delta_c": 0.05530642750373693,
+              "delta_ci_lo": -0.0412469412724307,
+              "delta_ci_hi": 0.1781231566791562,
+              "martingale_r2": -0.04210372599682444,
+              "best_penalizer_combined": 0.1,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 76,
+              "n_dims_combined": 32,
+              "verdict": "REDUNDANT"
+            },
+            {
+              "seed": 123,
+              "n_test": 73,
+              "n_events": 14,
+              "c_clinical": 0.7130044843049327,
+              "c_combined": 0.7907324364723468,
+              "delta_c": 0.07772795216741413,
+              "delta_ci_lo": -0.028749864378359732,
+              "delta_ci_hi": 0.2003147333603316,
+              "martingale_r2": -0.010811493640172642,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 76,
+              "n_dims_combined": 32,
+              "verdict": "REDUNDANT"
+            }
+          ],
+          "mean_delta_c": 0.053811659192825156,
+          "ci_envelope_lo": -0.11135510849909584,
+          "ci_envelope_hi": 0.2003147333603316,
+          "mean_martingale_r2": -0.02267043724802198,
+          "n_seeds_ci_excludes_zero": 0,
+          "n_seeds_gate_pass": 0,
+          "aggregate_verdict": "REDUNDANT"
+        },
+        "nested": {
+          "modality": "css_ln",
+          "cohort": "css_ln: all patients with the slide, full split",
+          "design": {
+            "combined_clinical": "full",
+            "baseline_penalizer": "cv"
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "n_test": 73,
+              "n_events": 14,
+              "c_clinical": 0.6741405082212257,
+              "c_combined": 0.7518684603886397,
+              "delta_c": 0.07772795216741402,
+              "delta_ci_lo": 0.0030244556758043466,
+              "delta_ci_hi": 0.16044583863732795,
+              "martingale_r2": 0.0014313318738623515,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 5.0,
+              "n_dims_baseline": 78,
+              "n_dims_combined": 94,
+              "verdict": "AMBIGUOUS"
+            },
+            {
+              "seed": 7,
+              "n_test": 73,
+              "n_events": 14,
+              "c_clinical": 0.7040358744394619,
+              "c_combined": 0.7294469357249627,
+              "delta_c": 0.025411061285500747,
+              "delta_ci_lo": -0.03307988257389268,
+              "delta_ci_hi": 0.09622884652791276,
+              "martingale_r2": -0.0269161394359847,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 2.0,
+              "n_dims_baseline": 76,
+              "n_dims_combined": 92,
+              "verdict": "REDUNDANT"
+            },
+            {
+              "seed": 123,
+              "n_test": 73,
+              "n_events": 14,
+              "c_clinical": 0.7130044843049327,
+              "c_combined": 0.7533632286995515,
+              "delta_c": 0.04035874439461884,
+              "delta_ci_lo": -0.0031488837179430348,
+              "delta_ci_hi": 0.10213389584123371,
+              "martingale_r2": -0.010811493640172642,
+              "best_penalizer_combined": 2.0,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 76,
+              "n_dims_combined": 92,
+              "verdict": "REDUNDANT"
+            }
+          ],
+          "mean_delta_c": 0.047832585949177865,
+          "ci_envelope_lo": -0.03307988257389268,
+          "ci_envelope_hi": 0.16044583863732795,
+          "mean_martingale_r2": -0.012098767067431663,
+          "n_seeds_ci_excludes_zero": 1,
+          "n_seeds_gate_pass": 0,
+          "aggregate_verdict": "REDUNDANT"
+        }
+      },
+      "subgroups": {
+        "main": {
+          "N0": {
+            "group": "N0",
+            "rng_seed": 20260806,
+            "estimable": false,
+            "reason": "no test patients",
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 0,
+                "n_events": 0
+              },
+              {
+                "seed": 7,
+                "n_test": 0,
+                "n_events": 0
+              },
+              {
+                "seed": 123,
+                "n_test": 0,
+                "n_events": 0
+              }
+            ]
+          },
+          "N+": {
+            "group": "N+",
+            "rng_seed": 20260807,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 71,
+                "n_events": 14,
+                "c_clinical": 0.6973478939157566,
+                "c_combined": 0.7269890795631825,
+                "delta_c": 0.029641185647425905,
+                "delta_ci_lo": -0.10212461695607764,
+                "delta_ci_hi": 0.18199395431583343,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 71,
+                "n_events": 14,
+                "c_clinical": 0.6989079563182528,
+                "c_combined": 0.7628705148205929,
+                "delta_c": 0.06396255850234012,
+                "delta_ci_lo": -0.039414853280166307,
+                "delta_ci_hi": 0.18830006110562172,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 71,
+                "n_events": 14,
+                "c_clinical": 0.7082683307332294,
+                "c_combined": 0.7909516380655226,
+                "delta_c": 0.08268330733229323,
+                "delta_ci_lo": -0.025967312934142273,
+                "delta_ci_hi": 0.20723433738674046,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": 0.058762350494019754,
+            "ci_envelope_lo": -0.10212461695607764,
+            "ci_envelope_hi": 0.20723433738674046,
+            "n_seeds_ci_excludes_zero": 0
+          }
+        },
+        "nested": {
+          "N0": {
+            "group": "N0",
+            "rng_seed": 20260806,
+            "estimable": false,
+            "reason": "no test patients",
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 0,
+                "n_events": 0
+              },
+              {
+                "seed": 7,
+                "n_test": 0,
+                "n_events": 0
+              },
+              {
+                "seed": 123,
+                "n_test": 0,
+                "n_events": 0
+              }
+            ]
+          },
+          "N+": {
+            "group": "N+",
+            "rng_seed": 20260807,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 71,
+                "n_events": 14,
+                "c_clinical": 0.6692667706708268,
+                "c_combined": 0.7472698907956318,
+                "delta_c": 0.07800312012480493,
+                "delta_ci_lo": 0.012536953772656984,
+                "delta_ci_hi": 0.15751875478080235,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 71,
+                "n_events": 14,
+                "c_clinical": 0.6989079563182528,
+                "c_combined": 0.7223088923556942,
+                "delta_c": 0.023400936037441422,
+                "delta_ci_lo": -0.04484339386727565,
+                "delta_ci_hi": 0.08620900921089675,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 71,
+                "n_events": 14,
+                "c_clinical": 0.7082683307332294,
+                "c_combined": 0.748829953198128,
+                "delta_c": 0.040561622464898583,
+                "delta_ci_lo": -0.008391127610883908,
+                "delta_ci_hi": 0.09775994355763296,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": 0.04732189287571498,
+            "ci_envelope_lo": -0.04484339386727565,
+            "ci_envelope_hi": 0.15751875478080235,
+            "n_seeds_ci_excludes_zero": 1
+          }
+        }
+      },
+      "test_counts": {
+        "all": {
+          "n": 73,
+          "n_events": 14
+        },
+        "N0": {
+          "n": 0,
+          "n_events": 0
+        },
+        "N+": {
+          "n": 71,
+          "n_events": 14
+        },
+        "NX": {
+          "n": 2,
+          "n_events": 0
+        }
+      }
+    },
+    "rec_pt": {
+      "modality": "primary_tumor",
+      "target_kind": "rfs_disease",
+      "screen_applies": false,
+      "test_b": {
+        "modality": "rec_pt",
+        "cohort": "rec_pt: all patients with the slide, full split",
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_train": 462,
+            "n_test": 142,
+            "n_events": 33,
+            "best_penalizer": 0.1,
+            "c_index": 0.5385321100917431,
+            "ci_lower": 0.42650366185039884,
+            "ci_upper": 0.6327136756155557,
+            "ci_width": 0.20621001376515685
+          },
+          {
+            "seed": 7,
+            "n_train": 471,
+            "n_test": 142,
+            "n_events": 33,
+            "best_penalizer": 0.1,
+            "c_index": 0.5645259938837921,
+            "ci_lower": 0.46762066686114795,
+            "ci_upper": 0.6542122508668187,
+            "ci_width": 0.18659158400567072
+          },
+          {
+            "seed": 123,
+            "n_train": 464,
+            "n_test": 142,
+            "n_events": 33,
+            "best_penalizer": 0.1,
+            "c_index": 0.5403669724770642,
+            "ci_lower": 0.44320274660202547,
+            "ci_upper": 0.6300669368103384,
+            "ci_width": 0.18686419020831296
+          }
+        ],
+        "mean_c": 0.5478083588175331,
+        "mean_ci_width": 0.1932219293263802,
+        "passes_gate": false
+      },
+      "test_c": {
+        "main": {
+          "modality": "rec_pt",
+          "cohort": "rec_pt: all patients with the slide, full split",
+          "design": {
+            "combined_clinical": "pca",
+            "baseline_penalizer": "fixed"
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "n_test": 142,
+              "n_events": 33,
+              "c_clinical": 0.7428134556574923,
+              "c_combined": 0.7152905198776759,
+              "delta_c": -0.02752293577981646,
+              "delta_ci_lo": -0.07385172884913578,
+              "delta_ci_hi": 0.023112325683435415,
+              "martingale_r2": -0.032255161527989795,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 82,
+              "n_dims_combined": 32,
+              "verdict": "REDUNDANT"
+            },
+            {
+              "seed": 7,
+              "n_test": 142,
+              "n_events": 33,
+              "c_clinical": 0.7525993883792049,
+              "c_combined": 0.7207951070336391,
+              "delta_c": -0.03180428134556579,
+              "delta_ci_lo": -0.08270676691729323,
+              "delta_ci_hi": 0.029489547833838295,
+              "martingale_r2": -0.030027478536537755,
+              "best_penalizer_combined": 0.1,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 83,
+              "n_dims_combined": 32,
+              "verdict": "REDUNDANT"
+            },
+            {
+              "seed": 123,
+              "n_test": 142,
+              "n_events": 33,
+              "c_clinical": 0.746177370030581,
+              "c_combined": 0.7,
+              "delta_c": -0.04617737003058109,
+              "delta_ci_lo": -0.09992529966444708,
+              "delta_ci_hi": 0.0032553674413292326,
+              "martingale_r2": -0.03845012725304464,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 81,
+              "n_dims_combined": 32,
+              "verdict": "REDUNDANT"
+            }
+          ],
+          "mean_delta_c": -0.03516819571865445,
+          "ci_envelope_lo": -0.09992529966444708,
+          "ci_envelope_hi": 0.029489547833838295,
+          "mean_martingale_r2": -0.0335775891058574,
+          "n_seeds_ci_excludes_zero": 0,
+          "n_seeds_gate_pass": 0,
+          "aggregate_verdict": "REDUNDANT"
+        },
+        "nested": {
+          "modality": "rec_pt",
+          "cohort": "rec_pt: all patients with the slide, full split",
+          "design": {
+            "combined_clinical": "full",
+            "baseline_penalizer": "cv"
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "n_test": 142,
+              "n_events": 33,
+              "c_clinical": 0.7290519877675841,
+              "c_combined": 0.7348623853211009,
+              "delta_c": 0.005810397553516866,
+              "delta_ci_lo": -0.017179365484023174,
+              "delta_ci_hi": 0.03815100829344357,
+              "martingale_r2": -0.05120208137321214,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 5.0,
+              "n_dims_baseline": 82,
+              "n_dims_combined": 98,
+              "verdict": "REDUNDANT"
+            },
+            {
+              "seed": 7,
+              "n_test": 142,
+              "n_events": 33,
+              "c_clinical": 0.7525993883792049,
+              "c_combined": 0.7636085626911315,
+              "delta_c": 0.011009174311926606,
+              "delta_ci_lo": -0.017785139019082883,
+              "delta_ci_hi": 0.045361827720942646,
+              "martingale_r2": -0.030027478536537755,
+              "best_penalizer_combined": 0.5,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 83,
+              "n_dims_combined": 99,
+              "verdict": "REDUNDANT"
+            },
+            {
+              "seed": 123,
+              "n_test": 142,
+              "n_events": 33,
+              "c_clinical": 0.7477064220183486,
+              "c_combined": 0.736085626911315,
+              "delta_c": -0.011620795107033621,
+              "delta_ci_lo": -0.06003585863722256,
+              "delta_ci_hi": 0.04999840725797931,
+              "martingale_r2": -0.010966288582486605,
+              "best_penalizer_combined": 2.0,
+              "penalizer_baseline": 0.1,
+              "n_dims_baseline": 81,
+              "n_dims_combined": 97,
+              "verdict": "REDUNDANT"
+            }
+          ],
+          "mean_delta_c": 0.001732925586136617,
+          "ci_envelope_lo": -0.06003585863722256,
+          "ci_envelope_hi": 0.04999840725797931,
+          "mean_martingale_r2": -0.030731949497412165,
+          "n_seeds_ci_excludes_zero": 0,
+          "n_seeds_gate_pass": 0,
+          "aggregate_verdict": "REDUNDANT"
+        }
+      },
+      "subgroups": {
+        "main": {
+          "N0": {
+            "group": "N0",
+            "rng_seed": 20260806,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 43,
+                "n_events": 6,
+                "c_clinical": 0.6243386243386243,
+                "c_combined": 0.4708994708994709,
+                "delta_c": -0.15343915343915343,
+                "delta_ci_lo": -0.33985801581595976,
+                "delta_ci_hi": 0.0,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 43,
+                "n_events": 6,
+                "c_clinical": 0.6878306878306878,
+                "c_combined": 0.5185185185185185,
+                "delta_c": -0.1693121693121693,
+                "delta_ci_lo": -0.39187500000000003,
+                "delta_ci_hi": 0.02272023641992676,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 43,
+                "n_events": 6,
+                "c_clinical": 0.7301587301587301,
+                "c_combined": 0.42857142857142855,
+                "delta_c": -0.30158730158730157,
+                "delta_ci_lo": -0.5090491520100503,
+                "delta_ci_hi": -0.10493694324892412,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": -0.20811287477954143,
+            "ci_envelope_lo": -0.5090491520100503,
+            "ci_envelope_hi": 0.02272023641992676,
+            "n_seeds_ci_excludes_zero": 0
+          },
+          "N+": {
+            "group": "N+",
+            "rng_seed": 20260807,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 71,
+                "n_events": 19,
+                "c_clinical": 0.7508269018743109,
+                "c_combined": 0.7618522601984564,
+                "delta_c": 0.011025358324145529,
+                "delta_ci_lo": -0.02877812645547488,
+                "delta_ci_hi": 0.05515450861195539,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 71,
+                "n_events": 19,
+                "c_clinical": 0.75303197353914,
+                "c_combined": 0.7287761852260198,
+                "delta_c": -0.02425578831312014,
+                "delta_ci_lo": -0.07529592225687852,
+                "delta_ci_hi": 0.02586499624691709,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 71,
+                "n_events": 19,
+                "c_clinical": 0.74090407938258,
+                "c_combined": 0.7265711135611908,
+                "delta_c": -0.01433296582138921,
+                "delta_ci_lo": -0.06317891373801916,
+                "delta_ci_hi": 0.028402992356480736,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": -0.009187798603454608,
+            "ci_envelope_lo": -0.07529592225687852,
+            "ci_envelope_hi": 0.05515450861195539,
+            "n_seeds_ci_excludes_zero": 0
+          }
+        },
+        "nested": {
+          "N0": {
+            "group": "N0",
+            "rng_seed": 20260806,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 43,
+                "n_events": 6,
+                "c_clinical": 0.5873015873015873,
+                "c_combined": 0.5238095238095238,
+                "delta_c": -0.06349206349206349,
+                "delta_ci_lo": -0.18214222419140452,
+                "delta_ci_hi": 0.04424767953102096,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 43,
+                "n_events": 6,
+                "c_clinical": 0.6878306878306878,
+                "c_combined": 0.6296296296296297,
+                "delta_c": -0.05820105820105814,
+                "delta_ci_lo": -0.18240022172949008,
+                "delta_ci_hi": 0.022003669798765963,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 43,
+                "n_events": 6,
+                "c_clinical": 0.7619047619047619,
+                "c_combined": 0.5661375661375662,
+                "delta_c": -0.1957671957671957,
+                "delta_ci_lo": -0.3702847805788982,
+                "delta_ci_hi": -0.0725897942851763,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": -0.10582010582010577,
+            "ci_envelope_lo": -0.3702847805788982,
+            "ci_envelope_hi": 0.04424767953102096,
+            "n_seeds_ci_excludes_zero": 0
+          },
+          "N+": {
+            "group": "N+",
+            "rng_seed": 20260807,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 71,
+                "n_events": 19,
+                "c_clinical": 0.7364939360529217,
+                "c_combined": 0.7563395810363837,
+                "delta_c": 0.019845644983461974,
+                "delta_ci_lo": -0.0012210204494957438,
+                "delta_ci_hi": 0.04976821009913334,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 71,
+                "n_events": 19,
+                "c_clinical": 0.75303197353914,
+                "c_combined": 0.7739801543550165,
+                "delta_c": 0.02094818081587657,
+                "delta_ci_lo": -0.01598338181297983,
+                "delta_ci_hi": 0.06042543336651128,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 71,
+                "n_events": 19,
+                "c_clinical": 0.7453142227122381,
+                "c_combined": 0.7398015435501654,
+                "delta_c": -0.005512679162072764,
+                "delta_ci_lo": -0.07463502186929719,
+                "delta_ci_hi": 0.06275165658311725,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": 0.011760382212421927,
+            "ci_envelope_lo": -0.07463502186929719,
+            "ci_envelope_hi": 0.06275165658311725,
+            "n_seeds_ci_excludes_zero": 0
+          }
+        }
+      },
+      "test_counts": {
+        "all": {
+          "n": 142,
+          "n_events": 33
+        },
+        "N0": {
+          "n": 43,
+          "n_events": 6
+        },
+        "N+": {
+          "n": 71,
+          "n_events": 19
+        },
+        "NX": {
+          "n": 28,
+          "n_events": 8
+        }
+      }
+    },
+    "rec_ln": {
+      "modality": "lymphnode",
+      "target_kind": "rfs_disease",
+      "screen_applies": false,
+      "test_b": {
+        "modality": "rec_ln",
+        "cohort": "rec_ln: all patients with the slide, full split",
+        "per_seed": [
+          {
+            "seed": 42,
+            "n_train": 247,
+            "n_test": 71,
+            "n_events": 17,
+            "best_penalizer": 1.0,
+            "c_index": 0.6953405017921147,
+            "ci_lower": 0.5501135812239334,
+            "ci_upper": 0.8053985245798775,
+            "ci_width": 0.2552849433559441
+          },
+          {
+            "seed": 7,
+            "n_train": 251,
+            "n_test": 71,
+            "n_events": 17,
+            "best_penalizer": 2.0,
+            "c_index": 0.6929510155316607,
+            "ci_lower": 0.5649474344959519,
+            "ci_upper": 0.816300691010456,
+            "ci_width": 0.25135325651450413
+          },
+          {
+            "seed": 123,
+            "n_train": 243,
+            "n_test": 71,
+            "n_events": 17,
+            "best_penalizer": 0.5,
+            "c_index": 0.6750298685782556,
+            "ci_lower": 0.5229127968003733,
+            "ci_upper": 0.7941613389469308,
+            "ci_width": 0.27124854214655747
+          }
+        ],
+        "mean_c": 0.6877737953006771,
+        "mean_ci_width": 0.2592955806723352,
+        "passes_gate": true
+      },
+      "test_c": {
+        "main": {
+          "modality": "rec_ln",
+          "cohort": "rec_ln: all patients with the slide, full split",
+          "design": {
+            "combined_clinical": "pca",
+            "baseline_penalizer": "fixed"
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "n_test": 71,
+              "n_events": 17,
+              "c_clinical": 0.7562724014336918,
+              "c_combined": 0.8016726403823178,
+              "delta_c": 0.04540023894862599,
+              "delta_ci_lo": -0.045214271511947464,
+              "delta_ci_hi": 0.17800110741971203,
+              "martingale_r2": 0.022678864450686675,
+              "best_penalizer_combined": 2.0,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 78,
+              "n_dims_combined": 32,
+              "verdict": "AMBIGUOUS"
+            },
+            {
+              "seed": 7,
+              "n_test": 71,
+              "n_events": 17,
+              "c_clinical": 0.7550776583034647,
+              "c_combined": 0.7646356033452808,
+              "delta_c": 0.009557945041816063,
+              "delta_ci_lo": -0.06993459562255197,
+              "delta_ci_hi": 0.11700084434325604,
+              "martingale_r2": 0.015206736059790837,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 76,
+              "n_dims_combined": 32,
+              "verdict": "AMBIGUOUS"
+            },
+            {
+              "seed": 123,
+              "n_test": 71,
+              "n_events": 17,
+              "c_clinical": 0.7216248506571087,
+              "c_combined": 0.7741935483870968,
+              "delta_c": 0.05256869772998807,
+              "delta_ci_lo": -0.013926210177079573,
+              "delta_ci_hi": 0.13266524552333314,
+              "martingale_r2": 0.015135841344427359,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 1.0,
+              "n_dims_baseline": 76,
+              "n_dims_combined": 32,
+              "verdict": "AMBIGUOUS"
+            }
+          ],
+          "mean_delta_c": 0.03584229390681004,
+          "ci_envelope_lo": -0.06993459562255197,
+          "ci_envelope_hi": 0.17800110741971203,
+          "mean_martingale_r2": 0.01767381395163496,
+          "n_seeds_ci_excludes_zero": 0,
+          "n_seeds_gate_pass": 0,
+          "aggregate_verdict": "AMBIGUOUS"
+        },
+        "nested": {
+          "modality": "rec_ln",
+          "cohort": "rec_ln: all patients with the slide, full split",
+          "design": {
+            "combined_clinical": "full",
+            "baseline_penalizer": "cv"
+          },
+          "per_seed": [
+            {
+              "seed": 42,
+              "n_test": 71,
+              "n_events": 17,
+              "c_clinical": 0.7479091995221028,
+              "c_combined": 0.7622461170848268,
+              "delta_c": 0.014336917562724039,
+              "delta_ci_lo": -0.015995931102818692,
+              "delta_ci_hi": 0.042913151633138656,
+              "martingale_r2": 0.09501858839744137,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 5.0,
+              "n_dims_baseline": 78,
+              "n_dims_combined": 94,
+              "verdict": "UNDERPOWERED"
+            },
+            {
+              "seed": 7,
+              "n_test": 71,
+              "n_events": 17,
+              "c_clinical": 0.7359617682198327,
+              "c_combined": 0.7431302270011948,
+              "delta_c": 0.007168458781362075,
+              "delta_ci_lo": -0.014667076838938989,
+              "delta_ci_hi": 0.029297037663114058,
+              "martingale_r2": 0.07826512910635519,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 5.0,
+              "n_dims_baseline": 76,
+              "n_dims_combined": 92,
+              "verdict": "UNDERPOWERED"
+            },
+            {
+              "seed": 123,
+              "n_test": 71,
+              "n_events": 17,
+              "c_clinical": 0.7240143369175627,
+              "c_combined": 0.7311827956989247,
+              "delta_c": 0.007168458781362075,
+              "delta_ci_lo": -0.013184115728623729,
+              "delta_ci_hi": 0.02580859323595212,
+              "martingale_r2": 0.06715095425293638,
+              "best_penalizer_combined": 5.0,
+              "penalizer_baseline": 5.0,
+              "n_dims_baseline": 76,
+              "n_dims_combined": 92,
+              "verdict": "UNDERPOWERED"
+            }
+          ],
+          "mean_delta_c": 0.009557945041816063,
+          "ci_envelope_lo": -0.015995931102818692,
+          "ci_envelope_hi": 0.042913151633138656,
+          "mean_martingale_r2": 0.08014489058557765,
+          "n_seeds_ci_excludes_zero": 0,
+          "n_seeds_gate_pass": 0,
+          "aggregate_verdict": "UNDERPOWERED"
+        }
+      },
+      "subgroups": {
+        "main": {
+          "N0": {
+            "group": "N0",
+            "rng_seed": 20260806,
+            "estimable": false,
+            "reason": "no test patients",
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 0,
+                "n_events": 0
+              },
+              {
+                "seed": 7,
+                "n_test": 0,
+                "n_events": 0
+              },
+              {
+                "seed": 123,
+                "n_test": 0,
+                "n_events": 0
+              }
+            ]
+          },
+          "N+": {
+            "group": "N+",
+            "rng_seed": 20260807,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 69,
+                "n_events": 17,
+                "c_clinical": 0.7534246575342466,
+                "c_combined": 0.7982565379825654,
+                "delta_c": 0.04483188044831876,
+                "delta_ci_lo": -0.04740204674159885,
+                "delta_ci_hi": 0.16284256213611017,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 69,
+                "n_events": 17,
+                "c_clinical": 0.7521793275217933,
+                "c_combined": 0.7745952677459527,
+                "delta_c": 0.02241594022415938,
+                "delta_ci_lo": -0.05296288316954197,
+                "delta_ci_hi": 0.11444145823399364,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 69,
+                "n_events": 17,
+                "c_clinical": 0.7198007471980075,
+                "c_combined": 0.7733499377334994,
+                "delta_c": 0.0535491905354919,
+                "delta_ci_lo": -0.018362202730169724,
+                "delta_ci_hi": 0.13354936746646895,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": 0.04026567040265668,
+            "ci_envelope_lo": -0.05296288316954197,
+            "ci_envelope_hi": 0.16284256213611017,
+            "n_seeds_ci_excludes_zero": 0
+          }
+        },
+        "nested": {
+          "N0": {
+            "group": "N0",
+            "rng_seed": 20260806,
+            "estimable": false,
+            "reason": "no test patients",
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 0,
+                "n_events": 0
+              },
+              {
+                "seed": 7,
+                "n_test": 0,
+                "n_events": 0
+              },
+              {
+                "seed": 123,
+                "n_test": 0,
+                "n_events": 0
+              }
+            ]
+          },
+          "N+": {
+            "group": "N+",
+            "rng_seed": 20260807,
+            "estimable": true,
+            "reason": null,
+            "per_seed": [
+              {
+                "seed": 42,
+                "n_test": 69,
+                "n_events": 17,
+                "c_clinical": 0.7434620174346201,
+                "c_combined": 0.7571606475716065,
+                "delta_c": 0.013698630136986356,
+                "delta_ci_lo": -0.012826829146730459,
+                "delta_ci_hi": 0.0421994884910486,
+                "n_boot": 500
+              },
+              {
+                "seed": 7,
+                "n_test": 69,
+                "n_events": 17,
+                "c_clinical": 0.7322540473225405,
+                "c_combined": 0.7397260273972602,
+                "delta_c": 0.00747198007471972,
+                "delta_ci_lo": -0.014226591187270475,
+                "delta_ci_hi": 0.029036837844089728,
+                "n_boot": 500
+              },
+              {
+                "seed": 123,
+                "n_test": 69,
+                "n_events": 17,
+                "c_clinical": 0.7198007471980075,
+                "c_combined": 0.7272727272727273,
+                "delta_c": 0.007471980074719831,
+                "delta_ci_lo": -0.014225527253791118,
+                "delta_ci_hi": 0.024420024420024392,
+                "n_boot": 500
+              }
+            ],
+            "mean_delta_c": 0.009547530095475302,
+            "ci_envelope_lo": -0.014226591187270475,
+            "ci_envelope_hi": 0.0421994884910486,
+            "n_seeds_ci_excludes_zero": 0
+          }
+        }
+      },
+      "test_counts": {
+        "all": {
+          "n": 71,
+          "n_events": 17
+        },
+        "N0": {
+          "n": 0,
+          "n_events": 0
+        },
+        "N+": {
+          "n": 69,
+          "n_events": 17
+        },
+        "NX": {
+          "n": 2,
+          "n_events": 0
+        }
+      }
+    }
+  }
+}
