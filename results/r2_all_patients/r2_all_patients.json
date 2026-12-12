@@ -1,6 +1,6 @@
 {
   "design": "Tables S1 and S2 rerun in all patients with each slide type, with the functions of permutation_tests and r2_by_fold. The 20 other shuffle orders (shuffle_orders) show the random error of p; the values of Table S1 use the first order.",
-  "run_at": "2026-12-12T14:41:14",
+  "run_at": "2026-12-12T15:53:01",
   "outcome": "cancer-specific survival",
   "inputs": {
     "stored_table_s1": {
@@ -21,7 +21,7 @@
     },
     "wsi_comparisons": {
       "path": "results/wsi_comparisons/wsi_comparisons.json",
-      "sha256": "034f8596f6467116fc1e3001b3bbb7b192c0be5573c83597a10a9985a9d9f078",
+      "sha256": "16aa5405f96f2b94f155f0ec824d2ee89e05842953c71b6af942427f2f4e8631",
       "run_at": "2026-12-12T14:32:32"
     }
   },

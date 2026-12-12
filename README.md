@@ -64,10 +64,11 @@ bash run_all.sh
 ```
 
 `run_all.sh` runs every script of the main text and the supplement in an order that respects
-their inputs. Each script can also be run alone,
-for example `python analyses/main/01_clinpath_vs_staging.py`; its docstring names the paper's
-result it produces, its output and the scripts that must run first. Rerunning a script
-overwrites its output in `results/`.
+their inputs. On our computer, with a 6-core Intel Core i7-10750H processor, it took 41
+minutes. Each script can also be run alone, for example
+`python analyses/main/01_clinpath_vs_staging.py`; its docstring names the paper's result it
+produces, its output and the scripts that must run first. Rerunning a script overwrites its
+output in `results/`.
 
 The deep models are not part of `run_all.sh`. Their scripts are in
 `analyses/supplement/deep_models/`, and `results/deep_models/` holds the outputs printed in the
@@ -136,12 +137,17 @@ seed is scored on the same 152 test patients.
 
 ## Reproducibility
 
-Every script draws its random numbers from fixed seeds, and every output was checked against the
-result files behind the paper. On another computer, floating-point libraries can change the last
-digits of some values. On our computer, after an update of its system libraries, a rerun of the
-WSI comparisons changed the R² of martingale residuals by at most 3 × 10⁻⁷ and the WSI models'
-test risk scores by at most 2 × 10⁻⁶. No printed digit, concordance index or bootstrap interval
-changed.
+Every script draws its random numbers from fixed seeds. We ran `run_all.sh` again on our
+computer, from a fresh clone of this repository and in a new environment installed from
+`requirements.txt`. The JSON files it wrote held the same values as the stored ones, apart from
+the dates, times and durations of the runs. The checksum that `r2_all_patients.json` records
+for its input `wsi_comparisons.json` also differed, because that input holds its own run time.
+The other files it wrote, Figure 1 included, were the same byte for byte. Every output was also
+checked against the result files behind the paper. On another computer, floating-point
+libraries can change the last digits of some values. On our computer, after an update of its
+system libraries, a rerun of the WSI comparisons changed the R² of martingale residuals by at
+most 3 × 10⁻⁷ and the WSI models' test risk scores by at most 2 × 10⁻⁶. No printed digit,
+concordance index or bootstrap interval changed.
 
 PyTorch does not promise identical results across releases, platforms, or CPU and GPU, even with
 the same seeds. With the versions in `requirements-deep.txt`, reruns of single training runs of
