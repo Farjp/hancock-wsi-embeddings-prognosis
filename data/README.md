@@ -31,9 +31,10 @@ tissue microarrays, in the tumor center and at the invasion front. It is the fil
 <https://github.com/ankilab/HANCOCK_MultimodalDataset>. Only the deep models of Supplementary
 Notes S5 and S6 use it.
 
-The scripts read the files from `data/` in this layout. To keep the data elsewhere, make the
-folders above symbolic links to them, for example
-`ln -s /path/to/StructuredData data/StructuredData`.
+The scripts read the files from `data/` in this layout. To keep the data elsewhere, make
+`data/` or its top-level folders symbolic links to them, for example
+`ln -s /path/to/StructuredData data/StructuredData`. Do not link a folder further down: the
+tile count of Note S15 does not follow such links.
 
 Reference: Dörrich M, Balk M, Heusinger T, et al. A multimodal dataset for precision oncology in
 head and neck cancer. *Nature Communications* 16, 7163 (2025).

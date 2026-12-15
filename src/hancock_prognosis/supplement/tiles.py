@@ -1,11 +1,11 @@
 """Tiles of HANCOCK's UNI embedding files, and patients with two primary-tumor slides.
 
-Paper: Note S15, "Tiles and slides" (tiles of 2,048 by 2,048 pixels taken with a
+Paper: Note S15, "Feature encoding" (tiles of 2,048 by 2,048 pixels taken with a
 step of 2,048 pixels; embeddings of 1,024 numbers per tile; 369 lymph-node and
 701 primary-tumor patients; eight patients with two primary-tumor slides, seven
 in the training set and one in the test set).
 
-For every .h5 file under the folder (searched recursively): the number of tiles,
+For every .h5 file under the folder (searched recursively):
 the width and type of the embeddings ("features"), the usual step between
 neighbouring tiles in a row (the most common positive x difference between tiles
 with the same y). HANCOCK's download page gives "a patch size of 2048x2048

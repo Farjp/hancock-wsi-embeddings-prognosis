@@ -157,6 +157,5 @@ def main() -> None:
     print(f"{'Max':>6} {'':>12} {max_c:>10.4f}")
 
 
-
 if __name__ == "__main__":
     main()

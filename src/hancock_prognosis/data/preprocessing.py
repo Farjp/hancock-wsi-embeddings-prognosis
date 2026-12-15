@@ -535,8 +535,10 @@ def extract_survival_targets(
         removes them entirely. ``"keep"`` is the legacy behavior (event=1).
         Only applied when ``target_kind == "os"``; ignored for RFS (any
         death counts as an event regardless of cause).
-    target_kind : ``"os"`` (default) for overall survival from diagnosis,
-        ``"rfs"`` for recurrence-free survival from first treatment.
+    target_kind : ``"os"`` (default) for cancer-specific survival from
+        diagnosis (not overall survival, despite the name), ``"rfs_disease"``
+        for time to recurrence from first treatment (deaths censored), ``"rfs"``
+        for recurrence-free survival from first treatment (any death an event).
 
     Returns
     -------
@@ -726,8 +728,8 @@ def build_feature_store(
     use_tma_cell_density : if True and the configured CSV exists, append
         CD3/CD8 intratumoral and invasion-front density measurements as
         extra numeric columns on the clinicopathological frame.
-    competing_risk : how to handle non-tumor-specific deaths in the OS
-        target. See ``extract_survival_targets``.
+    competing_risk : how to handle non-tumor-specific deaths in the
+        cancer-specific survival target. See ``extract_survival_targets``.
     """
     store = FeatureStore()
 

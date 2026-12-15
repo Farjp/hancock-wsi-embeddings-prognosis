@@ -1,6 +1,6 @@
 """Split handling module — single source of truth for train/val/test splits.
 
-CRITICAL: The benchmark definition lives in ``dataset_split_in.json``.
+CRITICAL: HANCOCK's training and test split lives in ``dataset_split_in.json``.
 This module loads that file, optionally carves a deterministic validation
 set from the training IDs, and exposes disjoint ID lists.  No random
 splitting is ever performed outside this module.

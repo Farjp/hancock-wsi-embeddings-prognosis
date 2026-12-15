@@ -10,6 +10,11 @@ lowest validation loss. The best settings are then trained on seeds 42, 7 and
 The test concordance indices of the fixed configuration for seeds 42, 7 and
 123 (FIXED_CONFIG_TEST_CINDEX below) come from earlier training runs on the CPU;
 no script in this repository trains them (see clinical_only_ten_seeds.py).
+The retuned runs, and the fixed configuration's run of step 0, trained on the
+GPU. Note S4's change in the test concordance index (-0.001) therefore compares
+GPU runs with CPU runs; with the GPU runs of the fixed configuration for seeds
+42 (0.7255, step 0) and 7 (0.7275, clinical_only_ten_seeds.py) in place of the
+CPU values for those seeds, it is +0.0005.
 
 Paper: Note S4 (best validation c 0.788 against 0.791 for the fixed
 configuration; change in the test concordance index of -0.001).

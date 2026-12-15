@@ -7,14 +7,15 @@ The paper tests whether whole-slide image (WSI) embeddings add prognostic value 
 that already holds the clinical variables and the pathology-report fields of each patient.
 HANCOCK's authors cut the tissue on each slide into tiles of 2,048 by 2,048 pixels, and the
 pathology foundation model UNI turned each tile into an embedding, a list of 1,024 numbers.
-The analyses average the embeddings over each slide's tiles and reduce them to 16 principal
+The Cox models average the embeddings over each slide's tiles and reduce them to 16 principal
 components. The data are HANCOCK, a public dataset of 763 patients with head and neck cancer
 treated with primary surgery. The endpoints are cancer-specific survival and time to
 recurrence.
 
 This repository holds the code behind the results of the paper and its supplement, and the
-outputs that code wrote. It does not hold the HANCOCK data. The exceptions are given under
-[Reproducibility](#reproducibility) and [Differences from the printed paper](#differences-from-the-printed-paper).
+outputs that code wrote, with the exceptions given under [Reproducibility](#reproducibility)
+and [Differences from the printed paper](#differences-from-the-printed-paper). It does not hold
+the HANCOCK data.
 
 ## Contents
 
@@ -43,8 +44,8 @@ pip install -e . --no-deps
 
 `requirements.txt` pins the versions with which every analysis in `run_all.sh` was rerun for
 this repository. The deep models of Supplementary Notes S4 to S6 also need PyTorch and Optuna:
-`pip install -r requirements-deep.txt` installs them, with the versions of the packages
-installed with them.
+`pip install -r requirements-deep.txt` installs them, and the packages that pip installed with
+them on our computer, at the same versions.
 
 ## Data
 
@@ -75,31 +76,36 @@ produces, its output and the scripts that must run first. Rerunning a script ove
 output in `results/`.
 
 The scripts of the deep models are in `analyses/supplement/deep_models/`, and
-`results/deep_models/` holds the outputs printed in the paper. They train on a GPU when PyTorch
-finds one, and on the CPU otherwise. Their test concordance index uses one of two risk scores.
-The test results of each training run (`test_metrics.json`, and `sweep.tsv` of Note S5) use 1
-minus the predicted survival at the last time bin of the discrete-time model
-(`survival_metrics.py`): Notes S4 and S6, and Note S5's standard deviations. The paired
-bootstrap of the WSI and tissue-microarray models (`bootstrap_summary.json`) uses 1 minus the
-mean predicted survival over the time bins (`fusion_bootstrap.py`): the changes in
-concordance index of Notes S5 and S13. For the same models the two scores give different
-concordance indexes.
+`results/deep_models/` holds the outputs printed in the paper. Note S5's scripts train on the
+CPU. The others train on a GPU when PyTorch finds one, and on the CPU otherwise. The stored runs
+of Note S4 used the GPU, except three earlier runs on the CPU (see
+[Reproducibility](#reproducibility)). The stored runs of Note S5 used the CPU, and those of
+Note S6 the GPU.
+
+The deep models' test concordance index uses one of two risk scores. Notes S4 and S6 and Note
+S5's standard deviations use 1 minus the predicted survival at the last time bin of the
+discrete-time model (`survival_metrics.py`; each run's `test_metrics.json` and `sweep.tsv`).
+The changes in concordance index of Notes S5 and S13 use 1 minus the mean predicted survival
+over the time bins (`fusion_bootstrap.py`; `bootstrap_summary.json`). For seed 42's WSI-only
+model of the 323 patients, the first score gives a concordance index of 0.743 and the second
+0.706.
 
 ## Where each result comes from
 
 Scripts are in `analyses/main/` (numbered) or `analyses/supplement/` (named after a note).
-R² is the R² of martingale residuals; CI is a 95% confidence interval.
+R² is the share of the variance of the Clin+Path model's martingale residuals that the added
+modality predicts. CI is a confidence interval.
 
 | Paper | Scripts |
 |---|---|
 | Methods 2.1, Cohort and Endpoints: histologic types, days from diagnosis to first treatment | `07_descriptive_counts` |
-| Methods: the decision rule's false-positive rate (at most 3.75%) | `06_power` |
+| Methods 2.4, Criterion for Added Prognostic Value: the rule's false-positive rate (at most 3.75%) | `06_power` |
 | Methods 2.5, Statistical Power: minimum detectable effect | `06_power`, `07_descriptive_counts` |
 | Results 3.1, Clin+Path Model Performance: cancer-specific survival | `01_clinpath_vs_staging`, `02_clinpath_model_ci` |
 | Results 3.1, Clin+Path Model Performance: recurrence | `03_clinpath_model_recurrence` |
 | Results 3.2, Added Prognostic Value: the penalties chosen (9 of 12 WSI fits) | `04_wsi_comparisons` |
 | Results 3.3, Staging-Only Model | `01_clinpath_vs_staging`, `05_paired_bootstrap` |
-| Table 1 | `04_wsi_comparisons` (changes in concordance index, R²), `05_paired_bootstrap` (every 95% CI, the last row's included), `01_clinpath_vs_staging` (the last row's concordance indexes and change in concordance index) |
+| Table 1 | `04_wsi_comparisons` (the WSI rows' test patients and events, concordance indexes, changes in concordance index and R²), `05_paired_bootstrap` (every 95% CI, the last row's included), `01_clinpath_vs_staging` (the last row's concordance indexes and change in concordance index) |
 | Figure 1 | `08_figure1` |
 | Discussion: models by tumor site (0.615 and 0.833) | `S12_first_analysis` |
 | Discussion, Clinical Use and Next Steps: events needed to detect a gain of 0.05 (65) | `06_power` |
@@ -123,9 +129,15 @@ R² is the R² of martingale residuals; CI is a 95% confidence interval.
 | Table S8: patient characteristics, median follow-up | `table_S8_patients` |
 
 `S01_permutation_tests` and `S02_r2_by_fold` also write WSI rows for the 323 patients with both
-slide types; Tables S1 and S2 do not print them. Note S14 and Tables S6 and S7 (the checklist of
-TRIPOD+AI, the reporting guideline for prediction models that use artificial intelligence, and
-the published studies) contain no computed results.
+slide types; Tables S1 and S2 do not print them. Note S14 (three limitations in detail), Table S6
+(the checklist of TRIPOD+AI, the reporting guideline for prediction models that use regression
+or machine learning) and Table S7 (the published studies) contain no computed results.
+
+One statement has no output of its own: Note S9 says that the observed 95% CIs of Δc in
+Table S5 were wider than the formula predicts in the first analysis, except for primary-tumor
+WSI in node-negative patients, and narrower in the main analysis. The observed widths are the
+differences of the bounds in `paired_bootstrap.json` and `design_comparison.json`; the
+predicted widths follow from the formula in `power.py`.
 
 ## Names in the code
 
@@ -148,12 +160,15 @@ Some names in the code and its outputs differ from the paper's words.
 | `thin`, `full` in the comparison with the staging-only model (for example `c_thin`, `c_full`) | The staging-only model and the Clin+Path model |
 | the labels `INDEPENDENT_SIGNAL`, `UNDERPOWERED`, `REDUNDANT`, `AMBIGUOUS` | The first analysis's labels for one seed: a 95% CI of Δc with its lower bound above zero and an R² above 0.05; a lower bound at or below zero and an R² above 0.05; a lower bound at or below zero and an R² at or below zero; any other case. The paper does not use these labels. Its criterion (Note S8) is a 95% CI of Δc above zero in at least two of the three seeds. |
 
+## Splits and seeds
+
 The analyses use HANCOCK's own split of 611 training and 152 test patients. The Cox model
 analyses are repeated with seeds 42, 7 and 123. Each seed draws its own random 85% of the
 training patients for fitting and, where the penalty is cross-validated, its own folds. All
 seeds of one comparison are scored on the same test patients: 152 for cancer-specific survival
-and 148 for recurrence in the models of all patients, and fewer in the analyses that need a
-slide.
+and 148 for recurrence in the models of all patients, and fewer in the models by tumor site (74
+oropharyngeal test patients and 78 others) and in the analyses that need a slide. Note S17's
+recurrence models, with the 10 added patients, use 152.
 
 ## Reproducibility
 
@@ -163,8 +178,11 @@ computer, from a fresh clone of this repository and in a new environment install
 the dates, times and durations of the runs. The checksum that `r2_all_patients.json` records
 for its input `wsi_comparisons.json` also differed, because that input holds its own run time.
 The other files it wrote, Figure 1 included, were the same byte for byte. We also compared every
-output with the unpublished result files from which the paper's numbers were taken; the values
-agreed, apart from the floating-point differences described next. On another computer,
+output that has a counterpart in the unpublished result files from which the paper's numbers
+were taken; the values agreed, apart from the floating-point differences described next. The
+values with no counterpart there (the block `paper_values` of `power.json` and the count
+`n_primarily_metastasis` of `recurrence_ten_patients.json`) were checked against the printed
+paper. On another computer,
 floating-point libraries can change the last digits of some values. On our computer, after an
 update of its system libraries, a rerun of the WSI comparisons changed the R² by at most
 3 × 10⁻⁷ and the WSI models' test risk scores by at most 2 × 10⁻⁶. No printed digit,
@@ -180,7 +198,11 @@ labels and sentences that the paper does not use; the logs of Note S6 still name
 that earlier layout. Note S4's ten runs of the deep clinical-only model include three test
 results from earlier runs on the CPU (seeds 42, 7 and 123: 0.7283, 0.7299 and 0.7134), which no
 script in this repository trains. A run of seed 7 with the same settings and `"device": "auto"`,
-one of the ten, gave 0.7275, so a rerun of the three may differ in the third decimal.
+one of the ten, gave 0.7275, so a rerun of the three may differ in the third decimal. Note S4's
+change in the test concordance index after retuning, −0.001, compares the retuned runs, trained
+on the GPU, with these three CPU results. GPU runs of the fixed configuration exist for seed 42
+(0.7255, the first step of the retuning) and seed 7 (0.7275). With them in place of the CPU
+results for those two seeds, the change is +0.0005.
 
 ## Differences from the printed paper
 

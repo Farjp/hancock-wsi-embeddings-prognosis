@@ -1,4 +1,4 @@
-"""Configuration of the data paths, the outcomes and the deep survival models.
+"""Configuration of the data paths, the endpoints and the deep survival models.
 
 All hyperparameters and paths live here as dataclasses so they are
 inspectable, serializable, and never scattered across notebooks.

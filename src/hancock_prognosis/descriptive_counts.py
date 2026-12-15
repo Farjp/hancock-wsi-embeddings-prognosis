@@ -1,6 +1,6 @@
 """Counts and checks that the paper prints and no other module computes.
 
-Paper, Methods ("Patients"): 741 of the 763 patients recorded as squamous cell
+Paper, Methods 2.1 ("Cohort and Endpoints"): 741 of the 763 patients recorded as squamous cell
 carcinoma, 20 with no type recorded and 2 with another type; surgery a median
 of 25 days (interquartile range, 14 to 36) after diagnosis.
 

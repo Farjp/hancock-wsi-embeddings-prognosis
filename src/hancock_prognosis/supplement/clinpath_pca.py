@@ -7,10 +7,11 @@ printed paper") against 0.751 for 16 principal components with a penalty of
 0.1, in the same test patients. This module computes the 0.751.
 
 For each seed (42, 7, 123), the encoded clinical and pathology-report features
-of the training patients are standardized and compressed to 16 principal
-components; a Cox model with a penalty of 0.1 (lifelines) is fitted on them and
-scored on the 152 test patients (25 events). The scaler and the components are
-fitted on the training patients only.
+of the seed's 520 fitting patients (85% of the 611 training patients) are
+standardized and compressed to 16 principal components; a Cox model with a
+penalty of 0.1 (lifelines) is fitted on them and scored on the 152 test patients
+(25 events). The scaler and the components are fitted on the fitting patients
+only.
 Output: results/clinpath_pca/clinpath_pca.json
 """
 from __future__ import annotations
