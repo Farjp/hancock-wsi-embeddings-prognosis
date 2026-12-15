@@ -33,8 +33,9 @@ Notes S5 and S6 use it.
 
 The scripts read the files from `data/` in this layout. To keep the data elsewhere, make
 `data/` or its top-level folders symbolic links to them, for example
-`ln -s /path/to/StructuredData data/StructuredData`. Do not link a folder further down: the
-tile count of Note S15 does not follow such links.
+`ln -s /path/to/StructuredData data/StructuredData`. Do not link a folder below
+`WSI_UNI_encodings/`. The script `S15_tiles` does not follow such links and would count fewer
+embedding files without an error.
 
 Reference: Dörrich M, Balk M, Heusinger T, et al. A multimodal dataset for precision oncology in
 head and neck cancer. *Nature Communications* 16, 7163 (2025).

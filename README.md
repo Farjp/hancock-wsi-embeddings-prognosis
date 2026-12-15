@@ -84,11 +84,13 @@ Note S6 the GPU.
 
 The deep models' test concordance index uses one of two risk scores. Notes S4 and S6 and Note
 S5's standard deviations use 1 minus the predicted survival at the last time bin of the
-discrete-time model (`survival_metrics.py`; each run's `test_metrics.json` and `sweep.tsv`).
-The changes in concordance index of Notes S5 and S13 use 1 minus the mean predicted survival
-over the time bins (`fusion_bootstrap.py`; `bootstrap_summary.json`). For seed 42's WSI-only
-model of the 323 patients, the first score gives a concordance index of 0.743 and the second
-0.706.
+discrete-time model (`survival_metrics.py`). Their values are stored in `ten_seed_summary.json`
+and `retuning_results.json` for Note S4, in `sweep.tsv` for Note S5 and in the two
+`test_metrics.json` files for Note S6. The changes in concordance index of Notes S5 and S13 use
+1 minus the mean predicted survival over the time bins (`fusion_bootstrap.py`), and
+`bootstrap_summary.json` stores them. For Note S5's WSI reference model with seed 42
+(`wsi_only`; the 323 patients with both slide types; 69 test patients, 13 events), the first
+score gives a concordance index of 0.743 and the second 0.706.
 
 ## Where each result comes from
 
@@ -105,7 +107,7 @@ modality predicts. CI is a confidence interval.
 | Results 3.1, Clin+Path Model Performance: recurrence | `03_clinpath_model_recurrence` |
 | Results 3.2, Added Prognostic Value: the penalties chosen (9 of 12 WSI fits) | `04_wsi_comparisons` |
 | Results 3.3, Staging-Only Model | `01_clinpath_vs_staging`, `05_paired_bootstrap` |
-| Table 1 | `04_wsi_comparisons` (the WSI rows' test patients and events, concordance indexes, changes in concordance index and R²), `05_paired_bootstrap` (every 95% CI, the last row's included), `01_clinpath_vs_staging` (the last row's concordance indexes and change in concordance index) |
+| Table 1 | `04_wsi_comparisons` (the WSI rows' test patients and events, concordance indexes, changes in concordance index and R²), `05_paired_bootstrap` (every 95% CI, the last row's included), `01_clinpath_vs_staging` (the last row's concordance indexes and change in concordance index), `table_S8_patients` (the patients of each row) |
 | Figure 1 | `08_figure1` |
 | Discussion: models by tumor site (0.615 and 0.833) | `S12_first_analysis` |
 | Discussion, Clinical Use and Next Steps: events needed to detect a gain of 0.05 (65) | `06_power` |
@@ -132,12 +134,6 @@ modality predicts. CI is a confidence interval.
 slide types; Tables S1 and S2 do not print them. Note S14 (three limitations in detail), Table S6
 (the checklist of TRIPOD+AI, the reporting guideline for prediction models that use regression
 or machine learning) and Table S7 (the published studies) contain no computed results.
-
-One statement has no output of its own: Note S9 says that the observed 95% CIs of Δc in
-Table S5 were wider than the formula predicts in the first analysis, except for primary-tumor
-WSI in node-negative patients, and narrower in the main analysis. The observed widths are the
-differences of the bounds in `paired_bootstrap.json` and `design_comparison.json`; the
-predicted widths follow from the formula in `power.py`.
 
 ## Names in the code
 
@@ -167,8 +163,9 @@ analyses are repeated with seeds 42, 7 and 123. Each seed draws its own random 8
 training patients for fitting and, where the penalty is cross-validated, its own folds. All
 seeds of one comparison are scored on the same test patients: 152 for cancer-specific survival
 and 148 for recurrence in the models of all patients, and fewer in the models by tumor site (74
-oropharyngeal test patients and 78 others) and in the analyses that need a slide. Note S17's
-recurrence models, with the 10 added patients, use 152.
+oropharyngeal test patients and 78 others) and in the analyses that need a slide. With
+the 10 added patients, Note S17's Clin+Path model uses 152 test patients, and its WSI
+comparisons use 146 and 73.
 
 ## Reproducibility
 
@@ -177,16 +174,26 @@ computer, from a fresh clone of this repository and in a new environment install
 `requirements.txt`. The JSON files it wrote held the same values as the stored ones, apart from
 the dates, times and durations of the runs. The checksum that `r2_all_patients.json` records
 for its input `wsi_comparisons.json` also differed, because that input holds its own run time.
-The other files it wrote, Figure 1 included, were the same byte for byte. We also compared every
-output that has a counterpart in the unpublished result files from which the paper's numbers
-were taken; the values agreed, apart from the floating-point differences described next. The
-values with no counterpart there (the block `paper_values` of `power.json` and the count
-`n_primarily_metastasis` of `recurrence_ten_patients.json`) were checked against the printed
-paper. On another computer,
-floating-point libraries can change the last digits of some values. On our computer, after an
-update of its system libraries, a rerun of the WSI comparisons changed the R² by at most
-3 × 10⁻⁷ and the WSI models' test risk scores by at most 2 × 10⁻⁶. No printed digit,
-concordance index or bootstrap interval changed.
+The other files it wrote, Figure 1 included, were the same byte for byte.
+
+We also compared the outputs with the unpublished result files from which the paper's numbers
+were taken. The values agreed, apart from small floating-point differences. On our computer,
+after an update of its system libraries, a rerun of the WSI comparisons changed the R² by at
+most 3 × 10⁻⁷ and the WSI models' test risk scores by at most 2 × 10⁻⁶. No printed digit,
+concordance index or bootstrap interval changed. On another computer, floating-point libraries
+can also change the last digits of some values. Three outputs have no counterpart in those files,
+and we checked them against the printed paper: the block `paper_values` of `power.json`, the
+count `n_primarily_metastasis` of `recurrence_ten_patients.json` and the block
+`penalty_shrinkage` of `descriptive_counts.json`.
+
+One statement of the supplement has no output of its own. Note S9 says that, averaged over the
+seeds, the observed 95% CIs of Δc for cancer-specific survival in Table S5 were wider than the
+formula predicts in the first analysis, except for primary-tumor WSI in node-negative patients,
+and narrower in the main analysis. The observed width is the upper bound minus the lower bound
+of each seed's 95% CI, averaged over the three seeds: `hi` and `lo` in `paired_bootstrap.json`,
+and `delta_ci_hi` and `delta_ci_lo` in `design_comparison.json` for the 323 patients with both
+slide types. The predicted width is 2 × 1.96 × the standard error of Δc for the comparison's
+test events (`se_delta_c` in `power.py`, with ρ = 0.7).
 
 PyTorch does not promise identical results across releases, platforms, or CPU and GPU, even with
 the same seeds. With the versions in `requirements-deep.txt`, reruns of single training runs of
@@ -194,15 +201,17 @@ Notes S4 to S6 on our computer reproduced the stored test results exactly. The 4
 Note S4, the full sets of runs of Note S5 and the attention-pooling run of Note S6 were not
 rerun. The files in `results/deep_models/` come from the original runs, made with an earlier
 layout of this code. In them we changed only file paths and descriptive labels, and removed
-labels and sentences that the paper does not use; the logs of Note S6 still name the modules of
+labels and sentences that the paper does not use. The logs of Note S6 still name the modules of
 that earlier layout. Note S4's ten runs of the deep clinical-only model include three test
 results from earlier runs on the CPU (seeds 42, 7 and 123: 0.7283, 0.7299 and 0.7134), which no
 script in this repository trains. A run of seed 7 with the same settings and `"device": "auto"`,
 one of the ten, gave 0.7275, so a rerun of the three may differ in the third decimal. Note S4's
 change in the test concordance index after retuning, −0.001, compares the retuned runs, trained
-on the GPU, with these three CPU results. GPU runs of the fixed configuration exist for seed 42
-(0.7255, the first step of the retuning) and seed 7 (0.7275). With them in place of the CPU
-results for those two seeds, the change is +0.0005.
+on the GPU, with these three CPU results. The first step of the retuning trained the fixed
+configuration for seed 42 on the GPU, with a test concordance index of 0.7255. The script prints
+this value, and `retuning_results.json` stores only that run's validation concordance index.
+With this value and seed 7's 0.7275 in place of the CPU results for those two seeds, the change
+is +0.0005.
 
 ## Differences from the printed paper
 
