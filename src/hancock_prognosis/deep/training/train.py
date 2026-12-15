@@ -1,4 +1,4 @@
-"""Training loop for HANCOCK survival benchmark.
+"""Training loop of the deep survival models (Notes S4 to S6).
 
 Features:
     * Early stopping on validation loss.

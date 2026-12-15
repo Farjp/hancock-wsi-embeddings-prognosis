@@ -58,7 +58,6 @@ def characteristics():
     def pct(n, d):
         v = 100.0 * n / d
         return "<1%" if 0 < v < 0.5 else f"{int(np.floor(v + 0.5))}%"
-    def np_(n, d): return f"{n} ({pct(n, d)})"
     def rkm(t):
         """reverse Kaplan-Meier median: the censoring distribution's median"""
         k = KaplanMeierFitter().fit(t.duration.values, event_observed=1 - t.event.values)

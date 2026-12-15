@@ -91,12 +91,6 @@ def _fit_cox(df_tr: pd.DataFrame, penalizer: float) -> CoxPHFitter:
     return cph
 
 
-def _cox_score(cph: CoxPHFitter, X_std: np.ndarray, cols: list,
-               index: pd.Index) -> np.ndarray:
-    df = pd.DataFrame(X_std, columns=cols, index=index)
-    return np.asarray(cph.predict_log_partial_hazard(df).values).ravel()
-
-
 def _martingale_residuals(cph: CoxPHFitter, X_std: np.ndarray,
                           cols: list, y: pd.DataFrame) -> np.ndarray:
     """M_i = delta_i - Lambda_hat(T_i | X_i).  Same as in complementarity.py."""

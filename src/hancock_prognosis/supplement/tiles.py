@@ -8,15 +8,11 @@ in the training set and one in the test set).
 For every .h5 file under the folder (searched recursively): the number of tiles,
 the width and type of the embeddings ("features"), the usual step between
 neighbouring tiles in a row (the most common positive x difference between tiles
-with the same y), whether all positions lie on one grid of TILE pixels counted
-from the file's smallest x and y, and the tiles that overlap another tile. A
-tile covers TILE by TILE pixels from its stored position (HANCOCK's download
-page: "a patch size of 2048x2048 pixels and a stride of 2048 pixels"), so two
-tiles overlap when both |dx| and |dy| are below TILE. Reads the files; changes
-nothing.
+with the same y). HANCOCK's download page gives "a patch size of 2048x2048
+pixels and a stride of 2048 pixels". Reads the files; changes nothing.
 
-usage: python analyses/supplement/S15_tiles.py [FOLDER [TILE]]
-FOLDER is data/WSI_UNI/WSI_UNI_encodings by default; TILE is 2048.
+usage: python analyses/supplement/S15_tiles.py [FOLDER]
+FOLDER is data/WSI_UNI/WSI_UNI_encodings by default.
 Output: results/tiles/tiles.txt (the printed counts)
 """
 from __future__ import annotations
@@ -31,7 +27,6 @@ import sys
 
 import h5py
 import numpy as np
-from scipy.spatial import cKDTree
 
 from hancock_prognosis.paths import DATA_DIR, results_dir
 
@@ -41,11 +36,9 @@ OUT_DIR = results_dir("tiles")
 
 def tile_geometry():
     folder = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_FOLDER
-    TILE = float(sys.argv[2]) if len(sys.argv) > 2 else 2048.0
     files = sorted(folder.rglob("*.h5"))
     per_dir = collections.Counter(f.relative_to(folder).parts[0] for f in files)
     widths, dtypes, steps = collections.Counter(), collections.Counter(), collections.Counter()
-    on_grid = files_overlap = pairs_total = tiles_overlap = tiles_total = 0
     for f in files:
         with h5py.File(f, "r") as h:
             xy = np.asarray(h["coords"][()], dtype=float).reshape(-1, 2)
@@ -54,8 +47,6 @@ def tile_geometry():
             dtypes[str(feats.dtype)] += 1
             if feats.shape[0] != xy.shape[0]:
                 sys.exit(f"STOP: {f.name} has {feats.shape[0]} feature rows and {xy.shape[0]} positions")
-        n = len(xy)
-        tiles_total += n
         # the usual step between neighbours in a row
         order = np.lexsort((xy[:, 0], xy[:, 1]))
         s = xy[order]
@@ -67,21 +58,9 @@ def tile_geometry():
             steps[float(vals[np.argmax(counts)])] += 1
         else:
             steps["no two tiles in one row"] += 1
-        # one grid from the file's smallest position
-        rel = xy - xy.min(axis=0)
-        on_grid += int(np.all(np.mod(rel, TILE) == 0))
-        # overlapping tiles: Chebyshev distance below TILE
-        pairs = cKDTree(xy).query_pairs(r=np.nextafter(TILE, 0), p=np.inf, output_type="ndarray")
-        if len(pairs):
-            files_overlap += 1
-            pairs_total += len(pairs)
-            tiles_overlap += len(np.unique(pairs))
     print(f"files: {len(files)} ({', '.join(f'{k} {v}' for k, v in sorted(per_dir.items()))})")
     print(f"feature widths: {dict(widths)}; types: {dict(dtypes)}")
     print(f"usual step between row neighbours: {dict(steps)}")
-    print(f"files whose positions all lie on one {TILE:g}-pixel grid from their smallest position: {on_grid}")
-    print(f"files with overlapping tiles: {files_overlap}; overlapping pairs: {pairs_total}")
-    print(f"tiles that overlap another tile: {tiles_overlap} of {tiles_total} ({100 * tiles_overlap / tiles_total:.2f}%)")
 
 
 def patients_with_two_primary_tumor_slides():

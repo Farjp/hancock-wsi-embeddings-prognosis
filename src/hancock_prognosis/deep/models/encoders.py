@@ -79,28 +79,6 @@ class MLPEncoder(nn.Module):
         return self.net(x)
 
 
-def build_clinicopathological_encoder(
-    input_dim: int,
-    hidden_dim: int = 128,
-    output_dim: int = 64,
-    n_layers: int = 2,
-    dropout: float = 0.3,
-) -> MLPEncoder:
-    """Factory for the merged clinicopathological-feature encoder."""
-    return MLPEncoder(input_dim, hidden_dim, output_dim, n_layers, dropout)
-
-
-def build_wsi_encoder(
-    input_dim: int,
-    hidden_dim: int = 128,
-    output_dim: int = 64,
-    n_layers: int = 2,
-    dropout: float = 0.3,
-) -> MLPEncoder:
-    """Factory for the WSI-embedding encoder."""
-    return MLPEncoder(input_dim, hidden_dim, output_dim, n_layers, dropout)
-
-
 class AttentionMILEncoder(nn.Module):
     """Gated attention MIL encoder for per-patch WSI embeddings.
 

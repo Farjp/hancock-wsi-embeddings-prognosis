@@ -19,7 +19,7 @@ from pathlib import Path
 from hancock_prognosis.config import ExperimentConfig, PathConfig, ModelConfig
 from hancock_prognosis.deep.utils.seed import set_seed, get_device
 from hancock_prognosis.deep.utils.logging import setup_logging
-from hancock_prognosis.deep.utils.io import save_json, load_json, load_run_config
+from hancock_prognosis.deep.utils.io import save_json, load_run_config
 from hancock_prognosis.data.splits import get_splits
 from hancock_prognosis.data.preprocessing import build_feature_store
 from hancock_prognosis.deep.feature_alignment import filter_ids_to_complete

@@ -111,7 +111,6 @@
     "std_c_index": 0.009668605869597379
   },
   "delta_c_index": -0.0011978563772775397,
-  "conclusion": "Retuning changed mean test c-index by -0.0012 (fixed configuration: 0.7239, retuned: 0.7227). The \u00b10.073 CI half-width (n_test=152) means any |\u0394c| < 0.06 is indistinguishable from zero at the available sample size.",
   "trials": [
     {
       "trial": 0,

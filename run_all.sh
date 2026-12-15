@@ -16,6 +16,7 @@ scripts=(
   analyses/main/06_power.py
   analyses/supplement/S12_first_analysis.py
   analyses/supplement/S12_design_comparison.py
+  analyses/supplement/S12_clinpath_pca.py
   analyses/main/07_descriptive_counts.py
   analyses/main/08_figure1.py
   analyses/supplement/S01_permutation_tests.py

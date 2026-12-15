@@ -698,18 +698,6 @@ class FeatureStore:
     n_wsi_lymphnode: int = 0
     n_wsi_primary_tumor: int = 0
 
-    @property
-    def all_patient_ids(self) -> Set[str]:
-        ids: Set[str] = set()
-        for attr in (self.clinicopathological_features,
-                     self.wsi_lymphnode, self.wsi_primary_tumor, self.targets):
-            if attr is not None and hasattr(attr, "index"):
-                ids.update(attr.index.astype(str))
-        for d in (self.wsi_lymphnode_paths, self.wsi_primary_tumor_paths):
-            if d is not None:
-                ids.update(d.keys())
-        return ids
-
 
 def build_feature_store(
     paths: Any,  # PathConfig

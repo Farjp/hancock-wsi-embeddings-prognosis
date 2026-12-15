@@ -16141,5 +16141,18 @@
       "n_mc": 2000,
       "b_boot": 500
     }
-  ]
+  ],
+  "paper_values": {
+    "events_for_delta_c_0_05": {
+      "rho": 0.7,
+      "power": 0.8,
+      "n_events": 64.28074848116934,
+      "n_events_whole": 65
+    },
+    "rule_two_of_three": {
+      "false_positive_bound": 0.037500000000000006,
+      "power_two_or_more_if_independent": 0.8960000000000001,
+      "power_all_three_if_independent": 0.5120000000000001
+    }
+  }
 }

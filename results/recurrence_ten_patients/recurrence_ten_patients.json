@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-12T15:10:08",
+  "run_at": "2026-12-15T14:12:24",
   "rule": "event: the earliest of days_to_recurrence, days_to_metastasis_1 and days_to_progress_1 on or after days_to_first_treatment; none: censored at days_to_last_information; duration from days_to_first_treatment in months of 30.4375 days",
   "seeds": [
     42,
@@ -32,7 +32,8 @@
       "n": 10,
       "n_events": 4,
       "n_test": 4,
-      "n_test_events": 2
+      "n_test_events": 2,
+      "n_primarily_metastasis": 6
     }
   },
   "runs": {

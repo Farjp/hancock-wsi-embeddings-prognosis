@@ -1,4 +1,4 @@
-"""Logging setup for the HANCOCK survival benchmark."""
+"""Logging setup for the deep survival models."""
 
 from __future__ import annotations
 

@@ -1,8 +1,5 @@
 files: 1078 (WSI_LymphNode 369, WSI_PrimaryTumor 709)
 feature widths: {1024: 1078}; types: {'float32': 1078}
 usual step between row neighbours: {2048.0: 1078}
-files whose positions all lie on one 2048-pixel grid from their smallest position: 403
-files with overlapping tiles: 389; overlapping pairs: 4020
-tiles that overlap another tile: 5203 of 2538732 (0.20%)
 primary-tumor slides: 709; patients with a primary-tumor slide: 701
 patients with two primary-tumor slides: 8 of 701 (7 training, 1 test)

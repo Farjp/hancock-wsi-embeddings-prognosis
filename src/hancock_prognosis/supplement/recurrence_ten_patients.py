@@ -26,6 +26,10 @@ No new value counts unless every check passes:
   - every record, with and without the rule, has seeds 42, 7 and 123 and the
     expected test patients and events.
 
+The output also counts the 10 added patients recorded as metastatic at
+diagnosis (primarily_metastasis = "yes" in the clinical data): Note S17's
+"Six of the 10".
+
 Run after clinpath_recurrence.py and wsi_comparisons.py.
 Output: results/recurrence_ten_patients/recurrence_ten_patients.json
 """
@@ -358,7 +362,9 @@ def main() -> int:
         "cox_penalizer": REC_CLINPATH.COX_PENALIZER_PLAIN, "designs": NS.DESIGNS,
         "targets": {"rule_off": _counts(off_t), "rule_on": _counts(on_t),
                     "added": {**_counts(added), "n_test": int(len(added_test)),
-                              "n_test_events": int(added_test["event"].sum())}},
+                              "n_test_events": int(added_test["event"].sum()),
+                              "n_primarily_metastasis": int(
+                                  (clin.loc[added.index, "primarily_metastasis"] == "yes").sum())}},
         "runs": {"rule_off": off, "rule_on": on},
         "checks": rows, "checks_ok": all(r["ok"] for r in rows),
     }

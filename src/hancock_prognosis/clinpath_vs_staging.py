@@ -1,6 +1,7 @@
 """Clin+Path model versus the staging-only model, cancer-specific survival.
 
-Paper: Results, "Clin+Path Model Performance" (mean c 0.771) and "Staging-Only
+Paper: Results, "Clin+Path Model Performance" (mean c 0.7705, printed as 0.771;
+see README.md, "Differences from the printed paper") and "Staging-Only
 Model" (mean c 0.652 and 0.647; per-seed Delta c +0.144, +0.117, +0.096);
 Table 1, last row (the 95% CIs printed there come from paired_bootstrap.py,
 with 10,000 resamples).

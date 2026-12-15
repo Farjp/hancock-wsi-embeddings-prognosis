@@ -1,4 +1,4 @@
-"""Centralized configuration for the HANCOCK survival benchmark.
+"""Configuration of the data paths, the outcomes and the deep survival models.
 
 All hyperparameters and paths live here as dataclasses so they are
 inspectable, serializable, and never scattered across notebooks.
@@ -90,10 +90,11 @@ class ModelConfig:
     # If True: restrict the clinicopathological feature frame to ONLY the
     # TMA cell-density columns (drops all clinical+pathological columns
     # except the 4 CD3/CD8 densities). Implies use_tma_cell_density=True.
-    # Used for the Stage 3 TMA-only diagnostic.
+    # Used for the tissue-microarray-only deep model of Note S5.
     tma_only: bool = False
 
-    # How to handle "deceased not tumor specific" patients in the OS target.
+    # How to handle "deceased not tumor specific" patients in the
+    # cancer-specific survival target (target_kind "os"). The paper uses "censor".
     #   "censor": flip event to 0, keep duration (treats non-cancer death as
     #             a competing-risk censoring time — biostatistical default).
     #   "drop":   remove these patients from training/eval entirely.
@@ -103,12 +104,17 @@ class ModelConfig:
     competing_risk: str = "censor"
 
     # Survival endpoint:
-    #   "os":  overall survival from diagnosis, event = death.
-    #          Honors `competing_risk` for cause-specific OS.
-    #   "rfs": recurrence-free survival from first treatment, event =
-    #          first of {recurrence, metastasis_1, progress_1, death}.
-    #          Patients without `days_to_first_treatment` and patients with
-    #          negative event-time-from-treatment are dropped.
+    #   "os":  cancer-specific survival from diagnosis (not overall survival,
+    #          despite the name): with competing_risk "censor", death from the
+    #          cancer is the event, other deaths are censored, and deaths
+    #          without a recorded cause count as events.
+    #   "rfs_disease": time to recurrence from first treatment, event = first
+    #          of {recurrence, metastasis_1, progress_1}; deaths are censored.
+    #   "rfs": recurrence-free survival from first treatment, event = first of
+    #          {recurrence, metastasis_1, progress_1, death}; the paper uses it
+    #          only for the count of its events in Note S15.
+    #   For "rfs_disease" and "rfs", patients without `days_to_first_treatment`
+    #   and patients with negative event-time-from-treatment are dropped.
     target_kind: str = "os"
 
     # --- Missing-modality handling ---

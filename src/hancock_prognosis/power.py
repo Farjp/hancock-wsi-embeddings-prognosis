@@ -8,6 +8,19 @@ Carlo power is 0.009. The value for recurrence (0.102) applies the same formula
 with the standard error of the recurrence analysis (0.047, from
 clinpath_recurrence.json) in place of SE_ref.
 
+The output's block "paper_values" also holds:
+  * the test events needed to detect a gain of 0.05 at 80% power with rho = 0.7
+    (64.3, so 65; Discussion, "Clinical Use and Next Steps");
+  * the false-positive rate of the decision rule (a 95% CI of Delta c above zero
+    in at least two of three seeds): each lower bound lies above zero with
+    probability at most 2.5% when there is no gain, so the expected number of
+    such seeds is at most 3 x 2.5% and, by Markov's inequality, the chance of
+    two or more is at most 3 x 2.5% / 2 = 3.75%, whatever the dependence
+    between seeds (Methods; Note S8);
+  * the power of the rule if the three seeds were independent, each interval
+    excluding zero with probability 0.8: 0.896 for at least two of three and
+    0.512 for all three (Note S9).
+
 Characterises the statistical power and the minimum detectable effect (MDE) of
 paired-bootstrap tests of Delta c = c_B - c_A over a grid of
   * sample sizes   n_test in {50, 69, 100, 152, 200, 300, 500, 750, 1000}
@@ -121,6 +134,28 @@ def mde_analytical(n_events: float, rho: float,
     z_a = stats.norm.ppf(1.0 - alpha / 2.0)
     z_b = stats.norm.ppf(power)
     return float((z_a + z_b) * se_delta_c(n_events, rho))
+
+
+def events_for_mde(delta_c: float, rho: float,
+                   power: float = TARGET_POWER, alpha: float = ALPHA) -> float:
+    """Test events at which the minimum detectable effect equals delta_c."""
+    return float(N_EVENTS_REF * (mde_analytical(N_EVENTS_REF, rho, power, alpha) / delta_c) ** 2)
+
+
+def paper_values() -> dict:
+    """Values printed in the paper that follow from the formulas above."""
+    e_005 = events_for_mde(0.05, 0.7)
+    p_bound = ALPHA / 2          # one lower bound above zero when there is no gain
+    p = TARGET_POWER             # one interval excluding zero at the minimum detectable effect
+    return {
+        "events_for_delta_c_0_05": {"rho": 0.7, "power": TARGET_POWER,
+                                    "n_events": e_005, "n_events_whole": int(np.ceil(e_005))},
+        "rule_two_of_three": {
+            "false_positive_bound": 3 * p_bound / 2,
+            "power_two_or_more_if_independent": 3 * p**2 * (1 - p) + p**3,
+            "power_all_three_if_independent": p**3,
+        },
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -283,6 +318,7 @@ def main() -> None:
     print("\n[2/3] Running BivariateNormal MC validation (13 cells, N_MC=2000)...")
     mc_results = run_mc_validation()
     grid_results["mc_validation"] = mc_results
+    grid_results["paper_values"] = paper_values()
 
     rmse = float(np.sqrt(np.mean([(r["power_mc"] - r["power_analytical"])**2
                                    for r in mc_results])))

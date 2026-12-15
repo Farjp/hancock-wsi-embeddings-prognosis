@@ -31,9 +31,9 @@ tissue microarrays, in the tumor center and at the invasion front. It is the fil
 <https://github.com/ankilab/HANCOCK_MultimodalDataset>. Only the deep models of Supplementary
 Notes S5 and S6 use it.
 
-The paths are set in `configs/css.json` and `configs/recurrence.json`, relative to the
-repository root. To keep the data elsewhere, either change those paths or make the folders
-above symbolic links.
+The scripts read the files from `data/` in this layout. To keep the data elsewhere, make the
+folders above symbolic links to them, for example
+`ln -s /path/to/StructuredData data/StructuredData`.
 
 Reference: Dörrich M, Balk M, Heusinger T, et al. A multimodal dataset for precision oncology in
 head and neck cancer. *Nature Communications* 16, 7163 (2025).

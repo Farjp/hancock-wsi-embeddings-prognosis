@@ -1,4 +1,4 @@
-"""Test-set evaluation for HANCOCK survival benchmark.
+"""Test-set evaluation of the deep survival models (Notes S4 to S6).
 
 Loads the best checkpoint and computes all survival metrics on the
 held-out test set.

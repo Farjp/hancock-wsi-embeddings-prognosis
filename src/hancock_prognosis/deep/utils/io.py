@@ -58,12 +58,6 @@ def save_json(data: Dict[str, Any], path: str | Path) -> None:
     logger.info("Saved JSON: %s", path)
 
 
-def load_json(path: str | Path) -> Dict[str, Any]:
-    """Load a JSON file to a dict."""
-    with open(path, "r") as f:
-        return json.load(f)
-
-
 def ensure_dir(path: str | Path) -> Path:
     """Create directory if it does not exist, return as Path."""
     p = Path(path)

@@ -1,8 +1,7 @@
 """HANCOCKSurv — multimodal early-fusion survival model.
 
 Inspired by MultiSurv (Vale-Silva & Rohr, 2021) but adapted to HANCOCK's
-three modalities (clinicopathological, WSI LymphNode, WSI PrimaryTumor)
-and designed as a strong baseline for the survival benchmark.
+three modalities (clinicopathological, WSI LymphNode, WSI PrimaryTumor).
 
 Architecture:
     clinicopathological ──► MLPEncoder ──┐

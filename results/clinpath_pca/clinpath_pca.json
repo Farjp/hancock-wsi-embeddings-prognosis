@@ -1,0 +1,31 @@
+{
+  "n_components": 16,
+  "cox_penalizer": 0.1,
+  "per_seed": [
+    {
+      "seed": 42,
+      "n_train": 520,
+      "n_test": 152,
+      "n_test_events": 25,
+      "n_features": 101,
+      "test_c_index": 0.7431672025723473
+    },
+    {
+      "seed": 7,
+      "n_train": 520,
+      "n_test": 152,
+      "n_test_events": 25,
+      "n_features": 101,
+      "test_c_index": 0.7483922829581994
+    },
+    {
+      "seed": 123,
+      "n_train": 520,
+      "n_test": 152,
+      "n_test_events": 25,
+      "n_features": 100,
+      "test_c_index": 0.7616559485530546
+    }
+  ],
+  "mean_test_c_index": 0.7510718113612004
+}

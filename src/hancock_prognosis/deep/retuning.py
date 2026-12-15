@@ -7,6 +7,10 @@ run on seed 42, scored by the validation concordance index at the epoch of
 lowest validation loss. The best settings are then trained on seeds 42, 7 and
 123 and compared in the test patients with the fixed configuration.
 
+The test concordance indices of the fixed configuration for seeds 42, 7 and
+123 (FIXED_CONFIG_TEST_CINDEX below) come from earlier training runs on the CPU;
+no script in this repository trains them (see clinical_only_ten_seeds.py).
+
 Paper: Note S4 (best validation c 0.788 against 0.791 for the fixed
 configuration; change in the test concordance index of -0.001).
 Output: results/deep_models/retuning/retuning_results.json
@@ -49,7 +53,8 @@ FIXED_CONFIG = {
 }
 
 # Test c-indices of the fixed configuration for seeds 42, 7 and 123, from earlier
-# training runs of the same configuration (see clinical_only_ten_seeds.py).
+# training runs of the same configuration on the CPU, not trained by this code
+# (see clinical_only_ten_seeds.py).
 FIXED_CONFIG_TEST_CINDEX = {42: 0.7283, 7: 0.7299, 123: 0.7134}
 FIXED_CONFIG_MEAN = float(np.mean(list(FIXED_CONFIG_TEST_CINDEX.values())))
 FIXED_CONFIG_STD = float(np.std(list(FIXED_CONFIG_TEST_CINDEX.values())))
@@ -240,12 +245,6 @@ def main() -> None:
             "std_c_index": retuned_std,
         },
         "delta_c_index": delta_mean,
-        "conclusion": (
-            f"Retuning changed mean test c-index by {delta_mean:+.4f} "
-            f"(fixed configuration: {FIXED_CONFIG_MEAN:.4f}, retuned: {retuned_mean:.4f}). "
-            f"The ±{0.073:.3f} CI half-width (n_test=152) means any |Δc| < 0.06 "
-            f"is indistinguishable from zero at the available sample size."
-        ),
         "trials": trials_log,
     }
 

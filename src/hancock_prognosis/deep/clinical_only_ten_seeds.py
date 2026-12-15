@@ -3,8 +3,13 @@
 Trains the fixed-configuration deep network on the Clin+Path variables alone
 (no WSI, no tissue-microarray densities) with seeds 4 to 10 and combines the
 test concordance indices with those of earlier runs of the same configuration for
-seeds 42, 7 and 123 (listed in EXISTING below; not rerun here). The ten runs
-span nine distinct seeds, because seed 7 appears twice. The mean and standard
+seeds 42, 7 and 123 (listed in EXISTING below). The ten runs span nine distinct
+seeds, because seed 7 appears twice.
+
+The three earlier values (0.7283, 0.7299, 0.7134) are the test results of
+training runs on the CPU; no script in this repository trains them. The run of
+seed 7 here uses the same settings with "device": "auto" and gave 0.7275, not
+0.7299, so a rerun of the three may differ in the third decimal. The mean and standard
 deviation show how far the deep network falls short of the linear Clin+Path model.
 
 Paper: Note S4 (c = 0.720 +/- 0.010, mean +/- standard deviation).
@@ -27,7 +32,8 @@ EVAL_MODULE = "hancock_prognosis.deep.evaluate_run"
 CONFIG = "configs/css.json"  # relative to the repository root
 OUTPUT_BASE = results_dir("deep_models/clinical_only_ten_seeds")
 
-# ── existing seeds 1-3: earlier training runs of the same configuration ───────
+# ── seeds 1-3: earlier training runs of the same configuration on the CPU,
+#    not trained by this code (see the docstring) ─────────────────────────────
 EXISTING = [
     {"seed_label": 1, "seed": 42, "c_index": 0.7283, "source": "existing"},
     {"seed_label": 2, "seed": 7,  "c_index": 0.7299, "source": "existing"},
@@ -150,20 +156,6 @@ def main() -> None:
     print(f"{'Min':>6} {'':>12} {min_c:>10.4f}")
     print(f"{'Max':>6} {'':>12} {max_c:>10.4f}")
 
-    # ── std tightened? ────────────────────────────────────────────────────────
-    tightened = "YES" if std_c < prior_std else "NO"
-    print(f"\nStandard deviation comparison:")
-    print(f"  3-seed std (prior): ±{prior_std:.4f}")
-    print(f"  10-seed std (new):  ±{std_c:.4f}")
-    print(f"  Smaller with ten runs? {tightened}")
-
-    # ── summary sentence ──────────────────────────────────────────────────────
-    paper_line = (
-        f"Deep clinical-only model, 10 seeds: mean c={mean_c:.4f} ± {std_c:.4f} "
-        f"(range {min_c:.4f}–{max_c:.4f}), full cohort n=763."
-    )
-    print(f"\nSummary sentence:")
-    print(f"  \"{paper_line}\"")
 
 
 if __name__ == "__main__":

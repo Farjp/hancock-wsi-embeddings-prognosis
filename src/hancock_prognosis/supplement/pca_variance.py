@@ -101,11 +101,6 @@ def share_of(pca) -> float:
     return float(pca.explained_variance_ratio_.sum())
 
 
-def pca_share(modality: str, target_kind: str, seed: int) -> float:
-    """Share of the training patients' standardized embedding variance kept by 16 components."""
-    return share_of(fit_pca(modality, target_kind, seed)["pca"])
-
-
 # --------------------------------------------------------------------- main
 
 def main() -> None:
